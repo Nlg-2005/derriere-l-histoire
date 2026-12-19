@@ -1768,5 +1768,13 @@ document.querySelectorAll(".btn-lire-suite").forEach(function (bouton) {
             fiche.style.setProperty("--accent-jeu-2", jeu.couleurSecondaire);
         }
     }
-    setInterval(changerCouleurs, 5000);
+    /* Rythme : 5 secondes de couleur stable, puis 2,5 secondes de passage
+       progressif vers la suivante (le passage ne compte pas dans les 5) */
+    function cycleCouleurs() {
+        setTimeout(function () {
+            changerCouleurs();
+            setTimeout(cycleCouleurs, 2500);
+        }, 5000);
+    }
+    cycleCouleurs();
 })();
