@@ -6,7 +6,7 @@
     <title>Carte du Monde — Derrière l'Histoire</title>
     <link rel="icon" type="image/svg+xml" href="../images/favicon.svg?v=3">
     <meta name="theme-color" content="#050608">
-    <link rel="stylesheet" href="../css/style.css?v=23">
+    <link rel="stylesheet" href="../css/style.css?v=24">
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
@@ -25,7 +25,7 @@
         <section class="section-bloc">
             <p class="tag-animus">SYNCHRONISATION MONDIALE // 45 LIEUX</p>
             <h2 class="titre-factions">La Carte du Monde</h2>
-            <p class="intro-factions">Les lieux des 19 jeux, de Jérusalem à Kyoto. Zoome au pincement ou à la molette, glisse pour te déplacer, et clique un point lumineux pour ouvrir la fiche du lieu. Les noms apparaissent en zoomant.</p>
+            <p class="intro-factions">Les lieux des 19 jeux, de Jérusalem à Kyoto. Zoome au pincement ou à la molette, glisse pour te déplacer, et clique une ville pour la présenter. Les noms apparaissent en zoomant.</p>
             <div class="barre-carte">
                 <div class="controles-carte">
                     <button type="button" id="zoom-plus" aria-label="Zoomer">+</button>
@@ -33,6 +33,7 @@
                     <button type="button" id="zoom-centrer">Recentrer</button>
                 </div>
             </div>
+            <div class="grille-carte">
             <div class="cadre-carte">
                 <svg id="carte-svg" viewBox="0 0 1000 500" role="img" aria-label="Carte du monde des lieux d'Assassin's Creed">
                     <g id="monde">
@@ -44,7 +45,8 @@
                 <p id="legende-evenement" class="legende-carte"></p>
                 <p class="legende-carte legende-fixe">◆ Point lumineux : lieu d'un jeu · Ligne de lumière : trajet de la Confrérie · Halo qui pulse : événement en cours</p>
             </div>
-            <article id="detail-lieu" class="bloc-faction detail-lieu"></article>
+            <aside id="detail-lieu" class="detail-lieu" aria-live="polite"></aside>
+            </div>
         </section>
     </main>
 
@@ -54,6 +56,6 @@
 
     <script src="../js/continents-data.js?v=1"></script>
     <script src="../js/lieux-data.js?v=1"></script>
-    <script src="../js/carte.js?v=3"></script>
+    <script src="../js/carte.js?v=4"></script>
 </body>
 </html>
