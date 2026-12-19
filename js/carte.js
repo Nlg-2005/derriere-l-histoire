@@ -81,7 +81,10 @@ function pointSvg(e) {
   const r = svg.getBoundingClientRect();
   return [(e.clientX - r.left) / r.width * 1000, (e.clientY - r.top) / r.height * 500];
 }
+/* Deux doigts sur le pavé tactile = descendre la page, comme partout.
+   Zoom molette seulement avec Ctrl maintenu. */
 svg.addEventListener("wheel", function (e) {
+  if (!e.ctrlKey) return;
   e.preventDefault();
   const p = pointSvg(e);
   zoomer(e.deltaY < 0 ? 1.18 : 1 / 1.18, p[0], p[1]);
