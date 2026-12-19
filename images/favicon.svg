@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="13" fill="#050608"/>
+  <rect x="2.5" y="2.5" width="59" height="59" rx="11" fill="none" stroke="#232b3a" stroke-width="2"/>
+  <!-- Losange du Credo, dessiné en code -->
+  <path d="M32 7 L55 32 L32 57 L9 32 Z" fill="none" stroke="#c79e4e" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Lame secrète rouge au centre -->
+  <path d="M32 17 L41 43 L32 36 L23 43 Z" fill="#c8102e"/>
+  <circle cx="32" cy="32" r="3.2" fill="#f0f3f7"/>
+</svg>
