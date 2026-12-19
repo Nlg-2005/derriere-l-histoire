@@ -1574,7 +1574,21 @@ function afficherFrise() {
     compteurFrise.textContent = visibles.length + " / " + EVENEMENTS.length + " événements";
     let html = "";
     let ereCourante = "";
+    let compteurImages = 0;
     visibles.forEach((evt, index) => {
+        // Une image generee tous les 6 evenements, alternee gauche / droite,
+        // dans le flux de la frise : on la decouvre en descendant.
+        if (index > 0 && index % 6 === 0) {
+            const coteImage = compteurImages % 2 === 0 ? "gauche" : "droite";
+            const pool = IMAGES_FRISE.filter(img => img.ere === evt.ere);
+            const premiere = pool[compteurImages % pool.length];
+            html += '<figure class="frise-image ' + coteImage + '" data-ere="' + evt.ere + '" data-rang="' + compteurImages + '" style="--evt:' + ERES[evt.ere].couleur + '">'
+                + '<div class="frise-point"></div>'
+                + '<img src="' + premiere.image + '" alt="' + premiere.titre + '">'
+                + '<figcaption>' + premiere.titre + '</figcaption>'
+                + '</figure>';
+            compteurImages++;
+        }
         if (evt.ere !== ereCourante) {
             ereCourante = evt.ere;
             html += '<div class="frise-ere" style="--evt:' + ERES[evt.ere].couleur + '"><span>' + ERES[evt.ere].nom + '</span></div>';
@@ -1594,10 +1608,11 @@ function afficherFrise() {
     });
     zoneFrise.innerHTML = html || '<p class="frise-vide">Aucun événement trouvé dans les archives.</p>';
     observerCartes();
+    if (typeof lancerRotationImages === 'function') lancerRotationImages();
 }
 
 function observerCartes() {
-    const cartes = zoneFrise.querySelectorAll(".frise-carte, .frise-ere");
+    const cartes = zoneFrise.querySelectorAll(".frise-carte, .frise-ere, .frise-image");
     if (!("IntersectionObserver" in window)) {
         cartes.forEach(c => c.classList.add("visible"));
         return;
@@ -1635,5 +1650,33 @@ function majRemplissage() {
 window.addEventListener("scroll", majRemplissage, { passive: true });
 window.addEventListener("resize", majRemplissage);
 
+
+// Chaque image de la frise change toutes les 20 secondes, en fondu,
+// decalee selon sa place pour ne pas tout changer en meme temps.
+const minuteursImages = [];
+function lancerRotationImages() {
+    minuteursImages.forEach(m => clearInterval(m));
+    minuteursImages.length = 0;
+    zoneFrise.querySelectorAll(".frise-image").forEach(slot => {
+        const pool = IMAGES_FRISE.filter(img => img.ere === slot.dataset.ere);
+        if (pool.length < 2) return;
+        let rang = parseInt(slot.dataset.rang, 10) % pool.length;
+        const img = slot.querySelector("img");
+        const legende = slot.querySelector("figcaption");
+        const minuteur = setInterval(() => {
+            rang = (rang + 1) % pool.length;
+            img.classList.add("fondu");
+            setTimeout(() => {
+                img.src = pool[rang].image;
+                img.alt = pool[rang].titre;
+                legende.textContent = pool[rang].titre;
+                img.classList.remove("fondu");
+            }, 900);
+        }, 20000 + (parseInt(slot.dataset.rang, 10) % 5) * 1700);
+        minuteursImages.push(minuteur);
+    });
+}
+
 afficherFrise();
+lancerRotationImages();
 majRemplissage();

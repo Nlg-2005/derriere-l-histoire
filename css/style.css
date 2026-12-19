@@ -2606,3 +2606,90 @@ a.frise-jeu:hover {
         transition: none;
     }
 }
+
+/* Images generees de la frise : alternees gauche / droite dans le flux */
+.frise-image {
+    position: relative;
+    width: calc(50% - 46px);
+    margin: 0 0 34px;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid color-mix(in srgb, var(--evt) 60%, transparent);
+    box-shadow: 0 0 28px color-mix(in srgb, var(--evt) 28%, transparent);
+    opacity: 0;
+    transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.frise-image.gauche {
+    margin-right: auto;
+    transform: translateX(-34px);
+}
+.frise-image.droite {
+    margin-left: auto;
+    transform: translateX(34px);
+}
+.frise-image.visible {
+    opacity: 1;
+    transform: none;
+}
+.frise-image img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    transition: opacity 0.9s ease, transform 20s linear;
+    transform: scale(1.02);
+}
+.frise-image.visible img {
+    transform: scale(1.1);
+}
+.frise-image img.fondu {
+    opacity: 0;
+}
+.frise-image figcaption {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 26px 16px 12px;
+    font-family: Cinzel, serif;
+    font-weight: 700;
+    font-size: 0.9rem;
+    letter-spacing: 0.08em;
+    color: #f4eedd;
+    background: linear-gradient(180deg, transparent, rgba(5, 6, 8, 0.88));
+}
+.frise-image .frise-point {
+    z-index: 2;
+}
+.frise-image.gauche .frise-point {
+    right: -55px;
+}
+.frise-image.droite .frise-point {
+    left: -55px;
+}
+@media (max-width: 760px) {
+    .frise-image {
+        width: calc(100% - 52px);
+        margin-left: 52px !important;
+        margin-right: 0 !important;
+        transform: translateX(24px);
+    }
+    .frise-image.visible {
+        transform: none;
+    }
+    .frise-image .frise-point {
+        left: -46px !important;
+        right: auto !important;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .frise-image {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+    .frise-image img {
+        transition: none;
+        transform: none;
+    }
+}
