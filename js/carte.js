@@ -23,7 +23,7 @@ const ETIQUETTES = {
   "delphes": ["end", -8, -8], "kyoto": ["end", -8, -6], "osaka": ["end", -8, 14],
   "iga": ["start", 8, 4], "boston": ["start", 8, -6], "new-york": ["end", -8, 14],
   "constantinople": ["middle", 0, -12], "cappadoce": ["start", 8, 12],
-  "bagdad": ["start", 8, 4], "alamut": ["start", 8, -8]
+  "bagdad": ["start", 8, 4], "alamut": ["start", 8, -8], "fornburg": ["start", 8, -8]
 };
 const parId = {};
 LIEUX.forEach(function (l) { parId[l.id] = l; });
@@ -140,7 +140,7 @@ const TRAJETS = [["jerusalem", "florence"], ["florence", "rome"], ["rome", "cons
   ["new-york", "nassau"], ["nassau", "la-havane"], ["la-nouvelle-orleans", "port-au-prince"],
   ["quebec", "atlantique-nord"], ["moscou", "saint-petersbourg"],
   ["grande-muraille", "macao"], ["kyoto", "osaka"], ["ravensthorpe", "jorvik"],
-  ["amritsar", "moscou"]];
+  ["amritsar", "moscou"], ["fornburg", "ravensthorpe"]];
 const gTrajets = document.getElementById("trajets");
 TRAJETS.forEach(function (paire, i) {
   const a = parId[paire[0]], b = parId[paire[1]];
