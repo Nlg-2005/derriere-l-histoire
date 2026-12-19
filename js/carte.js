@@ -19,7 +19,10 @@ function appliquerVue() {
     t.setAttribute("font-size", 11 / vue.k);
   });
   document.querySelectorAll(".point-lieu").forEach(function (c) {
-    c.setAttribute("r", 5 / vue.k + 1.5);
+    c.setAttribute("r", 3.2 / vue.k + 0.9);
+  });
+  document.querySelectorAll(".halo-lieu").forEach(function (c) {
+    c.setAttribute("r", 7 / vue.k + 1.5);
   });
 }
 function zoomer(facteur, cx, cy) {
@@ -111,9 +114,24 @@ TRAJETS.forEach(function (paire, i) {
   gTrajets.appendChild(p);
 });
 /* Points des lieux */
+const DECALAGES = {
+  "versailles": [-7, 5], "paris": [4, -6], "londres": [-6, -6],
+  "ravensthorpe": [-9, 3], "jorvik": [7, -7],
+  "florence": [-6, -6], "monteriggioni": [-9, 4], "rome": [5, 7],
+  "venise": [8, -6], "forli": [9, 3],
+  "jerusalem": [6, 6], "saint-jean-dacre": [-8, -4], "damas": [8, -6], "masyaf": [-4, -9],
+  "alexandrie": [-8, -5], "gizeh": [-7, 6], "memphis": [7, 7],
+  "athenes": [7, 4], "sparte": [-8, 7], "delphes": [-7, -7],
+  "kyoto": [-8, -5], "osaka": [-6, 7], "iga": [8, 2],
+  "boston": [7, -5], "new-york": [-4, 8],
+  "la-nouvelle-orleans": [-7, -4], "bayou-de-louisiane": [-9, 6],
+  "port-au-prince": [-8, 5], "cap-haitien": [8, -5]
+};
 const gLieux = document.getElementById("lieux");
 LIEUX.forEach(function (lieu) {
   const xy = projeter(lieu.lat, lieu.lon);
+  const dec = DECALAGES[lieu.id];
+  if (dec) { xy[0] += dec[0]; xy[1] += dec[1]; }
   const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
   g.setAttribute("class", "lieu");
   g.dataset.id = lieu.id;
