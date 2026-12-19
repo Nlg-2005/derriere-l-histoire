@@ -1738,3 +1738,21 @@ document.querySelectorAll(".btn-lire-suite").forEach(function (bouton) {
         bouton.textContent = ouvert ? "Lire la suite ↓" : "Réduire ↑";
     });
 });
+
+/* Couleurs vivantes des cartes : toutes les 5 secondes, chaque carte
+   prend au hasard la couleur d'un des 19 jeux (vert, jaune, rouge,
+   orange, bleu...), en fondu doux, sans jamais s'arrêter. */
+(function couleursVivantes() {
+    if (!document.getElementById("grille-14-jeux")) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const palette = histoires.map(function (jeu) { return jeu.couleurPrincipale; });
+    function changerCouleurs() {
+        document.querySelectorAll(".bouton-jeu").forEach(function (carte, index) {
+            setTimeout(function () {
+                const couleur = palette[Math.floor(Math.random() * palette.length)];
+                carte.style.setProperty("--btn-accent", couleur);
+            }, index * 140);
+        });
+    }
+    setInterval(changerCouleurs, 5000);
+})();

@@ -1360,3 +1360,8 @@ body::after {
 .grille-deux .carte-lore:last-child h3 { color: #e9c979; }
 .grille-deux .carte-lore:first-child:hover { box-shadow: 0 22px 48px rgba(0,0,0,.6), 0 0 36px -10px rgba(200,16,46,.55); }
 .grille-deux .carte-lore:last-child:hover { box-shadow: 0 22px 48px rgba(0,0,0,.6), 0 0 36px -10px rgba(199,158,78,.55); }
+
+/* Fondu doux quand la couleur d'une carte change (toutes les 5 secondes) */
+.bouton-ouvrir { transition: color 1.4s ease; }
+.bouton-num { transition: border-color 1.4s ease, color 1.4s ease; }
+.bouton-jeu { transition: transform 0.25s ease, box-shadow 1.4s ease, background-size 0.8s cubic-bezier(0.2, 0.7, 0.2, 1); }
