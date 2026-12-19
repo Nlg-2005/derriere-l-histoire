@@ -2891,3 +2891,61 @@ a.frise-jeu:hover {
   }
   .menu-principal.menu-ouvert a { padding: .8rem 1rem; font-size: 1.05rem; }
 }
+
+/* ===== Barre de recherche soignée, partout ===== */
+.barre-recherche-frise, .barre-outils {
+  display: flex; flex-direction: column; align-items: center; gap: .7rem;
+  margin: 1.6rem auto 0; max-width: 760px; padding: 0 1rem;
+}
+input[type="search"], .champ-recherche input {
+  width: min(680px, 100%);
+  font-family: Montserrat, sans-serif; font-size: 1.08rem; color: #fff;
+  background:
+    linear-gradient(180deg, rgba(28, 32, 48, .92), rgba(9, 11, 18, .96));
+  border: 1.5px solid rgba(199, 158, 78, .55);
+  border-radius: 999px;
+  padding: 1rem 1.5rem 1rem 3.4rem;
+  outline: none;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .07),
+    0 14px 34px rgba(0, 0, 0, .55);
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 24 24' fill='none' stroke='%23e9c979' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='7'/%3E%3Cline x1='16' y1='16' x2='21.5' y2='21.5'/%3E%3C/svg%3E"),
+    linear-gradient(180deg, rgba(28, 32, 48, .92), rgba(9, 11, 18, .96));
+  background-repeat: no-repeat;
+  background-position: 1.15rem center, center;
+  background-size: 22px 22px, cover;
+  transition: border-color .3s ease, box-shadow .3s ease, transform .3s ease;
+}
+input[type="search"]::placeholder, .champ-recherche input::placeholder {
+  color: #9a9484; font-style: italic; letter-spacing: .02em;
+}
+input[type="search"]:hover, .champ-recherche input:hover {
+  border-color: rgba(233, 201, 121, .85);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 16px 38px rgba(0,0,0,.6), 0 0 22px rgba(199,158,78,.28);
+}
+input[type="search"]:focus, .champ-recherche input:focus {
+  border-color: #e9c979;
+  transform: scale(1.015);
+  box-shadow:
+    0 0 0 3px rgba(233, 201, 121, .2),
+    0 0 34px rgba(233, 201, 121, .4),
+    0 0 54px rgba(200, 16, 46, .3),
+    0 18px 42px rgba(0, 0, 0, .65);
+}
+input[type="search"]::-webkit-search-cancel-button {
+  -webkit-appearance: none; appearance: none;
+  width: 20px; height: 20px; cursor: pointer;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ff5b74' stroke-width='3' stroke-linecap='round'%3E%3Cline x1='5' y1='5' x2='19' y2='19'/%3E%3Cline x1='19' y1='5' x2='5' y2='19'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.compteur-frise, #compteur-jeux {
+  font-family: Cinzel, serif; font-weight: 700; letter-spacing: .08em;
+  color: #e9c979; text-shadow: 0 0 14px rgba(233, 201, 121, .45);
+  margin: 0;
+}
+@media (max-width: 700px) {
+  input[type="search"], .champ-recherche input {
+    font-size: 1rem; padding: .9rem 1.1rem .9rem 3rem;
+    background-position: .95rem center, center;
+  }
+}
