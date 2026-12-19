@@ -1743,7 +1743,7 @@ document.querySelectorAll(".btn-lire-suite").forEach(function (bouton) {
    prend au hasard la couleur d'un des 19 jeux (vert, jaune, rouge,
    orange, bleu...), en fondu doux, sans jamais s'arrêter. */
 (function couleursVivantes() {
-    if (!document.getElementById("grille-14-jeux")) return;
+    /* marche sur l'accueil (cartes + lore) et dans les fiches */
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const palette = histoires.map(function (jeu) { return jeu.couleurPrincipale; });
     function changerCouleurs() {
@@ -1753,6 +1753,20 @@ document.querySelectorAll(".btn-lire-suite").forEach(function (bouton) {
                 carte.style.setProperty("--btn-accent", couleur);
             }, index * 140);
         });
+        /* Les deux cartes lore aussi, chacune sa couleur au hasard */
+        document.querySelectorAll(".carte-lore").forEach(function (carte, index) {
+            setTimeout(function () {
+                const couleur = palette[Math.floor(Math.random() * palette.length)];
+                carte.style.setProperty("--lore-accent", couleur);
+            }, index * 700);
+        });
+        /* Et dans une fiche : bordures, titres et lettrine suivent */
+        const fiche = document.getElementById("detail-jeu") || document.querySelector(".zone-detail");
+        if (fiche) {
+            const jeu = histoires[Math.floor(Math.random() * histoires.length)];
+            fiche.style.setProperty("--accent-jeu", jeu.couleurPrincipale);
+            fiche.style.setProperty("--accent-jeu-2", jeu.couleurSecondaire);
+        }
     }
     setInterval(changerCouleurs, 5000);
 })();

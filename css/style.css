@@ -1365,3 +1365,10 @@ body::after {
 .bouton-ouvrir { transition: color 1.4s ease; }
 .bouton-num { transition: border-color 1.4s ease, color 1.4s ease; }
 .bouton-jeu { transition: transform 0.25s ease, box-shadow 1.4s ease, background-size 0.8s cubic-bezier(0.2, 0.7, 0.2, 1); }
+
+/* Cartes lore : couleur vivante qui change toutes les 5 secondes */
+.grille-deux .carte-lore { border-left: 3px solid var(--lore-accent, #c8102e); transition: border-color 1.4s ease, transform 0.35s ease, box-shadow 1.4s ease; }
+.grille-deux .carte-lore h3 { color: var(--lore-accent, #ff5b74); transition: color 1.4s ease; }
+.grille-deux .carte-lore:hover { box-shadow: 0 22px 48px rgba(0,0,0,.6), 0 0 36px -10px var(--lore-accent, #c8102e); }
+/* Fiche : fondu doux des couleurs qui changent */
+.bloc-chapitre, .bloc-chapitre h2, .citation-opus, .ancre-btn { transition: border-color 1.4s ease, color 1.4s ease, background 1.4s ease; }
