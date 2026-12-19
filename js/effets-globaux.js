@@ -25,7 +25,21 @@
         appliquerCouleurs();
         setTimeout(cycle, 2500);
       }, 5000);
-    })();
+    
+  // Les cartes personnages sont recréées à chaque filtre : on les suit.
+  const grillePersos = document.getElementById("grille-persos");
+  if (grillePersos) {
+    new MutationObserver(function () {
+      grillePersos.querySelectorAll(".carte-perso").forEach(function (carte) {
+        carte.style.setProperty("--perso-couleur", couleurHasard());
+        if (!carte.classList.contains("a-reveler")) {
+          carte.classList.add("a-reveler");
+          observateur.observe(carte);
+        }
+      });
+    }).observe(grillePersos, { childList: true });
+  }
+})();
   }
   // Révélation douce des blocs quand on descend.
   const observateur = new IntersectionObserver(function (entrees) {
@@ -41,4 +55,18 @@
       element.classList.add("a-reveler");
       observateur.observe(element);
     });
+
+  // Les cartes personnages sont recréées à chaque filtre : on les suit.
+  const grillePersos = document.getElementById("grille-persos");
+  if (grillePersos) {
+    new MutationObserver(function () {
+      grillePersos.querySelectorAll(".carte-perso").forEach(function (carte) {
+        carte.style.setProperty("--perso-couleur", couleurHasard());
+        if (!carte.classList.contains("a-reveler")) {
+          carte.classList.add("a-reveler");
+          observateur.observe(carte);
+        }
+      });
+    }).observe(grillePersos, { childList: true });
+  }
 })();
