@@ -2348,3 +2348,35 @@ button { font-family: inherit; }
     .grille-atelier { grid-template-columns: 1fr; }
     .cadre-assassin { position: static; }
 }
+
+/* Atelier vivant : respiration, particules, lame, reflets */
+.assassin-vivant { transform-origin: 200px 300px; animation: respiration 4.6s ease-in-out infinite; }
+@keyframes respiration {
+    0%, 100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-5px) scale(1.008); }
+}
+.anneau-animus { transform-origin: 200px 270px; animation: anneau-tourne 46s linear infinite; }
+@keyframes anneau-tourne { to { transform: rotate(360deg); } }
+.particule { opacity: .25; animation: particule-monte 5.5s ease-in-out infinite; }
+@keyframes particule-monte {
+    0%, 100% { transform: translateY(0); opacity: .12; }
+    50% { transform: translateY(-18px); opacity: .75; }
+}
+.lame-deployee { transform-origin: 112px 340px; animation: lame-sort .38s cubic-bezier(.2,1.6,.4,1) both; }
+@keyframes lame-sort {
+    from { transform: translateY(-34px) scaleY(.25); opacity: .2; }
+    to { transform: none; opacity: 1; }
+}
+.cadre-assassin { position: sticky; overflow: hidden; }
+.cadre-assassin::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(0deg, rgba(255,255,255,.025) 0 1px, transparent 1px 4px);
+    pointer-events: none;
+}
+.choix-atelier:active, .actions-atelier button:active { transform: scale(.96); }
+.panneau-atelier h3 { animation: ville-arrive .5s ease both; }
+@media (prefers-reduced-motion: reduce) {
+    .assassin-vivant, .anneau-animus, .particule, .lame-deployee { animation: none; }
+}

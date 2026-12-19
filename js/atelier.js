@@ -54,8 +54,9 @@ function capucheSvg() {
     large: "M200 46 Q268 84 262 156 Q200 196 138 156 Q132 84 200 46 Z",
     turban: "M146 118 Q146 58 200 54 Q254 58 254 118 Q254 160 200 178 Q146 160 146 118 Z"
   };
-  return '<path d="' + formes[etat.capuche] + '" fill="' + main + '" stroke="' + sec + '" stroke-width="4"/>'
-    + '<ellipse cx="200" cy="128" rx="33" ry="42" fill="#0b0c12"/>'
+  return '<path d="' + formes[etat.capuche] + '" fill="url(#tissu)" stroke="' + sec + '" stroke-width="4"/>'
+    + '<ellipse cx="200" cy="128" rx="33" ry="42" fill="url(#visage)"/>'
+    + '<path d="M178 150 Q200 166 222 150 Q214 176 200 178 Q186 176 178 150Z" fill="rgba(0,0,0,.35)"/>'
     + '<path d="M176 122 Q188 114 198 122 M202 122 Q212 114 224 122" stroke="#e9c979" stroke-width="3" fill="none" stroke-linecap="round"/>'
     + (etat.capuche === "turban" ? '<path d="M150 104 Q200 84 250 104" stroke="' + sec + '" stroke-width="9" fill="none"/>' : "");
 }
@@ -67,8 +68,12 @@ function tenueSvg() {
   if (etat.tenue === "pirate") extra = '<path d="M150 286 Q200 306 250 286 L250 322 Q200 342 150 322Z" fill="' + sec + '"/><circle cx="200" cy="252" r="13" fill="' + metal + '"/>';
   if (etat.tenue === "viking") extra = '<path d="M142 196 Q200 168 258 196 L250 238 Q200 214 150 238Z" fill="#5b4632"/><path d="M160 240 L240 240" stroke="' + metal + '" stroke-width="7"/>';
   if (etat.tenue === "shinobi") extra = '<path d="M150 220 L250 320 M250 220 L150 320" stroke="' + sec + '" stroke-width="9" opacity=".85"/>';
-  return '<path d="M200 178 L262 206 L276 360 L244 470 L214 470 L200 386 L186 470 L156 470 L124 360 L138 206 Z" fill="' + main + '" stroke="rgba(0,0,0,.45)" stroke-width="3"/>'
-    + '<path d="M138 206 L96 330 L126 344 L156 250 Z M262 206 L304 330 L274 344 L244 250 Z" fill="' + main + '" stroke="rgba(0,0,0,.45)" stroke-width="3"/>'
+  return '<path d="M200 178 L262 206 L276 360 L244 470 L214 470 L200 386 L186 470 L156 470 L124 360 L138 206 Z" fill="url(#tissu)" stroke="rgba(0,0,0,.5)" stroke-width="3"/>'
+    + '<path d="M138 206 L96 330 L126 344 L156 250 Z M262 206 L304 330 L274 344 L244 250 Z" fill="url(#tissu)" stroke="rgba(0,0,0,.5)" stroke-width="3"/>'
+    + '<path d="M168 214 Q178 300 170 392 M232 214 Q222 300 230 392 M200 196 L200 326" stroke="rgba(0,0,0,.28)" stroke-width="5" fill="none"/>'
+    + '<path d="M150 222 Q200 246 250 222 L244 258 Q200 280 156 258Z" fill="rgba(0,0,0,.18)"/>'
+    + '<ellipse cx="140" cy="212" rx="30" ry="18" fill="url(#metal)"/><ellipse cx="260" cy="212" rx="30" ry="18" fill="url(#metal)"/>'
+    + '<path d="M104 322 L132 336 L126 366 L98 350Z M296 322 L268 336 L274 366 L302 350Z" fill="#2a2118"/>'
     + extra
     + '<rect x="146" y="326" width="108" height="34" rx="8" fill="#241a12" stroke="' + metal + '" stroke-width="3"/>'
     + symboleSvg()
@@ -100,12 +105,23 @@ function armeSvg() {
 }
 function dessiner() {
   const p = palette();
+  const particules = Array.from({length: 26}, function (_, i) {
+    const x = (i * 67) % 390 + 5, y = (i * 113) % 520 + 10;
+    return '<circle class="particule" cx="' + x + '" cy="' + y + '" r="' + (1 + i % 3) + '" fill="' + p[3] + '" style="animation-delay:' + (i * .37) + 's"/>';
+  }).join("");
   svg.innerHTML =
-    '<defs><radialGradient id="halo" cx="50%" cy="38%"><stop offset="0%" stop-color="' + p[3] + '" stop-opacity=".38"/><stop offset="100%" stop-color="#07090f" stop-opacity="0"/></radialGradient></defs>'
+    '<defs>'
+    + '<radialGradient id="halo" cx="50%" cy="38%"><stop offset="0%" stop-color="' + p[3] + '" stop-opacity=".42"/><stop offset="100%" stop-color="#07090f" stop-opacity="0"/></radialGradient>'
+    + '<linearGradient id="tissu" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="' + p[2] + '"/><stop offset="48%" stop-color="#ffffff" stop-opacity=".55"/><stop offset="52%" stop-color="' + p[2] + '"/><stop offset="100%" stop-color="#000000" stop-opacity=".55"/></linearGradient>'
+    + '<radialGradient id="visage" cx="50%" cy="34%"><stop offset="0%" stop-color="#8a6a4e"/><stop offset="58%" stop-color="#3a2b20"/><stop offset="100%" stop-color="#07080d"/></radialGradient>'
+    + '<linearGradient id="metal" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f8fafc"/><stop offset="45%" stop-color="' + p[4] + '"/><stop offset="100%" stop-color="#1f2430"/></linearGradient>'
+    + '</defs>'
     + '<rect width="400" height="540" fill="#07090f"/><rect width="400" height="540" fill="url(#halo)"/>'
-    + '<circle cx="200" cy="270" r="188" fill="none" stroke="' + p[3] + '" stroke-opacity=".35" stroke-width="2" stroke-dasharray="4 9"/>'
-    + tenueSvg() + capucheSvg() + armeSvg() + lameSvg()
-    + '<ellipse cx="200" cy="522" rx="104" ry="12" fill="#000" opacity=".55"/>';
+    + particules
+    + '<circle class="anneau-animus" cx="200" cy="270" r="188" fill="none" stroke="' + p[3] + '" stroke-opacity=".4" stroke-width="2" stroke-dasharray="4 9"/>'
+    + '<ellipse cx="200" cy="522" rx="104" ry="12" fill="#000" opacity=".55"/>'
+    + '<g class="assassin-vivant">' + tenueSvg() + capucheSvg() + armeSvg()
+    + '<g class="' + (etat.lameSortie ? "lame-deployee" : "") + '">' + lameSvg() + "</g></g>";
   majFiche();
 }
 function libelle(groupe, id) {
