@@ -1310,3 +1310,22 @@ body::after {
 }
 .carte-lore p { line-height: 1.8; }
 .carte-lore p + p { margin-top: 0.9rem; }
+
+/* Bouton Lire la suite des cartes lore */
+.btn-lire-suite {
+    margin-top: 1rem;
+    padding: 0.55rem 1.1rem;
+    background: transparent;
+    color: #e9c979;
+    border: 1px solid rgba(199, 158, 78, 0.6);
+    border-radius: 999px;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.25s ease, transform 0.2s ease, box-shadow 0.25s ease;
+}
+.btn-lire-suite:hover {
+    background: rgba(199, 158, 78, 0.12);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 22px rgba(199, 158, 78, 0.22);
+}

@@ -1726,3 +1726,13 @@ if (zoneDetail) {
             "translateY(-8px) rotateX(" + (-y * 9).toFixed(2) + "deg) rotateY(" + (x * 11).toFixed(2) + "deg)";
     });
 })();
+
+/* Cartes lore de l'accueil : bouton Lire la suite / Réduire */
+document.querySelectorAll(".btn-lire-suite").forEach(function (bouton) {
+    bouton.addEventListener("click", function () {
+        const suite = bouton.parentElement.querySelector(".lore-suite");
+        const ouvert = !suite.hidden;
+        suite.hidden = ouvert;
+        bouton.textContent = ouvert ? "Lire la suite ↓" : "Réduire ↑";
+    });
+});
