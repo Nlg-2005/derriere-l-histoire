@@ -1576,16 +1576,16 @@ function afficherFrise() {
     let ereCourante = "";
     let compteurImages = 0;
     visibles.forEach((evt, index) => {
-        // Une image generee tous les 6 evenements, alternee gauche / droite,
+        // Une image generee tous les 4 evenements, alternee gauche / droite,
         // dans le flux de la frise : on la decouvre en descendant.
-        if (index > 0 && index % 6 === 0) {
+        if (index > 0 && index % 4 === 0) {
             const coteImage = compteurImages % 2 === 0 ? "gauche" : "droite";
             const pool = IMAGES_FRISE.filter(img => img.ere === evt.ere);
             const premiere = pool[compteurImages % pool.length];
             html += '<figure class="frise-image ' + coteImage + '" data-ere="' + evt.ere + '" data-rang="' + compteurImages + '" style="--evt:' + ERES[evt.ere].couleur + '">'
                 + '<div class="frise-point"></div>'
                 + '<img src="' + premiere.image + '" alt="' + premiere.titre + '">'
-                + '<figcaption>' + premiere.titre + '</figcaption>'
+                + '<figcaption>' + ERES[evt.ere].nom + ' — ' + premiere.titre + '</figcaption>'
                 + '</figure>';
             compteurImages++;
         }
@@ -1669,7 +1669,7 @@ function lancerRotationImages() {
             setTimeout(() => {
                 img.src = pool[rang].image;
                 img.alt = pool[rang].titre;
-                legende.textContent = pool[rang].titre;
+                legende.textContent = ERES[slot.dataset.ere].nom + ' — ' + pool[rang].titre;
                 img.classList.remove("fondu");
             }, 900);
         }, 20000 + (parseInt(slot.dataset.rang, 10) % 5) * 1700);
