@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atelier — Crée ton Assassin — Derrière l'Histoire</title>
+    <link rel="icon" type="image/svg+xml" href="../images/favicon.svg?v=3">
+    <meta name="theme-color" content="#050608">
+    <link rel="stylesheet" href="../css/style.css?v=30">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="topbar">
+        <div class="brand">ANIMUS <span>// CONFRÉRIE</span></div>
+        <nav class="nav-links">
+            <a href="index.html">Accueil</a>
+            <a href="index.html#jeux-14">Les 19 Jeux</a>
+            <a href="factions.html">Factions</a>
+            <a href="carte.html">Carte</a>
+            <a href="atelier.html" aria-current="page">Atelier</a>
+        </nav>
+    </header>
+    <main class="conteneur conteneur-carte">
+        <section class="section-bloc">
+            <p class="tag-animus">ATELIER // CRÉE TON ASSASSIN</p>
+            <h2 class="titre-factions">L'Atelier de la Confrérie</h2>
+            <p class="intro-factions">Choisis la capuche, la tenue, les couleurs, la lame secrète, l'arme et le symbole. Ton Assassin change immédiatement, puis donne-lui un nom, une ville et une époque.</p>
+            <div class="grille-atelier">
+                <div class="cadre-assassin">
+                    <svg id="assassin-svg" viewBox="0 0 400 540" role="img" aria-label="Aperçu de ton Assassin"></svg>
+                    <div class="actions-atelier">
+                        <button type="button" id="btn-lame">Déployer la lame</button>
+                        <button type="button" id="btn-hasard">Assassin au hasard</button>
+                        <button type="button" id="btn-telecharger">Télécharger l'image</button>
+                    </div>
+                </div>
+                <div class="panneau-atelier">
+                    <h3>Capuche</h3><div class="choix-groupe" id="choix-capuche"></div>
+                    <h3>Tenue</h3><div class="choix-groupe" id="choix-tenue"></div>
+                    <h3>Couleurs</h3><div class="choix-groupe" id="choix-palette"></div>
+                    <h3>Lame secrète</h3><div class="choix-groupe" id="choix-lame"></div>
+                    <h3>Arme principale</h3><div class="choix-groupe" id="choix-arme"></div>
+                    <h3>Symbole</h3><div class="choix-groupe" id="choix-symbole"></div>
+                    <h3>Identité</h3>
+                    <div class="identite-atelier">
+                        <label>Nom <input id="nom-assassin" type="text" placeholder="Ex. : Malik de Jérusalem"></label>
+                        <label>Ville <input id="ville-assassin" type="text" placeholder="Ex. : Jérusalem"></label>
+                        <label>Époque <input id="epoque-assassin" type="text" placeholder="Ex. : 1191, Troisième Croisade"></label>
+                    </div>
+                    <article id="fiche-assassin" class="detail-lieu fiche-atelier"></article>
+                </div>
+            </div>
+        </section>
+    </main>
+    <footer class="pied-page">
+        <p>Projet de fan, non affilié à Ubisoft. Assassin's Creed est une marque d'Ubisoft.</p>
+    </footer>
+    <script src="../js/atelier.js?v=1"></script>
+</body>
+</html>
