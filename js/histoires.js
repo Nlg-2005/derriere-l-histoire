@@ -10,7 +10,7 @@ const histoires = [
         relique: "La Pomme d'Éden",
         citation: "« Nous agissons dans l'ombre pour servir la lumière. »",
         epoque: "1191 — Troisième Croisade (Terre Sainte : Masyaf, Jérusalem, Acre, Damas)",
-        image: "https://wallpapercave.com/wp/wp4765882.jpg",
+        image: "ac1",
         couleurPrincipale: "#38bdf8",
         couleurSecondaire: "#93c5fd",
         couleurGlow: "rgba(56, 189, 248, 0.24)",
@@ -48,7 +48,7 @@ const histoires = [
         relique: "La Pomme d'Éden & Le Bâton Papal",
         citation: "« Être sage commence par reconnaître que l'on est ignorant. »",
         epoque: "1476–1499 — Renaissance Italienne (Florence, Monteriggioni, Toscane, Forlì, Venise, Rome)",
-        image: "https://img3.wallspic.com/previews/8/2/4/2/42428/42428-assassins_creed_ii-assassins_creed_2-ezio_auditore-assassins_creed_brotherhood-building-x750.jpg",
+        image: "ac2",
         couleurPrincipale: "#e5a93c",
         couleurSecondaire: "#f3c669",
         couleurGlow: "rgba(229, 169, 60, 0.24)",
@@ -86,7 +86,7 @@ const histoires = [
         relique: "La Pomme d'Éden",
         citation: "« La vengeance est un fardeau ; bâtir l'avenir exige une confrérie. »",
         epoque: "1500–1507 — Rome et Italie Centrale (Monteriggioni, Rome, Viana)",
-        image: "https://staticctf.ubisoft.com/J3yJr34U2pZ2Ieem48Dwy9uqj5PNUQTn/1JGRgqSTqKmO1Bveq5p1WO/4ebac6e2922869a4bec387b402977540/acb_searchthumb_Mobile.jpg",
+        image: "brotherhood",
         couleurPrincipale: "#e11d48",
         couleurSecondaire: "#f59e0b",
         couleurGlow: "rgba(225, 29, 72, 0.24)",
@@ -123,7 +123,7 @@ const histoires = [
         relique: "Les Clés de Masyaf & La Pomme d'Éden",
         citation: "« Je n'ai été qu'un messager à travers le temps. »",
         epoque: "1511–1512 — Constantinople et Masyaf (Empire Ottoman et Syrie)",
-        image: "https://images8.alphacoders.com/469/469555.png",
+        image: "revelations",
         couleurPrincipale: "#f97316",
         couleurSecondaire: "#fbbf24",
         couleurGlow: "rgba(249, 115, 22, 0.24)",
@@ -160,7 +160,7 @@ const histoires = [
         relique: "Le Grand Temple Isu & La Clé",
         citation: "« Personne ne doit être esclave de la volonté d'un autre. »",
         epoque: "1754–1783 — Guerre d'Indépendance Américaine (Boston, New York, La Frontière)",
-        image: "https://img-eshop.cdn.nintendo.net/i/b0477a4794e1d79a23bb412d78bebec69078d6d3cc2df48f44130d00368807b1.jpg",
+        image: "ac3",
         couleurPrincipale: "#3b82f6",
         couleurSecondaire: "#93c5fd",
         couleurGlow: "rgba(59, 130, 246, 0.24)",
@@ -198,7 +198,7 @@ const histoires = [
         relique: "L'Observatoire Isu",
         citation: "« Pour quoi je me bats ? Pour l'or, pour la liberté... ou pour un monde qui a du sens. »",
         epoque: "1715–1722 — Âge d'Or de la Piraterie (Caraïbes, Nassau, La Havane, Kingston)",
-        image: "https://images7.alphacoders.com/510/510000.jpg",
+        image: "black-flag",
         couleurPrincipale: "#14b8a6",
         couleurSecondaire: "#fbbf24",
         couleurGlow: "rgba(20, 184, 166, 0.24)",
@@ -235,7 +235,7 @@ const histoires = [
         relique: "Le Manuscrit & Les Sites Précurseurs",
         citation: "« Je fais mon propre destin. »",
         epoque: "1752–1760 — Guerre de Sept Ans (Atlantique Nord, Vallée de la rivière, New York)",
-        image: "https://wallpapercave.com/wp/wp2212989.png",
+        image: "rogue",
         couleurPrincipale: "#ef4444",
         couleurSecondaire: "#67e8f9",
         couleurGlow: "rgba(239, 68, 68, 0.24)",
@@ -272,7 +272,7 @@ const histoires = [
         relique: "L'Épée d'Éden",
         citation: "« Les idéaux sont des choses précieuses, mais le prix à payer est souvent le sang. »",
         epoque: "1789–1794 — Révolution Française (Paris et Versailles)",
-        image: "https://static.posters.cz/image/750/posters/assassin-s-creed-unity-cover-i22385.jpg",
+        image: "unity",
         couleurPrincipale: "#38bdf8",
         couleurSecondaire: "#f43f5e",
         couleurGlow: "rgba(56, 189, 248, 0.24)",
@@ -309,7 +309,7 @@ const histoires = [
         relique: "Le Suaire d'Éden",
         citation: "« Londres n'appartient pas aux tyrans : elle appartient à ceux qui y travaillent et y vivent. »",
         epoque: "1868 — Révolution Industrielle (Londres Victorien)",
-        image: "https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/fad52723-7c44-4713-834e-db17d96d7bca/d9okbxl-1f7363ce-cbc5-4cf3-9ec5-7fa10f12f0bd.jpg/v1/fill/w_1024,h_1282,q_75,strp/assassin_s_creed_syndicate_cover_art_by_gingerjmez_d9okbxl-fullview.jpg?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7ImhlaWdodCI6Ijw9MTI4MiIsInBhdGgiOiJcL2ZcL2ZhZDUyNzIzLTdjNDQtNDcxMy04MzRlLWRiMTdkOTZkN2JjYVwvZDlva2J4bC0xZjczNjNjZS1jYmM1LTRjZjMtOWVjNS03ZmExMGYxMmYwYmQuanBnIiwid2lkdGgiOiI8PTEwMjQifV1dLCJhdWQiOlsidXJuOnNlcnZpY2U6aW1hZ2Uub3BlcmF0aW9ucyJdfQ.1u3Q6tEbXoA4HewVYsdygM-Y4vGkB3JU_SOyoVJ3WZ4",
+        image: "syndicate",
         couleurPrincipale: "#10b981",
         couleurSecondaire: "#d97706",
         couleurGlow: "rgba(16, 185, 129, 0.24)",
@@ -346,7 +346,7 @@ const histoires = [
         relique: "La Pomme d'Éden & Le Caveau de Siwa",
         citation: "« Quand le sommeil prend fin, l'ombre veille. »",
         epoque: "49–44 av. J.-C. — Égypte Ptolémaïque et Rome",
-        image: "https://posterspy.com/wp-content/uploads/2018/02/AC_Origins_Poster_FINAL_low-480x640.jpg",
+        image: "origins",
         couleurPrincipale: "#f59e0b",
         couleurSecondaire: "#fde68a",
         couleurGlow: "rgba(245, 158, 11, 0.25)",
@@ -383,7 +383,7 @@ const histoires = [
         relique: "La Lance Brisée de Léonidas & Le Bâton d'Hermès",
         citation: "« Ce que l'on choisit d'être pèse plus lourd que le sang qui coule dans nos veines. »",
         epoque: "431–422 av. J.-C. — Grèce Antique (Guerre du Péloponnèse)",
-        image: "https://wallpapers.com/images/hd/assassin-s-creed-odyssey-game-poster-c0l3p9wqxo2ufttc.jpg",
+        image: "odyssey",
         couleurPrincipale: "#0ea5e9",
         couleurSecondaire: "#f59e0b",
         couleurGlow: "rgba(14, 165, 233, 0.25)",
@@ -420,7 +420,7 @@ const histoires = [
         relique: "Le Temple d'Yggdrasil & La Pomme d'Éden",
         citation: "« La gloire ne vaut rien si elle exige de trahir les siens. »",
         epoque: "873–878 — Âge des Vikings (Norvège et Angleterre)",
-        image: "https://mir-s3-cdn-cf.behance.net/project_modules/max_1200/5911ba98508203.5ede193706e8c.png",
+        image: "valhalla",
         couleurPrincipale: "#34d399",
         couleurSecondaire: "#60a5fa",
         couleurGlow: "rgba(52, 211, 153, 0.24)",
@@ -458,7 +458,7 @@ const histoires = [
         relique: "Le Disque Mémoriel Isu d'Alamut",
         citation: "« Dans le sable et l'ombre se cachent parfois les vérités que l'on redoute le plus. »",
         epoque: "861 — Âge d'Or Islamique (Bagdad et Alamut)",
-        image: "https://wallpapercave.com/wp/wp11468139.jpg",
+        image: "mirage",
         couleurPrincipale: "#fbbf24",
         couleurSecondaire: "#38bdf8",
         couleurGlow: "rgba(251, 191, 36, 0.25)",
@@ -494,7 +494,7 @@ const histoires = [
         relique: "Le Coffre Sacré d'Iga & Reliques Anciennes",
         citation: "« L'ombre frappe sans bruit, mais la justice laisse une empreinte durable. »",
         epoque: "1579–1582 — Japon Féodal / Fin de l'ère Sengoku (Iga, Kyoto, Osaka, Azuchi)",
-        image: "https://cdnb.artstation.com/p/assets/images/images/076/479/481/large/adrien-gorh3afxqaerlht.jpg?1717072695",
+        image: "shadows",
         couleurPrincipale: "#e11d48",
         couleurSecondaire: "#fca5a5",
         couleurGlow: "rgba(225, 29, 72, 0.28)",
@@ -558,7 +558,7 @@ function mettreAJourAffichageJeux() {
         const carteBtn = document.createElement("a");
         carteBtn.href = `jeu.html?id=${jeu.id}`;
         carteBtn.className = "bouton-jeu";
-        carteBtn.style.backgroundImage = `url('${jeu.image}')`;
+        carteBtn.style.backgroundImage = `url('${IMAGES_JEUX[jeu.image]}')`;
         carteBtn.style.setProperty("--btn-accent", jeu.couleurPrincipale);
 
         carteBtn.innerHTML = `
@@ -616,7 +616,7 @@ if (zoneDetail) {
     const suivant = indexJeu < histoires.length - 1 ? histoires[indexJeu + 1] : null;
 
     zoneDetail.innerHTML = `
-        <header class="entete-dossier" style="background-image: url('${jeu.image}');">
+        <header class="entete-dossier" style="background-image: url('${IMAGES_JEUX[jeu.image]}');">
             <div class="entete-dossier-contenu">
                 <p class="tag-animus">ARCHIVE MÉMOIRE #${jeu.num} // SORTIE ${jeu.anneeSortie}</p>
                 <h1>${jeu.titre}</h1>

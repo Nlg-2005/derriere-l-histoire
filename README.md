@@ -9,6 +9,7 @@ Le site grandira page par page : personnages, factions, carte du monde, atelier,
 - `html/index.html` — page d'accueil : devise, guerre secrète, recherche et grille des jeux.
 - `html/jeu.html` — fiche détaillée d'un jeu, remplie par JavaScript selon l'adresse (`?id=`).
 - `js/histoires.js` — les données des jeux et l'affichage (recherche, filtres, fiches).
+- `js/images-data.js` — les 14 illustrations originales générées, une par jeu (aucune image officielle).
 - `css/style.css` — le style : noir nuit, rouge et or, polices Cinzel et Montserrat.
 
 ## Ouvrir le site en local
