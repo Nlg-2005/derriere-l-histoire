@@ -1749,3 +1749,22 @@ html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) {
     .bloc-faction::before { animation: none; }
 }
+
+.retour-factions { text-align: center; margin: 30px 0 10px; }
+.btn-retour-factions {
+    font-family: Cinzel, serif;
+    font-weight: 700;
+    font-size: 1rem;
+    color: #050608;
+    background: linear-gradient(100deg, var(--faction-couleur), var(--faction-couleur-2, #e9c979));
+    border: none;
+    border-radius: 999px;
+    padding: 14px 30px;
+    cursor: pointer;
+    box-shadow: 0 14px 36px rgba(0,0,0,.55), 0 0 26px var(--faction-couleur);
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+.btn-retour-factions:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 18px 44px rgba(0,0,0,.6), 0 0 52px var(--faction-couleur);
+}

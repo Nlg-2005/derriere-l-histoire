@@ -1577,7 +1577,10 @@ function afficherFaction(faction) {
     <section class="bloc-faction"><h3>Combattants et membres</h3>
       <div class="grille-soldats">${soldats}</div></section>
     <section class="bloc-faction"><h3>Jeux où on les croise</h3>
-      <div class="pastilles-jeux">${jeux}</div></section>`;
+      <div class="pastilles-jeux">${jeux}</div></section>
+    <div class="retour-factions">
+      <button type="button" class="btn-retour-factions" onclick="document.getElementById('boutons-factions').scrollIntoView({ behavior: 'smooth' })">↑ Revenir aux factions</button>
+    </div>`;
   document.querySelectorAll(".bouton-faction").forEach(b =>
     b.classList.toggle("actif", b.dataset.id === faction.id));
 }
