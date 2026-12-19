@@ -15,8 +15,9 @@ let vue = { x: 0, y: 0, k: 1 };
 function appliquerVue() {
   monde.setAttribute("transform", "translate(" + vue.x + " " + vue.y + ") scale(" + vue.k + ")");
   document.querySelectorAll(".nom-lieu").forEach(function (t) {
-    t.style.opacity = vue.k > 1.6 ? 1 : 0;
-    t.setAttribute("font-size", 11 / vue.k);
+    t.style.opacity = vue.k > 2.1 ? 1 : 0;
+    t.setAttribute("font-size", 10.5 / vue.k);
+    t.setAttribute("stroke-width", 3.2 / vue.k);
   });
   document.querySelectorAll(".point-lieu").forEach(function (c) {
     c.setAttribute("r", 3.2 / vue.k + 0.9);
@@ -114,30 +115,29 @@ TRAJETS.forEach(function (paire, i) {
   gTrajets.appendChild(p);
 });
 /* Points des lieux */
-const DECALAGES = {
-  "versailles": [-7, 5], "paris": [4, -6], "londres": [-6, -6],
-  "ravensthorpe": [-9, 3], "jorvik": [7, -7],
-  "florence": [-6, -6], "monteriggioni": [-9, 4], "rome": [5, 7],
-  "venise": [8, -6], "forli": [9, 3],
-  "jerusalem": [6, 6], "saint-jean-dacre": [-8, -4], "damas": [8, -6], "masyaf": [-4, -9],
-  "alexandrie": [-8, -5], "gizeh": [-7, 6], "memphis": [7, 7],
-  "athenes": [7, 4], "sparte": [-8, 7], "delphes": [-7, -7],
-  "kyoto": [-8, -5], "osaka": [-6, 7], "iga": [8, 2],
-  "boston": [7, -5], "new-york": [-4, 8],
-  "la-nouvelle-orleans": [-7, -4], "bayou-de-louisiane": [-9, 6],
-  "port-au-prince": [-8, 5], "cap-haitien": [8, -5]
+const ETIQUETTES = {
+  "versailles": ["end", -6, 10], "paris": ["start", 6, -6], "londres": ["end", -6, -4],
+  "ravensthorpe": ["end", -6, 8], "jorvik": ["start", 6, -6],
+  "florence": ["end", -6, -4], "monteriggioni": ["end", -6, 10], "rome": ["start", 6, 10],
+  "venise": ["start", 6, -6], "forli": ["start", 6, 8],
+  "jerusalem": ["start", 6, 10], "acre": ["end", -6, -4], "damas": ["start", 6, -6], "masyaf": ["end", -6, -6],
+  "alexandrie": ["end", -6, -4], "gizeh": ["end", -6, 10], "memphis": ["start", 6, 10],
+  "athenes": ["start", 6, 4], "sparte": ["end", -6, 8], "delphes": ["end", -6, -6],
+  "kyoto": ["end", -6, -4], "osaka": ["end", -6, 10], "iga": ["start", 6, 4],
+  "boston": ["start", 6, -4], "new-york": ["end", -6, 10],
+  "constantinople": ["middle", 0, -10], "cappadoce": ["start", 6, 8],
+  "bagdad": ["start", 6, 4], "alamut": ["start", 6, -6]
 };
 const gLieux = document.getElementById("lieux");
 LIEUX.forEach(function (lieu) {
   const xy = projeter(lieu.lat, lieu.lon);
-  const dec = DECALAGES[lieu.id];
-  if (dec) { xy[0] += dec[0]; xy[1] += dec[1]; }
   const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
   g.setAttribute("class", "lieu");
   g.dataset.id = lieu.id;
-  g.innerHTML = '<circle class="halo-lieu" cx="' + xy[0] + '" cy="' + xy[1] + '" r="10" fill="' + lieu.couleur + '"></circle>'
-    + '<circle class="point-lieu" cx="' + xy[0] + '" cy="' + xy[1] + '" r="4" fill="' + lieu.couleur + '"></circle>'
-    + '<text class="nom-lieu" x="' + (xy[0] + 8) + '" y="' + (xy[1] - 8) + '">' + lieu.nom + "</text>";
+  const et = ETIQUETTES[lieu.id] || ["start", 6, -6];
+  g.innerHTML = '<circle class="halo-lieu" cx="' + xy[0] + '" cy="' + xy[1] + '" r="7" fill="' + lieu.couleur + '"></circle>'
+    + '<circle class="point-lieu" cx="' + xy[0] + '" cy="' + xy[1] + '" r="3" fill="' + lieu.couleur + '"></circle>'
+    + '<text class="nom-lieu" text-anchor="' + et[0] + '" x="' + (xy[0] + et[1]) + '" y="' + (xy[1] + et[2]) + '">' + lieu.nom + "</text>";
   g.addEventListener("click", function () { afficherLieu(lieu); });
   gLieux.appendChild(g);
 });

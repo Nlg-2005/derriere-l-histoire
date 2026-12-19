@@ -1907,3 +1907,12 @@ html { scroll-behavior: smooth; }
     .barre-carte { justify-content: center; }
     .barre-carte .controles-carte button { flex: 1; }
 }
+
+/* Carte : étiquettes fines et lisibles, halos discrets */
+.nom-lieu {
+    letter-spacing: 0.04em;
+    stroke-linejoin: round;
+}
+.halo-lieu { opacity: .20; }
+.lieu.actif .halo-lieu { opacity: .45; }
+.point-lieu { stroke-width: 0.6; }
