@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Les Personnages — Derrière l'Histoire</title>
+  <meta name="theme-color" content="#050608">
+  <link rel="icon" href="../images/favicon.svg?v=3" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/style.css?v=36">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html">ANIMUS // CONFRÉRIE</a>
+<nav class="nav-links">
+            <a href="index.html">Accueil</a>
+            <a href="index.html#jeux-14">Les 19 Jeux</a>
+            <a href="personnages.html">Personnages</a>
+      <a href="factions.html">Factions</a>
+            <a href="carte.html">Carte</a>
+            <a href="frise.html">Frise</a>
+        </nav>
+  </header>
+
+  <main class="conteneur">
+    <p class="tag-animus">ARCHIVES GÉNÉTIQUES // 240 PERSONNAGES</p>
+    <h1 class="titre-factions">Les Visages de la Guerre Secrète</h1>
+    <p class="intro-factions">Héros, alliés, antagonistes, Isu et types génériques des 19 jeux : cherche un nom, filtre par camp, clique sur une carte pour ouvrir sa fiche complète.</p>
+
+    <div class="barre-recherche-frise">
+      <input type="search" id="recherche-persos" placeholder="Rechercher un personnage, une affiliation, une époque…" aria-label="Rechercher un personnage">
+      <p id="compteur-persos" class="compteur-frise"></p>
+    </div>
+    <div class="filtres-frise">
+      <button type="button" class="filtre-camp actif" data-camp="tous">Tous</button>
+      <button type="button" class="filtre-camp" data-camp="assassins">Assassins</button>
+      <button type="button" class="filtre-camp" data-camp="templiers">Templiers</button>
+      <button type="button" class="filtre-camp" data-camp="allies">Alliés</button>
+      <button type="button" class="filtre-camp" data-camp="antagonistes">Antagonistes</button>
+      <button type="button" class="filtre-camp" data-camp="isu-present">Isu et présent</button>
+    </div>
+
+    <section id="fiche-perso" hidden></section>
+    <section id="grille-persos" class="grille-persos"></section>
+  </main>
+
+  <footer class="pied-page">
+    <p>Projet de fan, non affilié à Ubisoft.</p>
+  </footer>
+
+  <script src="../js/personnages.js?v=1"></script>
+</body>
+</html>
