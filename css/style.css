@@ -1511,3 +1511,125 @@ html { scroll-behavior: smooth; }
 .embleme-hero:hover {
     filter: drop-shadow(0 0 34px rgba(200, 16, 46, 0.85)) drop-shadow(0 0 90px rgba(199, 158, 78, 0.55));
 }
+
+/* ===== Page Factions ===== */
+.intro-factions { color: #cbd5e1; max-width: 760px; }
+.boutons-factions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 18px;
+}
+.bouton-faction {
+    font-family: Cinzel, serif;
+    font-weight: 700;
+    font-size: 0.92rem;
+    color: #e5e7eb;
+    background: rgba(15, 18, 24, 0.85);
+    border: 1px solid var(--faction-couleur);
+    border-radius: 999px;
+    padding: 10px 18px;
+    cursor: pointer;
+    transition: box-shadow 0.35s ease, background 0.35s ease, transform 0.35s ease;
+}
+.bouton-faction:hover {
+    box-shadow: 0 0 18px var(--faction-couleur), 0 0 46px var(--faction-couleur);
+    transform: translateY(-2px);
+}
+.bouton-faction.actif {
+    background: var(--faction-couleur);
+    color: #050608;
+    box-shadow: 0 0 22px var(--faction-couleur);
+}
+#detail-faction { margin-top: 26px; }
+.faction-entete {
+    min-height: 340px;
+    border-radius: 18px;
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 28px;
+    border: 1px solid var(--faction-couleur);
+    box-shadow: 0 24px 60px rgba(0,0,0,.65), 0 0 44px var(--faction-couleur);
+    animation: respiration-image 16s ease-in-out infinite alternate;
+}
+.faction-entete h2 {
+    font-family: Cinzel, serif;
+    font-size: clamp(1.9rem, 5vw, 3.2rem);
+    margin: 6px 0 0;
+    color: #fff;
+    text-shadow: 0 0 24px var(--faction-couleur);
+}
+.faction-devise {
+    font-family: Cinzel, serif;
+    font-weight: 700;
+    color: var(--faction-couleur-2, #e9c979);
+    letter-spacing: 0.06em;
+    margin: 0;
+    text-shadow: 0 2px 14px rgba(0,0,0,.9);
+}
+.bloc-faction {
+    margin-top: 22px;
+    padding: 24px 28px;
+    border-radius: 16px;
+    background: linear-gradient(160deg, rgba(20,24,32,.92), rgba(8,10,14,.96));
+    border: 1px solid rgba(255,255,255,.08);
+    border-left: 4px solid var(--faction-couleur);
+    box-shadow: 0 18px 44px rgba(0,0,0,.5);
+    line-height: 1.75;
+    color: #e2e8f0;
+}
+.bloc-faction h3 {
+    font-family: Cinzel, serif;
+    color: var(--faction-couleur);
+    margin-top: 0;
+    letter-spacing: 0.04em;
+}
+.grille-soldats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 16px;
+}
+.carte-soldat {
+    padding: 18px;
+    border-radius: 14px;
+    background: rgba(255,255,255,.03);
+    border: 1px solid rgba(255,255,255,.09);
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+.carte-soldat:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 36px rgba(0,0,0,.55), 0 0 26px var(--faction-couleur);
+}
+.carte-soldat h4 {
+    font-family: Cinzel, serif;
+    margin: 0 0 4px;
+    color: #fff;
+}
+.soldat-role {
+    color: var(--faction-couleur-2, #e9c979);
+    font-weight: 600;
+    margin: 0 0 8px;
+}
+.pastilles-jeux { display: flex; flex-wrap: wrap; gap: 10px; }
+.pastille-jeu {
+    color: #e5e7eb;
+    text-decoration: none;
+    border: 1px solid var(--faction-couleur);
+    border-radius: 999px;
+    padding: 8px 16px;
+    font-weight: 600;
+    transition: box-shadow 0.3s ease, background 0.3s ease;
+}
+.pastille-jeu:hover {
+    background: var(--faction-couleur);
+    color: #050608;
+    box-shadow: 0 0 20px var(--faction-couleur);
+}
+@media (max-width: 640px) {
+    .faction-entete { min-height: 240px; padding: 20px; }
+    .bloc-faction { padding: 18px; }
+    .bouton-faction { padding: 12px 16px; }
+}
