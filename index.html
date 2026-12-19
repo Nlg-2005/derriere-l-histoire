@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ANIMUS // ARCHIVES — Les 14 Histoires d'Assassin's Creed</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header class="topbar">
+        <div class="brand">ANIMUS <span>// CONFRÉRIE</span></div>
+        <nav class="nav-links">
+            <a href="#devise">La Devise</a>
+            <a href="#lore">L'Ombre</a>
+            <a href="#jeux-14">Les 14 Jeux</a>
+        </nav>
+    </header>
+
+    <section id="devise" class="hero-animus">
+        <div class="hero-inner">
+            <p class="tag-animus">SYNCHRONISATION GÉNÉTIQUE // ARCHIVES CONFIDENTIELLES</p>
+            <h1>« RIEN N'EST VRAI,<br><span>TOUT EST PERMIS. »</span></h1>
+            <p class="hero-texte">
+                Dans le silence des toits et l'obscurité des ruelles, la Confrérie agit là où le monde refuse de regarder. Explorez les récits détaillés des <strong>14 jeux principaux</strong> d'<em>Assassin's Creed</em> : contexte historique, intrigue complète, présent et civilisation Isu.
+            </p>
+            <div class="hero-actions">
+                <a href="#jeux-14" class="btn-rouge">Choisir un des 14 Jeux</a>
+                <a href="#lore" class="btn-contour">Comprendre la Guerre Secrète</a>
+            </div>
+        </div>
+    </section>
+
+    <main class="conteneur">
+        <section id="lore" class="section-bloc">
+            <h2>Dans l'Ombre de l'Histoire</h2>
+            <div class="grille-deux">
+                <article class="carte-lore">
+                    <h3>La Voie de la Discrétion</h3>
+                    <p>
+                        Un Assassin avance dans l'ombre, observe en silence et frappe avec précision sans jamais chercher la gloire. Le Credo n'est pas un dogme aveugle : c'est un rappel constant que les illusions du pouvoir doivent être remises en question et que chacun est responsable de ses actes.
+                    </p>
+                </article>
+                <article class="carte-lore">
+                    <h3>Assassins contre Templiers</h3>
+                    <p>
+                        À travers les siècles, l'Ordre des Templiers cherche à imposer la paix et l'ordre par le contrôle et les Fragments d'Éden, tandis que les Assassins défendent le libre arbitre et l'indépendance de l'humanité.
+                    </p>
+                </article>
+            </div>
+        </section>
+
+        <section id="jeux-14" class="section-bloc">
+            <div class="entete-jeux">
+                <div>
+                    <h2>Les 14 Jeux Principaux</h2>
+                    <p class="texte-secondaire">
+                        Recherchez un héros, une ville ou une époque, ou cliquez directement sur un jeu pour ouvrir son dossier complet.
+                    </p>
+                </div>
+
+                <div class="barre-outils">
+                    <input
+                        type="search"
+                        id="recherche-jeu"
+                        class="champ-recherche"
+                        placeholder="Rechercher (ex. Ezio, Rome, Bagdad, 2017, Shadows...)"
+                        aria-label="Rechercher un jeu"
+                    >
+                    <span id="compteur-jeux" class="compteur-jeux">14 / 14 opus affichés</span>
+                </div>
+
+                <div class="filtres-rapides" id="filtres-epoques">
+                    <button class="filtre-btn actif" data-filtre="tous">Tous (14)</button>
+                    <button class="filtre-btn" data-filtre="antiquite">Antiquité & Vikings</button>
+                    <button class="filtre-btn" data-filtre="croisades-renaissance">Croisades & Renaissance</button>
+                    <button class="filtre-btn" data-filtre="ameriques-europe">Amériques & Europe</button>
+                    <button class="filtre-btn" data-filtre="japon">Japon Féodal</button>
+                </div>
+            </div>
+
+            <div id="grille-14-jeux" class="grille-14"></div>
+        </section>
+    </main>
+
+    <footer class="pied-page">
+        <p>Archives de l'Animus — Nous agissons dans l'ombre pour servir la lumière.</p>
+    </footer>
+
+    <script src="histoires.js"></script>
+</body>
+</html>

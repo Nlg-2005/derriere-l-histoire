@@ -1,0 +1,11 @@
+# Secrets et variables locales
+.env
+.env.*
+
+# Fichiers système
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Réglages personnels de l'éditeur
+.vscode/
