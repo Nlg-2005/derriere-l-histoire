@@ -1476,3 +1476,38 @@ html { scroll-behavior: smooth; }
 }
 .camp-assassins { color: #ff5b74; }
 .camp-templiers { color: #e9c979; }
+
+/* Halo quand la souris passe : grande phrase du hero + boutons */
+.hero-animus h1 {
+    transition: filter 0.45s ease, transform 0.45s ease;
+    cursor: default;
+}
+.hero-animus h1:hover {
+    filter:
+        drop-shadow(0 0 14px rgba(233, 201, 121, 0.85))
+        drop-shadow(0 0 42px rgba(200, 16, 46, 0.65))
+        drop-shadow(0 0 90px rgba(200, 16, 46, 0.40));
+    transform: scale(1.015);
+}
+.tag-animus { transition: text-shadow 0.4s ease, letter-spacing 0.4s ease; }
+.tag-animus:hover {
+    text-shadow: 0 0 16px rgba(255, 59, 87, 0.95), 0 0 40px rgba(200, 16, 46, 0.6);
+    letter-spacing: 0.32em;
+}
+.btn-rouge:hover {
+    box-shadow:
+        0 0 0 1px rgba(255,255,255,.35),
+        0 14px 44px rgba(200, 16, 46, 0.75),
+        0 0 70px rgba(200, 16, 46, 0.55);
+}
+.btn-contour:hover {
+    box-shadow:
+        0 0 0 1px rgba(233, 201, 121, 0.7),
+        0 14px 44px rgba(199, 158, 78, 0.45),
+        0 0 70px rgba(199, 158, 78, 0.35);
+    text-shadow: 0 0 14px rgba(233, 201, 121, 0.8);
+}
+.embleme-hero { transition: filter 0.45s ease; }
+.embleme-hero:hover {
+    filter: drop-shadow(0 0 34px rgba(200, 16, 46, 0.85)) drop-shadow(0 0 90px rgba(199, 158, 78, 0.55));
+}
