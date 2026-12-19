@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Navires et Véhicules — Derrière l'Histoire</title>
+  <meta name="theme-color" content="#050608">
+  <link rel="icon" href="../images/favicon.svg?v=3" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/style.css?v=40">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html">ANIMUS // CONFRÉRIE</a>
+    <nav class="menu-principal">
+      <a href="index.html">Accueil</a>
+      <a href="index.html#jeux-14">Les 19 Jeux</a>
+      <a href="personnages.html">Personnages</a>
+      <a href="factions.html">Factions</a>
+      <a href="carte.html">Carte</a>
+      <a href="frise.html">Frise</a>
+      <a href="navires.html" aria-current="page">Navires</a>
+      <a href="animaux.html">Animaux</a>
+    </nav>
+  </header>
+
+  <main class="conteneur">
+    <p class="tag-animus">ARCHIVES MARITIMES // 60 FICHES</p>
+    <h1 class="titre-factions">Les Navires de la Guerre Secrète</h1>
+    <p class="intro-factions">Jackdaw, Morrigan, Adrestia, drakkars, machines de Léonard, trains et montures : cherche, filtre par type, clique sur une carte pour ouvrir sa fiche complète.</p>
+
+    <div class="barre-recherche-frise">
+      <input type="search" id="recherche-cat" placeholder="Rechercher…" aria-label="Rechercher">
+      <p id="compteur-cat" class="compteur-frise"></p>
+    </div>
+    <div class="filtres-frise">
+      <button type="button" class="filtre-camp actif" data-camp="tous">Tous</button>
+      <button type="button" class="filtre-camp" data-camp="navire">Navires</button>
+      <button type="button" class="filtre-camp" data-camp="vehicule">Véhicules</button>
+      <button type="button" class="filtre-camp" data-camp="monture">Montures</button>
+    </div>
+
+    <section id="fiche-cat" hidden></section>
+    <section id="grille-cat" class="grille-persos"></section>
+  </main>
+
+  <footer class="pied-page">
+    <p>Projet de fan, non affilié à Ubisoft.</p>
+  </footer>
+
+  <script src="../js/navires.js?v=1"></script>
+  <script src="../js/effets-globaux.js?v=3"></script>
+</body>
+</html>

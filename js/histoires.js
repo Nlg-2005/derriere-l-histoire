@@ -1567,6 +1567,15 @@ if (zoneDetail) {
     const idDemande = params.get("id");
 
     const indexJeu = histoires.findIndex(j => j.id === idDemande);
+    if (indexJeu === -1) {
+        document.title = "Archive introuvable — Derrière l'Histoire";
+        zoneDetail.innerHTML =
+            '<div class="archive-introuvable">' +
+            '<p class="tag-animus">SYNCHRONISATION PERDUE</p>' +
+            '<h2>Archive introuvable</h2>' +
+            '<p>Cette mémoire génétique n\'existe pas dans les archives. Le lien est peut-être mal copié.</p>' +
+            '<a class="btn-rouge" href="index.html#jeux-14">Retour aux 19 jeux</a></div>';
+    }
     const jeu = indexJeu !== -1 ? histoires[indexJeu] : histoires[0];
 
     document.documentElement.style.setProperty("--accent", jeu.couleurPrincipale);
@@ -1585,7 +1594,7 @@ if (zoneDetail) {
 
     zoneDetail.style.setProperty("--accent-jeu", jeu.couleurPrincipale);
     zoneDetail.style.setProperty("--accent-jeu-2", jeu.couleurSecondaire);
-    zoneDetail.innerHTML = `
+    if (indexJeu !== -1) zoneDetail.innerHTML = `
         <header class="entete-dossier" style="background-image: url('${IMAGES_JEUX[jeu.image]}');">
             <div class="entete-dossier-contenu">
                 <p class="tag-animus">ARCHIVE MÉMOIRE #${jeu.num} // SORTIE ${jeu.anneeSortie}</p>

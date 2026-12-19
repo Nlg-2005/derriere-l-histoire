@@ -39,6 +39,52 @@
       });
     }).observe(grillePersos, { childList: true });
   }
+
+  // Menu téléphone : bouton trois barres qui devient une croix.
+  const barreHaut = document.querySelector(".topbar");
+  const menu = document.querySelector(".menu-principal");
+  if (barreHaut && menu && !document.querySelector(".bouton-menu")) {
+    const boutonMenu = document.createElement("button");
+    boutonMenu.type = "button";
+    boutonMenu.className = "bouton-menu";
+    boutonMenu.setAttribute("aria-label", "Ouvrir le menu");
+    boutonMenu.innerHTML = "<span></span><span></span><span></span>";
+    barreHaut.appendChild(boutonMenu);
+    boutonMenu.addEventListener("click", function () {
+      const ouvert = menu.classList.toggle("menu-ouvert");
+      boutonMenu.classList.toggle("croix", ouvert);
+      boutonMenu.setAttribute("aria-label", ouvert ? "Fermer le menu" : "Ouvrir le menu");
+    });
+  }
+
+  // Flèche rouge de retour en haut, visible après un bon défilement.
+  const fleche = document.createElement("button");
+  fleche.type = "button";
+  fleche.className = "fleche-retour";
+  fleche.textContent = "↑";
+  fleche.setAttribute("aria-label", "Revenir en haut");
+  document.body.appendChild(fleche);
+  fleche.addEventListener("click", function () {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+  window.addEventListener("scroll", function () {
+    fleche.classList.toggle("visible", window.scrollY > 700);
+  }, { passive: true });
+
+  // Bouton jeu aléatoire sur l'accueil.
+  const grilleJeux = document.getElementById("grille-14-jeux");
+  const filtres = document.getElementById("filtres-epoques");
+  if (grilleJeux && filtres && typeof histoires !== "undefined") {
+    const boutonAleatoire = document.createElement("button");
+    boutonAleatoire.type = "button";
+    boutonAleatoire.className = "filtre-btn bouton-hasard";
+    boutonAleatoire.textContent = "🎲 Jeu au hasard";
+    filtres.appendChild(boutonAleatoire);
+    boutonAleatoire.addEventListener("click", function () {
+      const jeu = histoires[Math.floor(Math.random() * histoires.length)];
+      window.location.href = "jeu.html?id=" + jeu.id;
+    });
+  }
 })();
   }
   // Révélation douce des blocs quand on descend.
@@ -68,5 +114,51 @@
         }
       });
     }).observe(grillePersos, { childList: true });
+  }
+
+  // Menu téléphone : bouton trois barres qui devient une croix.
+  const barreHaut = document.querySelector(".topbar");
+  const menu = document.querySelector(".menu-principal");
+  if (barreHaut && menu && !document.querySelector(".bouton-menu")) {
+    const boutonMenu = document.createElement("button");
+    boutonMenu.type = "button";
+    boutonMenu.className = "bouton-menu";
+    boutonMenu.setAttribute("aria-label", "Ouvrir le menu");
+    boutonMenu.innerHTML = "<span></span><span></span><span></span>";
+    barreHaut.appendChild(boutonMenu);
+    boutonMenu.addEventListener("click", function () {
+      const ouvert = menu.classList.toggle("menu-ouvert");
+      boutonMenu.classList.toggle("croix", ouvert);
+      boutonMenu.setAttribute("aria-label", ouvert ? "Fermer le menu" : "Ouvrir le menu");
+    });
+  }
+
+  // Flèche rouge de retour en haut, visible après un bon défilement.
+  const fleche = document.createElement("button");
+  fleche.type = "button";
+  fleche.className = "fleche-retour";
+  fleche.textContent = "↑";
+  fleche.setAttribute("aria-label", "Revenir en haut");
+  document.body.appendChild(fleche);
+  fleche.addEventListener("click", function () {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+  window.addEventListener("scroll", function () {
+    fleche.classList.toggle("visible", window.scrollY > 700);
+  }, { passive: true });
+
+  // Bouton jeu aléatoire sur l'accueil.
+  const grilleJeux = document.getElementById("grille-14-jeux");
+  const filtres = document.getElementById("filtres-epoques");
+  if (grilleJeux && filtres && typeof histoires !== "undefined") {
+    const boutonAleatoire = document.createElement("button");
+    boutonAleatoire.type = "button";
+    boutonAleatoire.className = "filtre-btn bouton-hasard";
+    boutonAleatoire.textContent = "🎲 Jeu au hasard";
+    filtres.appendChild(boutonAleatoire);
+    boutonAleatoire.addEventListener("click", function () {
+      const jeu = histoires[Math.floor(Math.random() * histoires.length)];
+      window.location.href = "jeu.html?id=" + jeu.id;
+    });
   }
 })();

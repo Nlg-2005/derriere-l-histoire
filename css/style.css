@@ -2855,3 +2855,39 @@ a.frise-jeu:hover {
 @media (prefers-reduced-motion: reduce) {
   .a-reveler { opacity: 1; transform: none; transition: none; }
 }
+
+/* ===== Finitions : menu téléphone, flèche, archive introuvable ===== */
+.bouton-menu { display: none; }
+.fleche-retour {
+  position: fixed; right: 18px; bottom: 18px; z-index: 60;
+  width: 52px; height: 52px; border-radius: 50%; cursor: pointer;
+  font-size: 1.5rem; font-weight: 700; color: #fff;
+  background: linear-gradient(135deg, #c8102e, #7f1d1d);
+  border: 1px solid #ff5b74; box-shadow: 0 12px 30px rgba(200,16,46,.5);
+  opacity: 0; pointer-events: none; transform: translateY(14px);
+  transition: opacity .35s ease, transform .35s ease;
+}
+.fleche-retour.visible { opacity: 1; pointer-events: auto; transform: none; }
+.fleche-retour:hover { box-shadow: 0 14px 36px rgba(200,16,46,.75); }
+.archive-introuvable { text-align: center; padding: 4rem 1rem; }
+.archive-introuvable h2 { font-family: Cinzel, serif; font-size: clamp(1.8rem, 5vw, 3rem); color: #fff; }
+.archive-introuvable p { color: #b9b3a4; margin: 1rem auto 2rem; max-width: 520px; line-height: 1.7; }
+@media (max-width: 860px) {
+  .bouton-menu {
+    display: flex; flex-direction: column; justify-content: center; gap: 6px;
+    width: 46px; height: 46px; padding: 10px; cursor: pointer;
+    background: rgba(10,12,18,.8); border: 1px solid rgba(199,158,78,.55); border-radius: 12px;
+  }
+  .bouton-menu span { display: block; height: 3px; border-radius: 2px; background: #e9c979; transition: transform .3s ease, opacity .3s ease; }
+  .bouton-menu.croix span:nth-child(1) { transform: translateY(9px) rotate(45deg); }
+  .bouton-menu.croix span:nth-child(2) { opacity: 0; }
+  .bouton-menu.croix span:nth-child(3) { transform: translateY(-9px) rotate(-45deg); }
+  .menu-principal { display: none; }
+  .menu-principal.menu-ouvert {
+    display: flex; flex-direction: column; gap: .4rem;
+    position: absolute; top: 100%; left: 0; right: 0;
+    padding: 1rem; background: rgba(6,8,13,.97); backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(199,158,78,.4);
+  }
+  .menu-principal.menu-ouvert a { padding: .8rem 1rem; font-size: 1.05rem; }
+}
