@@ -1,12 +1,20 @@
+/* ============================================================
+   DERRIÈRE L'HISTOIRE — Style sombre
+   Noir nuit, rouge de la Confrérie, or ancien.
+   ============================================================ */
+
 :root {
     --fond-nuit: #050608;
-    --fond-ombre: #0b0e13;
+    --fond-ombre: #0a0d12;
     --surface: #10141c;
-    --surface-hover: #171d29;
-    --bordure: #212836;
+    --surface-hover: #161c28;
+    --bordure: #232b3a;
     --accent: #c8102e;
+    --accent-clair: #e8324a;
     --accent-secondaire: #c79e4e;
-    --accent-glow: rgba(200, 16, 46, 0.22);
+    --or-clair: #ecd29a;
+    --accent-glow: rgba(200, 16, 46, 0.28);
+    --or-glow: rgba(199, 158, 78, 0.22);
     --texte: #f0f3f7;
     --texte-muted: #a3adbd;
 }
@@ -23,10 +31,37 @@ html {
 
 body {
     background-color: var(--fond-nuit);
+    background-image:
+        radial-gradient(ellipse 70% 42% at 85% -5%, rgba(200, 16, 46, 0.14), transparent 60%),
+        radial-gradient(ellipse 55% 38% at 5% 30%, rgba(199, 158, 78, 0.07), transparent 60%),
+        linear-gradient(rgba(255, 255, 255, 0.018) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.018) 1px, transparent 1px);
+    background-size: auto, auto, 72px 72px, 72px 72px;
+    background-attachment: fixed;
     color: var(--texte);
     font-family: 'Montserrat', sans-serif;
     line-height: 1.9;
-    transition: background-color 0.4s ease;
+}
+
+/* Texte sélectionné à la souris : rouge Confrérie */
+::selection {
+    background-color: var(--accent);
+    color: #ffffff;
+}
+
+/* Barre de défilement sombre, pouce rouge/or */
+::-webkit-scrollbar {
+    width: 11px;
+}
+
+::-webkit-scrollbar-track {
+    background-color: #07090d;
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, var(--accent), #6d0a1c);
+    border-radius: 6px;
+    border: 2px solid #07090d;
 }
 
 h1, h2, h3, .brand {
@@ -34,86 +69,190 @@ h1, h2, h3, .brand {
     letter-spacing: 1.5px;
 }
 
-/* BARRE DU HAUT */
+a:focus-visible, button:focus-visible, input:focus-visible {
+    outline: 2px solid var(--accent-secondaire);
+    outline-offset: 3px;
+}
+
+/* ============================================================
+   BARRE DU HAUT
+   ============================================================ */
+
 .topbar {
     position: sticky;
     top: 0;
     z-index: 60;
-    background-color: rgba(5, 6, 8, 0.94);
-    backdrop-filter: blur(10px);
+    background-color: rgba(5, 6, 8, 0.88);
+    backdrop-filter: blur(14px);
     border-bottom: 1px solid var(--bordure);
+    box-shadow: 0 1px 0 rgba(200, 16, 46, 0.35), 0 12px 32px rgba(0, 0, 0, 0.55);
     padding: 1.05rem 6%;
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
 }
 
 .brand, .brand a {
     color: var(--texte);
     text-decoration: none;
     font-weight: 800;
-    font-size: 1.25rem;
+    font-size: 1.3rem;
+    text-shadow: 0 0 22px rgba(200, 16, 46, 0.45);
 }
 
 .brand span {
-    color: var(--accent);
+    color: var(--accent-clair);
     font-size: 0.85rem;
 }
 
 .nav-links a {
+    position: relative;
     color: var(--texte-muted);
     text-decoration: none;
     margin-left: 1.8rem;
+    padding-bottom: 0.3rem;
     font-size: 0.82rem;
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 1px;
-    transition: color 0.2s;
+    transition: color 0.25s ease;
+}
+
+/* Soulignement or qui se déploie au survol */
+.nav-links a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent), var(--accent-secondaire));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s ease;
 }
 
 .nav-links a:hover {
-    color: var(--accent-secondaire);
+    color: var(--or-clair);
 }
 
-/* HERO ACCUEIL */
+.nav-links a:hover::after {
+    transform: scaleX(1);
+}
+
+/* ============================================================
+   HERO ACCUEIL — la devise
+   ============================================================ */
+
 .hero-animus {
-    min-height: 70vh;
+    position: relative;
+    min-height: 78vh;
     display: flex;
     align-items: center;
-    padding: 4.5rem 7%;
+    padding: 5rem 7%;
+    overflow: hidden;
     background:
-        radial-gradient(circle at 82% 28%, rgba(200, 16, 46, 0.16), transparent 52%),
-        radial-gradient(circle at 15% 80%, rgba(199, 158, 78, 0.08), transparent 45%),
-        linear-gradient(180deg, #06070a 0%, #0c0f15 100%);
+        radial-gradient(circle at 82% 24%, rgba(200, 16, 46, 0.22), transparent 52%),
+        radial-gradient(circle at 12% 85%, rgba(199, 158, 78, 0.12), transparent 48%),
+        linear-gradient(180deg, #05060a 0%, #0b0e15 58%, #050608 100%);
     border-bottom: 1px solid var(--bordure);
 }
 
+/* Lignes de balayage Animus, très fines, sur tout le hero */
+.hero-animus::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+        0deg,
+        rgba(255, 255, 255, 0.025) 0,
+        rgba(255, 255, 255, 0.025) 1px,
+        transparent 1px,
+        transparent 5px
+    );
+    pointer-events: none;
+}
+
+/* Grand losange du Credo dessiné en code, en filigrane à droite */
+.hero-animus::after {
+    content: "";
+    position: absolute;
+    right: 6%;
+    top: 50%;
+    width: min(34vw, 430px);
+    aspect-ratio: 1;
+    border: 2px solid rgba(199, 158, 78, 0.20);
+    box-shadow:
+        inset 0 0 0 26px rgba(5, 6, 8, 0.35),
+        inset 0 0 90px rgba(200, 16, 46, 0.16),
+        0 0 70px rgba(200, 16, 46, 0.14);
+    transform: translateY(-50%) rotate(45deg);
+    animation: respiration-animus 7s ease-in-out infinite;
+    pointer-events: none;
+}
+
+@keyframes respiration-animus {
+    0%, 100% { opacity: 0.55; }
+    50% { opacity: 1; }
+}
+
 .hero-inner {
-    max-width: 790px;
+    position: relative;
+    z-index: 2;
+    max-width: 800px;
+    animation: montee-douce 0.9s ease both;
+}
+
+@keyframes montee-douce {
+    from {
+        opacity: 0;
+        transform: translateY(26px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 .tag-animus {
-    color: var(--accent);
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    color: var(--accent-clair);
     font-size: 0.76rem;
     font-weight: 700;
     letter-spacing: 2.5px;
-    margin-bottom: 1rem;
+    margin-bottom: 1.2rem;
+}
+
+.tag-animus::before {
+    content: "";
+    width: 44px;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent), transparent);
 }
 
 .hero-animus h1 {
-    font-size: 3.1rem;
-    line-height: 1.18;
-    margin-bottom: 1.4rem;
+    font-size: clamp(2.3rem, 5.6vw, 3.9rem);
+    line-height: 1.16;
+    margin-bottom: 1.5rem;
+    text-shadow: 0 4px 34px rgba(0, 0, 0, 0.85);
 }
 
+/* Deuxième ligne de la devise en or dégradé */
 .hero-animus h1 span {
-    color: var(--accent-secondaire);
+    background: linear-gradient(92deg, #9a742f, var(--or-clair) 45%, var(--accent-secondaire) 80%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
 }
 
 .hero-texte {
     color: var(--texte-muted);
-    font-size: 1.02rem;
-    margin-bottom: 2.2rem;
+    font-size: 1.05rem;
+    margin-bottom: 2.4rem;
     max-width: 690px;
 }
 
@@ -127,62 +266,91 @@ h1, h2, h3, .brand {
     gap: 1rem;
 }
 
+/* Boutons aux coins coupés, comme une lame */
 .btn-rouge {
     display: inline-block;
-    background-color: var(--accent);
+    background: linear-gradient(135deg, var(--accent-clair), #8f0b21);
     color: #ffffff;
     text-decoration: none;
-    padding: 0.9rem 1.9rem;
-    border-radius: 4px;
+    padding: 0.95rem 2rem;
+    clip-path: polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px);
     font-size: 0.84rem;
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 1.1px;
-    transition: filter 0.2s, transform 0.2s;
+    box-shadow: 0 14px 34px var(--accent-glow);
+    transition: filter 0.25s ease, transform 0.25s ease;
 }
 
 .btn-rouge:hover {
-    filter: brightness(1.15);
-    transform: translateY(-2px);
+    filter: brightness(1.18);
+    transform: translateY(-3px);
 }
 
 .btn-contour {
     display: inline-block;
-    background-color: transparent;
+    background-color: rgba(16, 20, 28, 0.55);
     color: var(--texte);
     text-decoration: none;
-    padding: 0.9rem 1.7rem;
-    border-radius: 4px;
+    padding: 0.95rem 1.8rem;
+    clip-path: polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px);
     border: 1px solid var(--bordure);
     font-size: 0.84rem;
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 1px;
-    transition: border-color 0.2s, color 0.2s;
+    transition: border-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
 }
 
 .btn-contour:hover {
     border-color: var(--accent-secondaire);
-    color: var(--accent-secondaire);
+    color: var(--or-clair);
+    transform: translateY(-3px);
 }
 
-/* CONTENEUR */
+/* ============================================================
+   CONTENEUR ET SECTIONS
+   ============================================================ */
+
 .conteneur {
-    max-width: 1240px;
+    max-width: 1260px;
     margin: 0 auto;
-    padding: 3.8rem 6%;
+    padding: 4rem 6%;
 }
 
 .section-bloc {
-    margin-bottom: 4.5rem;
+    margin-bottom: 4.8rem;
+    scroll-margin-top: 96px;
 }
 
 .conteneur h2 {
-    font-size: 1.75rem;
-    color: var(--accent-secondaire);
-    padding-bottom: 0.7rem;
-    border-bottom: 1px solid var(--bordure);
-    margin-bottom: 1.6rem;
+    position: relative;
+    font-size: 1.8rem;
+    color: var(--or-clair);
+    padding: 0 0 0.85rem 1.15rem;
+    margin-bottom: 1.7rem;
+}
+
+/* Barre rouge à gauche du titre + ligne dégradée en dessous */
+.conteneur h2::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.18em;
+    bottom: 0.85rem;
+    width: 4px;
+    background: linear-gradient(180deg, var(--accent-clair), #6d0a1c);
+    box-shadow: 0 0 14px var(--accent-glow);
+}
+
+.conteneur h2::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 1px;
+    background: linear-gradient(90deg, var(--accent-secondaire), var(--bordure) 55%, transparent);
 }
 
 .grille-deux {
@@ -192,32 +360,44 @@ h1, h2, h3, .brand {
 }
 
 .carte-lore {
-    background-color: var(--surface);
+    position: relative;
+    background: linear-gradient(160deg, var(--surface-hover), var(--surface) 55%, #0b0f16);
     border: 1px solid var(--bordure);
     border-left: 3px solid var(--accent);
-    border-radius: 6px;
-    padding: 1.8rem;
+    border-radius: 10px;
+    padding: 2rem;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.carte-lore:hover {
+    transform: translateY(-5px);
+    border-color: rgba(199, 158, 78, 0.55);
+    box-shadow: 0 24px 48px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(199, 158, 78, 0.12);
 }
 
 .carte-lore h3 {
-    font-size: 1.15rem;
-    margin-bottom: 0.8rem;
+    font-size: 1.18rem;
+    margin-bottom: 0.85rem;
     color: var(--texte);
 }
 
 .carte-lore p {
     color: var(--texte-muted);
-    font-size: 0.95rem;
+    font-size: 0.96rem;
 }
 
-/* RECHERCHE, COMPTEUR & FILTRES */
+/* ============================================================
+   RECHERCHE, COMPTEUR ET FILTRES
+   ============================================================ */
+
 .entete-jeux {
-    margin-bottom: 1.8rem;
+    margin-bottom: 1.9rem;
 }
 
 .texte-secondaire {
     color: var(--texte-muted);
-    margin-bottom: 1.3rem;
+    margin-bottom: 1.4rem;
 }
 
 .barre-outils {
@@ -226,39 +406,42 @@ h1, h2, h3, .brand {
     justify-content: space-between;
     align-items: center;
     gap: 1rem;
-    margin-bottom: 1.1rem;
+    margin-bottom: 1.15rem;
 }
 
 .champ-recherche {
     flex: 1 1 320px;
-    background-color: var(--surface);
+    background-color: rgba(10, 13, 18, 0.85);
     color: var(--texte);
     border: 1px solid var(--bordure);
-    border-radius: 5px;
-    padding: 0.75rem 1.1rem;
+    border-radius: 999px;
+    padding: 0.85rem 1.35rem;
     font-family: 'Montserrat', sans-serif;
-    font-size: 0.9rem;
+    font-size: 0.92rem;
     outline: none;
-    transition: border-color 0.2s, box-shadow 0.2s;
+    box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.55);
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
 .champ-recherche::placeholder {
-    color: var(--texte-muted);
+    color: #6f7a8d;
 }
 
 .champ-recherche:focus {
     border-color: var(--accent-secondaire);
-    box-shadow: 0 0 0 3px rgba(199, 158, 78, 0.14);
+    box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.55), 0 0 0 4px var(--or-glow);
 }
 
 .compteur-jeux {
     font-size: 0.82rem;
     font-weight: 700;
-    color: var(--accent-secondaire);
-    background-color: var(--surface);
-    border: 1px solid var(--bordure);
-    padding: 0.55rem 0.95rem;
-    border-radius: 4px;
+    letter-spacing: 0.6px;
+    color: var(--or-clair);
+    background: linear-gradient(160deg, var(--surface-hover), var(--surface));
+    border: 1px solid rgba(199, 158, 78, 0.4);
+    padding: 0.6rem 1.05rem;
+    border-radius: 999px;
+    white-space: nowrap;
 }
 
 .filtres-rapides {
@@ -268,86 +451,130 @@ h1, h2, h3, .brand {
 }
 
 .filtre-btn {
-    background-color: var(--surface);
+    background-color: rgba(16, 20, 28, 0.8);
     color: var(--texte-muted);
     border: 1px solid var(--bordure);
-    padding: 0.5rem 1rem;
-    border-radius: 4px;
+    padding: 0.55rem 1.1rem;
+    border-radius: 999px;
     font-family: 'Montserrat', sans-serif;
     font-size: 0.8rem;
     font-weight: 600;
     cursor: pointer;
-    transition: all 0.2s;
+    transition: all 0.25s ease;
 }
 
-.filtre-btn:hover, .filtre-btn.actif {
-    background-color: var(--accent);
-    border-color: var(--accent);
+.filtre-btn:hover {
+    color: var(--or-clair);
+    border-color: rgba(199, 158, 78, 0.6);
+    transform: translateY(-2px);
+}
+
+.filtre-btn.actif {
+    background: linear-gradient(135deg, var(--accent-clair), #8f0b21);
+    border-color: var(--accent-clair);
     color: #ffffff;
+    box-shadow: 0 10px 26px var(--accent-glow);
 }
 
 .message-vide {
     grid-column: 1 / -1;
     background-color: var(--surface);
-    border: 1px solid var(--bordure);
-    border-radius: 6px;
-    padding: 2rem;
+    border: 1px dashed var(--bordure);
+    border-radius: 10px;
+    padding: 2.4rem;
     text-align: center;
     color: var(--texte-muted);
 }
 
-/* GRILLE DES 14 BOUTONS AVEC PHOTO ADAPTÉE */
+/* ============================================================
+   GRILLE DES JEUX — cartes avec illustration
+   ============================================================ */
+
 .grille-14 {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
-    gap: 1.3rem;
+    grid-template-columns: repeat(auto-fill, minmax(278px, 1fr));
+    gap: 1.45rem;
 }
 
 .bouton-jeu {
     position: relative;
-    min-height: 225px;
+    min-height: 268px;
     display: flex;
     flex-direction: column;
     justify-content: flex-end;
     color: #ffffff;
     text-decoration: none;
     border: 1px solid var(--bordure);
-    border-radius: 8px;
-    padding: 1.4rem;
+    border-radius: 12px;
+    padding: 1.45rem;
     overflow: hidden;
     background-size: cover;
     background-position: center 22%;
     background-repeat: no-repeat;
-    transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+    box-shadow: 0 16px 38px rgba(0, 0, 0, 0.55);
+    transition: transform 0.32s ease, border-color 0.32s ease, box-shadow 0.32s ease;
+    animation: montee-douce 0.7s ease both;
 }
 
+/* Apparition en cascade des cartes */
+.grille-14 .bouton-jeu:nth-child(2) { animation-delay: 0.05s; }
+.grille-14 .bouton-jeu:nth-child(3) { animation-delay: 0.10s; }
+.grille-14 .bouton-jeu:nth-child(4) { animation-delay: 0.15s; }
+.grille-14 .bouton-jeu:nth-child(5) { animation-delay: 0.20s; }
+.grille-14 .bouton-jeu:nth-child(6) { animation-delay: 0.25s; }
+.grille-14 .bouton-jeu:nth-child(7) { animation-delay: 0.30s; }
+.grille-14 .bouton-jeu:nth-child(8) { animation-delay: 0.35s; }
+
+/* Voile sombre pour lire le texte par-dessus l'image */
 .bouton-jeu::before {
     content: "";
     position: absolute;
     inset: 0;
     background: linear-gradient(
         180deg,
-        rgba(5, 6, 8, 0.22) 0%,
-        rgba(5, 6, 8, 0.68) 52%,
-        rgba(5, 6, 8, 0.96) 100%
+        rgba(5, 6, 8, 0.10) 0%,
+        rgba(5, 6, 8, 0.42) 42%,
+        rgba(5, 6, 8, 0.88) 78%,
+        rgba(5, 6, 8, 0.97) 100%
     );
     z-index: 1;
-    transition: background 0.28s ease;
+    transition: background 0.32s ease;
+}
+
+/* Liseré de la couleur du jeu en haut de la carte */
+.bouton-jeu::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, var(--btn-accent, var(--accent)), transparent);
+    z-index: 2;
+    opacity: 0.75;
+    transition: opacity 0.32s ease;
 }
 
 .bouton-jeu:hover {
-    transform: translateY(-5px);
+    transform: translateY(-7px);
     border-color: var(--btn-accent, var(--accent-secondaire));
-    box-shadow: 0 12px 26px rgba(0, 0, 0, 0.65);
+    box-shadow:
+        0 26px 52px rgba(0, 0, 0, 0.72),
+        0 0 34px -6px var(--btn-accent, var(--accent-glow));
 }
 
 .bouton-jeu:hover::before {
     background: linear-gradient(
         180deg,
-        rgba(5, 6, 8, 0.08) 0%,
-        rgba(5, 6, 8, 0.55) 50%,
-        rgba(5, 6, 8, 0.94) 100%
+        rgba(5, 6, 8, 0.02) 0%,
+        rgba(5, 6, 8, 0.30) 42%,
+        rgba(5, 6, 8, 0.84) 78%,
+        rgba(5, 6, 8, 0.96) 100%
     );
+}
+
+.bouton-jeu:hover::after {
+    opacity: 1;
 }
 
 .bouton-contenu {
@@ -357,54 +584,70 @@ h1, h2, h3, .brand {
 
 .bouton-num {
     display: inline-block;
-    color: var(--btn-accent, #ffffff);
-    font-size: 0.72rem;
+    color: #ffffff;
+    background-color: rgba(5, 6, 8, 0.62);
+    border: 1px solid var(--btn-accent, var(--accent-secondaire));
+    border-radius: 999px;
+    padding: 0.14rem 0.7rem;
+    backdrop-filter: blur(4px);
+    font-size: 0.7rem;
     font-weight: 800;
     letter-spacing: 1.6px;
-    margin-bottom: 0.35rem;
+    margin-bottom: 0.55rem;
     text-transform: uppercase;
 }
 
 .bouton-titre {
     font-family: 'Cinzel', serif;
-    font-size: 1.12rem;
+    font-size: 1.16rem;
     font-weight: 700;
     color: #ffffff;
     margin-bottom: 0.35rem;
-    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.85);
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
 }
 
 .bouton-epoque {
     font-size: 0.8rem;
-    color: #d1d5db;
-    margin-bottom: 0.8rem;
+    color: #d7dde8;
+    margin-bottom: 0.85rem;
     line-height: 1.45;
+    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.85);
 }
 
 .bouton-ouvrir {
+    display: inline-block;
     font-size: 0.76rem;
     font-weight: 700;
     color: var(--btn-accent, var(--accent-secondaire));
     text-transform: uppercase;
     letter-spacing: 1px;
+    transition: transform 0.3s ease;
 }
 
-/* PAGE DÉTAILLÉE (jeu.html) */
+.bouton-jeu:hover .bouton-ouvrir {
+    transform: translateX(6px);
+}
+
+/* ============================================================
+   PAGE DÉTAILLÉE (jeu.html)
+   ============================================================ */
+
 .page-detail {
-    max-width: 1020px;
+    max-width: 1040px;
 }
 
 .entete-dossier {
     position: relative;
     border: 1px solid var(--bordure);
     border-left: 5px solid var(--accent);
-    border-radius: 10px;
-    padding: 3.4rem 2.2rem 2.2rem;
-    margin-bottom: 1.4rem;
+    border-radius: 14px;
+    padding: 4.6rem 2.4rem 2.4rem;
+    margin-bottom: 1.5rem;
     overflow: hidden;
     background-size: cover;
     background-position: center 22%;
-    box-shadow: 0 14px 36px var(--accent-glow);
+    box-shadow: 0 22px 54px rgba(0, 0, 0, 0.65), 0 0 44px -12px var(--accent-glow);
+    animation: montee-douce 0.8s ease both;
 }
 
 .entete-dossier::before {
@@ -413,9 +656,9 @@ h1, h2, h3, .brand {
     inset: 0;
     background: linear-gradient(
         180deg,
-        rgba(5, 6, 8, 0.42) 0%,
-        rgba(8, 10, 15, 0.86) 55%,
-        rgba(10, 13, 19, 0.98) 100%
+        rgba(5, 6, 8, 0.30) 0%,
+        rgba(8, 10, 15, 0.78) 52%,
+        rgba(9, 12, 18, 0.97) 100%
     );
     z-index: 1;
 }
@@ -426,10 +669,10 @@ h1, h2, h3, .brand {
 }
 
 .entete-dossier h1 {
-    font-size: 2.3rem;
+    font-size: clamp(1.7rem, 4vw, 2.5rem);
     color: #ffffff;
-    margin: 0.4rem 0 1rem;
-    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
+    margin: 0.4rem 0 1.1rem;
+    text-shadow: 0 3px 16px rgba(0, 0, 0, 0.9);
 }
 
 .badges-infos {
@@ -437,30 +680,41 @@ h1, h2, h3, .brand {
     flex-wrap: wrap;
     gap: 0.75rem;
     font-size: 0.86rem;
-    color: #e5e7eb;
+    color: #e9edf4;
 }
 
 .badges-infos span {
-    background-color: rgba(5, 6, 8, 0.84);
-    border: 1px solid var(--accent);
-    padding: 0.42rem 0.9rem;
-    border-radius: 4px;
+    background-color: rgba(5, 6, 8, 0.72);
+    border: 1px solid rgba(199, 158, 78, 0.55);
+    padding: 0.45rem 1rem;
+    border-radius: 999px;
+    backdrop-filter: blur(5px);
 }
 
-/* FICHE DONNÉES D'ARCHIVE & CITATION */
+.badges-infos strong {
+    color: var(--or-clair);
+}
+
+/* Fiche données d'archive et citation */
 .grille-archive {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
     gap: 1rem;
-    margin-bottom: 1.4rem;
+    margin-bottom: 1.5rem;
 }
 
 .boite-archive {
-    background-color: var(--fond-nuit);
+    background: linear-gradient(160deg, var(--surface-hover), #0b0f16);
     border: 1px solid var(--bordure);
     border-left: 3px solid var(--accent-secondaire);
-    border-radius: 5px;
-    padding: 0.95rem 1.15rem;
+    border-radius: 8px;
+    padding: 1rem 1.2rem;
+    transition: border-color 0.3s ease, transform 0.3s ease;
+}
+
+.boite-archive:hover {
+    border-color: rgba(199, 158, 78, 0.55);
+    transform: translateY(-3px);
 }
 
 .boite-archive small {
@@ -479,28 +733,42 @@ h1, h2, h3, .brand {
 }
 
 .citation-opus {
-    background-color: var(--fond-nuit);
+    position: relative;
+    background: linear-gradient(120deg, rgba(200, 16, 46, 0.10), rgba(10, 13, 18, 0.9) 55%);
     border-left: 4px solid var(--accent);
-    padding: 1rem 1.35rem;
-    border-radius: 0 6px 6px 0;
+    padding: 1.2rem 1.5rem 1.2rem 3.2rem;
+    border-radius: 0 10px 10px 0;
     font-style: italic;
-    color: var(--accent-secondaire);
-    font-size: 0.96rem;
+    color: var(--or-clair);
+    font-size: 1rem;
 }
 
-/* BOUTONS D'ACCÈS RAPIDE */
+.citation-opus::before {
+    content: "«";
+    position: absolute;
+    left: 0.9rem;
+    top: 0.1rem;
+    font-family: 'Cinzel', serif;
+    font-size: 2.4rem;
+    color: var(--accent-clair);
+    opacity: 0.85;
+}
+
+/* Boutons d'accès rapide aux chapitres */
 .barre-ancres {
     position: sticky;
-    top: 62px;
+    top: 74px;
     z-index: 45;
     display: flex;
     flex-wrap: wrap;
     gap: 0.6rem;
     padding: 0.85rem;
-    background-color: var(--fond-ombre);
+    background-color: rgba(10, 13, 18, 0.9);
+    backdrop-filter: blur(12px);
     border: 1px solid var(--bordure);
-    border-radius: 6px;
-    margin-bottom: 2rem;
+    border-radius: 12px;
+    margin-bottom: 2.1rem;
+    box-shadow: 0 16px 38px rgba(0, 0, 0, 0.5);
 }
 
 .ancre-btn {
@@ -508,43 +776,57 @@ h1, h2, h3, .brand {
     background-color: var(--surface);
     color: var(--texte);
     border: 1px solid var(--bordure);
-    padding: 0.48rem 0.9rem;
-    border-radius: 4px;
+    padding: 0.5rem 1rem;
+    border-radius: 999px;
     font-size: 0.76rem;
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.8px;
-    transition: all 0.2s;
+    transition: all 0.25s ease;
 }
 
 .ancre-btn:hover {
-    background-color: var(--accent);
-    border-color: var(--accent);
+    background: linear-gradient(135deg, var(--accent-clair), #8f0b21);
+    border-color: var(--accent-clair);
     color: #ffffff;
+    transform: translateY(-2px);
 }
 
 .bloc-chapitre {
-    background-color: var(--surface);
+    background: linear-gradient(170deg, var(--surface-hover), var(--surface) 45%, #0b0f16);
     border: 1px solid var(--bordure);
     border-top: 2px solid var(--accent);
-    border-radius: 8px;
-    padding: 2.2rem;
-    margin-bottom: 1.8rem;
-    scroll-margin-top: 125px;
+    border-radius: 12px;
+    padding: 2.4rem;
+    margin-bottom: 1.9rem;
+    scroll-margin-top: 150px;
+    box-shadow: 0 18px 44px rgba(0, 0, 0, 0.45);
 }
 
 .bloc-chapitre h2 {
-    font-size: 1.38rem;
-    color: var(--accent);
-    padding-bottom: 0.65rem;
+    font-size: 1.42rem;
+    color: var(--accent-clair);
+    padding-bottom: 0.7rem;
     border-bottom: 1px solid var(--bordure);
-    margin-bottom: 1.3rem;
+    margin-bottom: 1.4rem;
 }
 
 .bloc-chapitre p {
-    margin-bottom: 1.25rem;
-    font-size: 1.02rem;
-    color: #e6eaf2;
+    margin-bottom: 1.3rem;
+    font-size: 1.03rem;
+    color: #e8ecf3;
+}
+
+/* Lettrine dorée au début de chaque chapitre */
+.bloc-chapitre p:first-of-type::first-letter {
+    font-family: 'Cinzel', serif;
+    font-size: 2.6em;
+    font-weight: 800;
+    line-height: 0.9;
+    float: left;
+    padding-right: 0.14em;
+    color: var(--accent-secondaire);
+    text-shadow: 0 0 20px var(--or-glow);
 }
 
 .bloc-chapitre p:last-child {
@@ -558,11 +840,17 @@ h1, h2, h3, .brand {
 }
 
 .carte-perso {
-    background-color: var(--fond-nuit);
+    background-color: rgba(5, 6, 8, 0.65);
     border: 1px solid var(--bordure);
     border-left: 3px solid var(--accent);
-    border-radius: 5px;
-    padding: 1.05rem 1.25rem;
+    border-radius: 8px;
+    padding: 1.1rem 1.3rem;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.carte-perso:hover {
+    transform: translateY(-4px);
+    border-color: rgba(200, 16, 46, 0.6);
 }
 
 .carte-perso strong {
@@ -582,36 +870,111 @@ h1, h2, h3, .brand {
     justify-content: space-between;
     gap: 1rem;
     flex-wrap: wrap;
-    margin-top: 2rem;
+    margin-top: 2.2rem;
 }
 
 .btn-opus {
     text-decoration: none;
-    background-color: var(--surface);
+    background: linear-gradient(160deg, var(--surface-hover), var(--surface));
     color: var(--texte);
     border: 1px solid var(--bordure);
-    padding: 0.8rem 1.25rem;
-    border-radius: 4px;
+    padding: 0.9rem 1.4rem;
+    border-radius: 8px;
     font-size: 0.85rem;
     font-weight: 600;
-    transition: all 0.2s;
+    transition: all 0.25s ease;
 }
 
 .btn-opus:hover {
-    border-color: var(--accent);
-    background-color: var(--surface-hover);
+    border-color: var(--accent-clair);
+    color: #ffffff;
+    transform: translateY(-3px);
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.55), 0 0 24px -8px var(--accent-glow);
 }
+
+/* ============================================================
+   PIED DE PAGE
+   ============================================================ */
 
 .pied-page {
+    position: relative;
     text-align: center;
-    padding: 2.2rem;
-    border-top: 1px solid var(--bordure);
+    padding: 2.6rem 6%;
     color: var(--texte-muted);
-    font-size: 0.85rem;
+    font-size: 0.86rem;
+    background: linear-gradient(180deg, transparent, rgba(200, 16, 46, 0.05));
 }
 
+.pied-page::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 6%;
+    right: 6%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--accent-secondaire), var(--accent), transparent);
+}
+
+/* ============================================================
+   TÉLÉPHONE
+   ============================================================ */
+
 @media (max-width: 768px) {
-    .hero-animus h1 { font-size: 2.1rem; }
-    .nav-links { display: none; }
-    .barre-ancres { top: 55px; }
+    .topbar {
+        padding: 0.9rem 5%;
+    }
+
+    .nav-links a {
+        margin-left: 1rem;
+        font-size: 0.74rem;
+    }
+
+    .hero-animus {
+        min-height: 66vh;
+        padding: 3.6rem 6%;
+    }
+
+    .hero-animus::after {
+        right: -18%;
+        width: 62vw;
+        opacity: 0.6;
+    }
+
+    .conteneur {
+        padding: 3rem 5%;
+    }
+
+    .grille-14 {
+        grid-template-columns: 1fr;
+    }
+
+    .bouton-jeu {
+        min-height: 240px;
+    }
+
+    .barre-ancres {
+        top: 64px;
+    }
+
+    .bloc-chapitre {
+        padding: 1.6rem;
+        scroll-margin-top: 170px;
+    }
+
+    .entete-dossier {
+        padding: 3.4rem 1.4rem 1.7rem;
+    }
+}
+
+/* Respect du réglage « réduire les animations » du téléphone/PC */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    html {
+        scroll-behavior: auto;
+    }
 }
