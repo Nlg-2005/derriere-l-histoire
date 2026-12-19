@@ -1588,8 +1588,8 @@ if (zoneDetail) {
     /* Inclinaison 3D : la carte suit légèrement la souris (ordinateur seulement) */
     if (reduit || !window.matchMedia("(hover: hover)").matches) return;
     document.addEventListener("pointermove", function (evenement) {
-        const carte = evenement.target.closest(".carte-jeu");
-        document.querySelectorAll(".carte-jeu").forEach(function (autre) {
+        const carte = evenement.target.closest(".bouton-jeu");
+        document.querySelectorAll(".bouton-jeu").forEach(function (autre) {
             if (autre !== carte) autre.style.transform = "";
         });
         if (!carte) return;
