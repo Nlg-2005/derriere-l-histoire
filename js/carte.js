@@ -72,6 +72,11 @@ document.getElementById("zoom-moins").addEventListener("click", function () { zo
 document.getElementById("zoom-centrer").addEventListener("click", function () {
   vue = { x: 0, y: 0, k: 1 }; appliquerVue();
 });
+document.getElementById("plein-ecran").addEventListener("click", function () {
+  const cadre = document.querySelector(".cadre-carte");
+  if (document.fullscreenElement) { document.exitFullscreen(); }
+  else if (cadre.requestFullscreen) { cadre.requestFullscreen(); }
+});
 function pointSvg(e) {
   const r = svg.getBoundingClientRect();
   return [(e.clientX - r.left) / r.width * 1000, (e.clientY - r.top) / r.height * 500];
