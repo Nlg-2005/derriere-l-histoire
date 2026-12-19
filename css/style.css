@@ -1768,3 +1768,122 @@ html { scroll-behavior: smooth; }
     transform: translateY(-3px);
     box-shadow: 0 18px 44px rgba(0,0,0,.6), 0 0 52px var(--faction-couleur);
 }
+
+/* ===== Carte du monde vivante ===== */
+.cadre-carte {
+    position: relative;
+    margin-top: 20px;
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid rgba(233, 201, 121, 0.35);
+    background:
+        radial-gradient(ellipse at 50% -10%, rgba(200,16,46,.28), transparent 55%),
+        radial-gradient(ellipse at 85% 110%, rgba(199,158,78,.20), transparent 55%),
+        linear-gradient(180deg, #070a12, #04060a);
+    box-shadow: 0 30px 80px rgba(0,0,0,.7), 0 0 60px rgba(200,16,46,.18);
+}
+#carte-svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    touch-action: none;
+    cursor: grab;
+}
+#carte-svg:active { cursor: grabbing; }
+.continent {
+    fill: rgba(233, 201, 121, 0.10);
+    stroke: rgba(233, 201, 121, 0.75);
+    stroke-width: 0.7;
+    stroke-linejoin: round;
+    filter: drop-shadow(0 0 3px rgba(233,201,121,.45));
+}
+.trajet {
+    fill: none;
+    stroke: rgba(255, 91, 116, 0.65);
+    stroke-width: 1.1;
+    stroke-dasharray: 5 7;
+    animation: voyage-trajet 2.6s linear infinite;
+    filter: drop-shadow(0 0 4px rgba(200,16,46,.8));
+}
+@keyframes voyage-trajet { to { stroke-dashoffset: -48; } }
+.lieu { cursor: pointer; }
+.halo-lieu { opacity: .28; }
+.point-lieu {
+    stroke: #fff;
+    stroke-width: 0.8;
+    filter: drop-shadow(0 0 5px currentColor);
+}
+.lieu:hover .point-lieu, .lieu.actif .point-lieu {
+    stroke-width: 1.6;
+}
+.lieu.actif .halo-lieu { opacity: .55; }
+.lieu.evenement .halo-lieu {
+    animation: pulse-evenement 1.4s ease-in-out infinite;
+}
+@keyframes pulse-evenement {
+    0%, 100% { opacity: .25; }
+    50% { opacity: .85; }
+}
+.nom-lieu {
+    fill: #f8fafc;
+    font-family: Cinzel, serif;
+    font-weight: 700;
+    paint-order: stroke;
+    stroke: rgba(4,6,10,.9);
+    stroke-width: 3px;
+    pointer-events: none;
+    transition: opacity 0.4s ease;
+}
+.controles-carte {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+.controles-carte button {
+    font-family: Cinzel, serif;
+    font-weight: 800;
+    font-size: 1.05rem;
+    color: #f8fafc;
+    background: rgba(8,10,14,.85);
+    border: 1px solid rgba(233,201,121,.55);
+    border-radius: 12px;
+    min-width: 52px;
+    min-height: 48px;
+    padding: 8px 14px;
+    cursor: pointer;
+    backdrop-filter: blur(10px);
+    transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+.controles-carte button:hover {
+    box-shadow: 0 0 20px rgba(233,201,121,.7), 0 0 44px rgba(200,16,46,.45);
+    transform: translateY(-2px);
+}
+.legende-carte {
+    margin: 0;
+    padding: 10px 18px;
+    color: #e9c979;
+    font-weight: 600;
+    background: rgba(4,6,10,.72);
+    border-top: 1px solid rgba(233,201,121,.22);
+}
+.legende-fixe { color: #94a3b8; font-weight: 500; font-size: .9rem; }
+.detail-lieu { --faction-couleur: #c8102e; }
+.lieu-epoque {
+    font-family: Cinzel, serif;
+    font-weight: 700;
+    letter-spacing: .08em;
+    color: var(--lieu-couleur, #e9c979);
+    margin: 0 0 4px;
+}
+.detail-lieu h3 { font-size: 1.7rem; margin-bottom: 10px; }
+.lieu-evenement { color: #e9c979; font-weight: 600; }
+@media (max-width: 640px) {
+    .controles-carte button { min-width: 48px; min-height: 46px; }
+    .legende-carte { font-size: .9rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .trajet, .lieu.evenement .halo-lieu { animation: none; }
+}
