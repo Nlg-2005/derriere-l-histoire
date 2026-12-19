@@ -2834,3 +2834,24 @@ a.frise-jeu:hover {
   .filtres-frise { top: 56px; padding: .6rem; gap: .45rem; }
   .filtre-camp { padding: .55rem .8rem; font-size: .85rem; }
 }
+
+/* ===== Effets globaux, comme l'accueil, sur tout le site ===== */
+@property --perso-couleur { syntax: "<color>"; inherits: true; initial-value: #c79e4e; }
+@property --couleur-vivante { syntax: "<color>"; inherits: true; initial-value: #c79e4e; }
+.carte-perso, .fiche-perso-carte, .titre-factions, .tag-animus {
+  transition: --perso-couleur 2.5s ease, --couleur-vivante 2.5s ease,
+    transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+}
+.titre-factions:hover {
+  filter: drop-shadow(0 0 18px rgba(233, 201, 121, .65)) drop-shadow(0 0 34px rgba(200, 16, 46, .45));
+  transform: scale(1.015);
+}
+.titre-factions { transition: transform .35s ease, filter .35s ease; }
+.tag-animus:hover { text-shadow: 0 0 16px rgba(255, 91, 116, .9); letter-spacing: .22em; }
+.tag-animus { transition: text-shadow .35s ease, letter-spacing .35s ease; }
+.a-reveler { opacity: 0; transform: translateY(26px); transition: opacity .7s ease, transform .7s ease; }
+.a-reveler.visible { opacity: 1; transform: none; }
+.carte-perso.a-reveler.visible:hover { transform: translateY(-5px); }
+@media (prefers-reduced-motion: reduce) {
+  .a-reveler { opacity: 1; transform: none; transition: none; }
+}
