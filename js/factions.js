@@ -1255,6 +1255,289 @@ const FACTIONS = [
     "role": "Figure d'autorité spirituelle qui préside aux initiations et aux décisions secrètes."
    }
   ]
+ },
+ {
+  "couleur": "#e5e7eb",
+  "couleurSecondaire": "#b91c1c",
+  "devise": "La croix devant, la peur derrière.",
+  "deviseFormulee": true,
+  "histoire": [
+   "À la fin du douzième siècle, la troisième croisade oppose notamment Richard Cœur de Lion aux forces de Saladin. Dans Assassin’s Creed, Altaïr traverse ce monde en guerre, où chaque camp accuse l’autre de barbarie tout en comptant ses propres intrigues. Les Croisés tiennent des ports, des routes et des places fortes, protègent les convois de pèlerins et cherchent à reprendre les lieux saints. Derrière les discours de foi, la soif de terres, de butin et de prestige nourrit aussi bien des rivalités entre seigneurs chrétiens.",
+   "Avec le temps, les grandes expéditions s’essoufflent, mais les ordres militaires survivent en se réorganisant ailleurs, dans des îles, des ports ou des frontières nouvelles. Les Hospitaliers deviennent notamment une puissance maritime, et les Teutoniques poursuivent leur expansion loin de Jérusalem. Dans Revelations, leur héritage croise encore les luttes de Constantinople, où les anciennes croisades ont laissé des blessures durables. Les Croisés ne forment donc pas un bloc uni : ce sont des hommes d’époques, d’ordres et de motivations différentes, réunis par un symbole commun, mais souvent divisés par l’ambition, la peur et la fatigue d’une guerre sans fin."
+  ],
+  "id": "croises",
+  "jeux": [
+   "ac1",
+   "revelations"
+  ],
+  "nom": "Les Croisés",
+  "organisation": "Chaque ordre possède sa règle, ses maîtres, ses commanderies et ses frères chevaliers, sergents ou servants. Les Hospitaliers ajoutent à cette structure des infirmiers et des médecins chargés des malades, tandis que les Teutoniques administrent aussi des territoires conquis. Hors des ordres, les armées croisées dépendent de rois, de barons et de contingents venus de régions différentes, parfois difficiles à faire obéir ensemble. Leur force repose sur les forteresses, la cavalerie lourde, les arbalétriers et les lignes de ravitaillement. Leur faiblesse vient des rivalités internes, de la chaleur, des maladies et des distances qui séparent les places fortes.",
+  "presentation": [
+   "Les Croisés rassemblent les chevaliers, soldats et pèlerins armés venus d’Europe pour combattre en Terre sainte, notamment autour de Jérusalem, Acre et Damas. Parmi eux, les Hospitaliers soignent les blessés tout en tenant des forteresses, tandis que les chevaliers teutoniques forment un ordre militaire surtout lié aux terres germaniques. Leurs manteaux clairs, leurs croix cousues sur la poitrine et leurs bannières les rendent visibles de loin : ils revendiquent publiquement leur foi, leur rang et leur mission, bien loin des conspirations secrètes qui agitent pourtant les cours et les camps.",
+   "Il ne faut pas les confondre avec l’Ordre secret des Templiers d’Assassin’s Creed. Les Croisés appartiennent à des armées et à des ordres religieux connus de tous, obéissent à des chefs identifiables et poursuivent des objectifs militaires ou spirituels affichés. Les Templiers de la saga, eux, forment un réseau caché qui manipule rois, banquiers et généraux pour contrôler l’humanité. Un croisé peut donc être brave, brutal, sincère ou fanatique sans appartenir à cette conspiration. Pour Altaïr, ils restent des adversaires dangereux, car leurs patrouilles, leurs forteresses et leurs chefs de guerre verrouillent les villes qu’il doit traverser."
+  ],
+  "soldats": [
+   {
+    "description": "Il porte une cotte de mailles, un heaume ou un casque, et un manteau sombre ou clair marqué de la croix blanche des Hospitaliers. Épée, lance, bouclier et parfois masse d’armes composent son équipement. À cheval, il charge en groupe pour briser une ligne ; à pied, il tient une porte ou un rempart avec discipline, sans abandonner facilement les blessés placés sous sa protection.",
+    "nom": "Chevalier hospitalier",
+    "role": "Frère chevalier chargé de défendre les malades, les pèlerins et les forteresses de l’ordre."
+   },
+   {
+    "description": "Son manteau blanc porte une croix noire bien visible, au-dessus d’une armure de mailles renforcée de plaques selon l’époque. Il manie l’épée longue, la lance et un grand bouclier, souvent en formation serrée avec ses frères. Son combat est méthodique : avancer, tenir le terrain, protéger les convois, puis administrer les lieux conquis plutôt que poursuivre l’ennemi au hasard.",
+    "nom": "Chevalier teutonique",
+    "role": "Membre d’un ordre militaire germanique, soldat et administrateur des terres tenues par les siens."
+   },
+   {
+    "description": "Moins richement équipé qu’un chevalier, le frère sergent porte une armure de mailles ou de cuir durci, un casque ouvert et les couleurs de son ordre. Il utilise l’épée, la lance, l’arbalète ou une arme d’hast selon son poste. Il combat en groupe, monte la garde, escorte les vivres et bouche les brèches, travail ingrat mais indispensable à la survie d’une forteresse.",
+    "nom": "Frère sergent",
+    "role": "Combattant de rang inférieur qui soutient les chevaliers et garde les places fortes."
+   },
+   {
+    "description": "Protégé par un casque, une tunique rembourrée et parfois une cotte de mailles, l’arbalétrier se place derrière un grand bouclier ou une meurtrière. Son arbalète tire lentement, mais ses carreaux percent les armures à courte distance. Il choisit ses cibles avec patience, vise les chefs, les chevaux ou les servants d’engins, puis se met à l’abri pendant le rechargement.",
+    "nom": "Arbalétrier croisé",
+    "role": "Tireur qui défend les remparts et couvre l’avance des chevaliers et des fantassins."
+   },
+   {
+    "description": "Le pèlerin armé porte des vêtements de voyage usés, une croix cousue sur l’épaule, parfois un casque emprunté ou une armure incomplète. Bâton ferré, épée courte, hache ou lance de fortune lui servent d’armes. Il combat avec plus de ferveur que de technique, en masse autour des bannières, ce qui le rend courageux mais vulnérable face à des soldats entraînés.",
+    "nom": "Pèlerin armé",
+    "role": "Voyageur venu pour la foi, devenu combattant improvisé dans les convois et les sièges."
+   }
+  ]
+ },
+ {
+  "couleur": "#57534e",
+  "couleurSecondaire": "#a8a29e",
+  "devise": "Rome nous a oubliés, le loup se souvient.",
+  "deviseFormulee": true,
+  "histoire": [
+   "Le culte prétend descendre des premiers Romains, nourris selon la légende par la louve qui aurait allaité Romulus et Rémus. Cette origine mythique nourrit leurs rites, leurs peaux de loup et leur mépris pour l’Église comme pour les familles nobles qui se disputent Rome. En réalité, dans Brotherhood, leur organisation reste entourée de mystère : on sait surtout qu’ils occupent plusieurs repaires cachés dans les monuments antiques et qu’ils protègent des parchemins liés à un trésor ancien.",
+   "Ezio découvre leurs tanières en explorant la ville et en suivant les traces laissées par leurs attaques. Chaque repaire le mène plus profondément dans les ruines, entre statues brisées, passages secrets et salles transformées en sanctuaires. En récupérant les parchemins de Romulus, il finit par ouvrir la voie vers une récompense gardée depuis longtemps. Les Adeptes, eux, ne cherchent pas à gouverner Rome au grand jour : ils veulent préserver leur monde souterrain et punir les intrus. Leur défaite ne supprime pas la légende qui les a créés, car Rome continuera toujours à produire des cultes, des rumeurs et des peurs dans ses profondeurs."
+  ],
+  "id": "adeptes-romulus",
+  "jeux": [
+   "brotherhood"
+  ],
+  "nom": "Adeptes de Romulus",
+  "organisation": "Les Adeptes vivent en petites meutes réparties entre plusieurs repaires, chacun installé dans une ruine ou un passage souterrain difficile d’accès. Des chefs locaux, plus expérimentés et mieux équipés, dirigent les embuscades et gardent les objets sacrés ou les trésors du culte. Le recrutement semble attirer des marginaux, des fanatiques et des hommes rejetés par la Rome des palais, séduits par une identité forte et une vie hors des lois. Leurs méthodes reposent sur la surprise : surgir d’une ombre, attaquer en nombre, puis disparaître dans un couloir que seuls les initiés connaissent vraiment.",
+  "presentation": [
+   "Dans la Rome de la Renaissance, les Adeptes de Romulus forment un culte souterrain qui vénère le fondateur légendaire de la ville comme un dieu sauvage. Vêtus de peaux de loup, de fourrures et de vêtements sombres, ils se cachent dans les ruines antiques, les égouts, les cryptes et les passages oubliés sous les collines. Leur apparence cherche à effrayer : silhouettes voûtées, cris de bêtes, griffes ou lames courtes, ils veulent passer pour les héritiers d’une Rome primitive, antérieure aux papes et aux princes.",
+   "Leur pouvoir ne vient ni d’une armée ni d’un palais, mais de la connaissance des lieux que les Romains ordinaires évitent. Ils gardent des repaires, des trésors et des secrets anciens, et attaquent ceux qui s’aventurent trop loin sous la ville. Pour Ezio Auditore, les affronter signifie descendre dans un autre monde, fait de temples effondrés, de salles inondées et de pièges. Les Adeptes incarnent une Rome qui refuse de mourir : païenne, violente et persuadée que la vraie force de la cité dort encore sous ses pierres. Cette peur ancienne sert aussi leur réputation et décourage bien des curieux."
+  ],
+  "soldats": [
+   {
+    "description": "Il porte une peau de loup sur les épaules, des fourrures grossières et des vêtements sombres qui le confondent avec les pierres des ruines. Ses armes sont de courtes lames, parfois prolongées comme des griffes, adaptées aux couloirs étroits. Il combat en bondissant, en tournant autour de sa proie et en frappant vite, davantage comme une bête de meute que comme un soldat.",
+    "nom": "Adepte en peau de loup",
+    "role": "Combattant de base du culte, chargé de garder les repaires et d’attaquer les intrus."
+   },
+   {
+    "description": "Caché sous une cape de fourrure, le visage souvent masqué par l’ombre d’une capuche, le guetteur observe les escaliers, les puits et les galeries. Il porte une dague, parfois un arc court, et connaît les signaux pour prévenir sa meute. En combat, il préfère tirer ou frapper par surprise, puis reculer vers un passage piégé plutôt que tenir seul une position.",
+    "nom": "Guetteur des ruines",
+    "role": "Sentinelle postée près des entrées secrètes pour repérer les visiteurs et donner l’alerte."
+   },
+   {
+    "description": "Léger et silencieux, il porte des bottes souples, des bandes de cuir et une peau de loup plus courte pour courir sans s’accrocher aux pierres. Dagues, lames courtes et parfois filets ou pièges composent son attirail. Il connaît les raccourcis, les salles inondées et les chutes cachées ; son combat consiste à épuiser sa proie, la séparer des autres, puis l’attaquer de côté.",
+    "nom": "Chasseur souterrain",
+    "role": "Traqueur qui poursuit les intrus dans les égouts, les cryptes et les temples effondrés."
+   },
+   {
+    "description": "Plus massif que les autres adeptes, il porte des pièces d’armure récupérées, une épaisse fourrure et un masque ou une tête de loup qui renforce son aspect rituel. Épée courte, hache ou masse lui permettent de tenir un passage étroit. Il ne poursuit pas loin les fuyards : son rôle est de rester devant la porte sacrée et de rendre chaque pas très coûteux.",
+    "nom": "Garde du sanctuaire",
+    "role": "Défenseur des salles sacrées, des parchemins et des trésors confiés au culte."
+   },
+   {
+    "description": "Le chef de meute se distingue par une peau de loup plus complète, des ornements d’os ou de métal et des armes mieux entretenues que celles des simples adeptes. Il manie l’épée ou de longues lames et combat au milieu des siens, en donnant des ordres par cris et gestes. Sa force vient autant de sa férocité que de sa connaissance du repaire et de ses pièges.",
+    "nom": "Chef de meute",
+    "role": "Responsable d’un repaire, il organise les rites, les gardes et les embuscades."
+   }
+  ]
+ },
+ {
+  "couleur": "#713f12",
+  "couleurSecondaire": "#ca8a04",
+  "devise": "Cent yeux ouverts, aucune bourse fermée.",
+  "deviseFormulee": true,
+  "histoire": [
+   "Dans Brotherhood, Rome est écrasée par la famille Borgia, qui contrôle le Vatican, les gardes et une partie des richesses de la ville. Les Cento Occhi profitent de ce désordre : protégés ou tolérés lorsqu’ils servent les bonnes personnes, ils s’en prennent aux voyageurs, aux marchands et aux réseaux rivaux. Leurs vols ne sont pas seulement des crimes de rue ; ils peuvent affaiblir les alliés d’Ezio, notamment les voleurs qui reconstruisent leur guilde contre l’emprise des Borgia.",
+   "Ezio croise leur route lors de missions où il faut récupérer des biens volés, protéger des courriers ou punir des chefs de bande trop audacieux. Chaque affrontement révèle la même logique : les Cento Occhi ne croient ni en Romulus ni en un grand dessein pour l’humanité, seulement en l’argent, en la protection des puissants et en la peur qu’ils inspirent. Quand les Borgia reculent, leur réseau perd une partie de son bouclier. Mais une bande de ce type ne disparaît pas facilement : tant que Rome aura des ruelles sombres, des gardes corrompus et des riches à dépouiller, de nouveaux « yeux » s’ouvriront dans l’ombre."
+  ],
+  "id": "cento-occhi",
+  "jeux": [
+   "brotherhood"
+  ],
+  "nom": "Cento Occhi",
+  "organisation": "Les Cento Occhi fonctionnent comme un réseau de petites bandes plutôt que comme une armée régulière. Des chefs de quartier répartissent les cibles, reçoivent une part du butin et entretiennent les contacts avec les gardes ou les agents des Borgia. Les guetteurs signalent les convois, les voleurs s’infiltrent, les coupe-jarrets protègent la fuite et des receleurs revendent les objets volés. Le recrutement se fait parmi les déserteurs, les orphelins des rues, les mercenaires sans solde et les criminels cherchant une protection. Leur discipline tient surtout à la peur des représailles et au partage des gains.",
+  "presentation": [
+   "Les Cento Occhi, les « Cent Yeux », sont une bande de voleurs, de coupe-jarrets et de mercenaires qui rôde dans la Rome des Borgia. Leur nom dit leur méthode : partout où une bourse se remplit, où un convoi passe ou où un secret se murmure, l’un d’eux serait déjà en train de regarder. Contrairement aux voleurs qui aident parfois Ezio, les Cento Occhi servent les puissants qui les paient, en particulier les intérêts des Borgia, et n’hésitent pas à voler, intimider ou tuer pour garder leur place.",
+   "Ils connaissent les toits, les ruelles, les marchés et les portes de service aussi bien que les gardes connaissent les palais. Cette connaissance fait d’eux des informateurs utiles et des ennemis pénibles : ils disparaissent dans la foule, frappent un messager, vident un coffre, puis revendent l’information au plus offrant. Pour la Confrérie, les Cento Occhi représentent le crime organisé de Rome, moins noble que les grandes conspirations templières, mais capable de blesser les alliés des Assassins, de voler leurs ressources et de semer la peur dans les quartiers. Leur réputation suffit parfois à faire payer un marchand sans même sortir une lame."
+  ],
+  "soldats": [
+   {
+    "description": "Il porte des vêtements ordinaires de Romain pauvre, une capuche discrète et des poches cousues pour cacher son butin. Une dague courte suffit à le défendre, car son vrai talent est de disparaître avant qu’on remarque le vol. Poursuivi, il grimpe aux étals, traverse les cours, bouscule les passants et cherche les toits ou les ruelles que les gardes connaissent mal.",
+    "nom": "Voleur des Cent Yeux",
+    "role": "Pickpocket et cambrioleur qui dérobe bourses, lettres et objets de valeur dans la foule."
+   },
+   {
+    "description": "Plus trapu que les voleurs, il porte une veste de cuir épais, parfois une protection de métal récupérée, et garde toujours une lame visible à la ceinture. Épée courte, dague et poings renforcés lui servent dans les ruelles étroites. Il combat sans élégance : pousser contre un mur, frapper vite, créer une diversion, puis s’enfuir avant l’arrivée d’une patrouille trop nombreuse.",
+    "nom": "Coupe-jarret",
+    "role": "Brute de la bande, chargée d’intimider les marchands et de protéger les voleurs en fuite."
+   },
+   {
+    "description": "Vêtu de couleurs ternes, avec une cape courte et des chaussures souples, le guetteur se déplace sur les toits et les balcons sans attirer l’attention. Il porte une dague et parfois une petite arbalète ou des pierres pour ralentir un poursuivant. Son combat est rare : signaler, fuir, changer de toit, puis guider les autres vers une proie ou loin d’un danger.",
+    "nom": "Guetteur de toit",
+    "role": "Observateur qui surveille les rues, les convois et les patrouilles pour prévenir la bande."
+   },
+   {
+    "description": "Il porte une armure légère de cuir et de métal, des vêtements plus propres que ceux des voleurs et parfois les couleurs d’un employeur qu’il préfère ne pas nommer. Épée, dague et bouclier léger composent son équipement. Entraîné comme un soldat, il tient mieux le combat que les coupe-jarrets, mais reste fidèle à la solde plutôt qu’à une cause.",
+    "nom": "Mercenaire des Borgia",
+    "role": "Combattant payé pour escorter les agents des Borgia et punir leurs ennemis dans la rue."
+   },
+   {
+    "description": "Le chef de bande porte des habits plus riches, bijoux volés ou manteau de bonne coupe, tout en gardant des bottes faites pour courir. Il manie une épée de qualité et une dague, et combat entouré de ses hommes plutôt qu’en duel loyal. Sa vraie arme reste son carnet de contacts : receleurs, gardes corrompus, informateurs et agents des Borgia prêts à fermer les yeux.",
+    "nom": "Chef de bande",
+    "role": "Organisateur local qui choisit les cibles, partage le butin et négocie avec les protecteurs."
+   }
+  ]
+ },
+ {
+  "couleur": "#15803d",
+  "couleurSecondaire": "#14532d",
+  "devise": "Le sultan commande, nous tenons la porte.",
+  "deviseFormulee": true,
+  "histoire": [
+   "Le corps des janissaires naît au XIVe siècle, lorsque les sultans ottomans veulent une infanterie permanente, fidèle et distincte des forces tribales ou féodales. Le devchirmé, levée périodique d'enfants surtout chrétiens des Balkans et d'Anatolie, alimente ensuite leurs rangs : convertis, instruits et formés au service de l'État, ces garçons deviennent soldats, gardes ou administrateurs. Cette origine forcée fait leur force et leur singularité : coupés de leurs racines, ils appartiennent entièrement au sultan et à leur corps, leur nouvelle famille.",
+   "Au fil des conquêtes, les janissaires deviennent l'infanterie centrale des campagnes ottomanes, notamment grâce à leur adoption précoce des armes à feu, mousquets puis arquebuses, combinées aux sabres et à une discipline rare pour l'époque. À Constantinople, capitale prise en 1453, ils gardent le palais et les points sensibles de la ville. Dans le jeu, cette puissance se voit dans leur rôle au milieu des rivalités entre les fils du sultan Bayezid II. Leur histoire ultérieure, faite de privilèges croissants et de révoltes, dépasse le cadre du récit, mais déjà leur poids politique inquiète. Cette réputation explique pourquoi princes, vizirs et espions étrangers surveillent leurs casernes comme on surveille une poudrière."
+  ],
+  "id": "janissaires",
+  "jeux": [
+   "revelations"
+  ],
+  "nom": "Janissaires ottomans",
+  "organisation": "Le corps est organisé en compagnies, les ortas, commandées par des officiers et coiffées par l'agha des janissaires, proche du sultan. La vie en caserne, les repas en commun et les symboles liés à la marmite de la compagnie soudent les hommes. L'avancement récompense le service et la discipline, même si les protections de cour comptent aussi. En campagne, ils combattent en formations serrées, tirent au mousquet puis chargent au sabre. En ville, ils gardent palais, portes et arsenaux, patrouillent et interviennent lors des troubles, toujours sous les ordres du pouvoir impérial.",
+  "presentation": [
+   "À Constantinople, au début du XVIe siècle, les janissaires forment la garde d'élite du sultan et le visage le plus redouté de l'armée ottomane. Recrutés enfants, élevés loin de leur famille et entraînés pendant des années, ils ne doivent leur rang ni à la naissance ni à la fortune, mais à une discipline de fer. Dans les rues de la capitale, leur présence suffit à rappeler qui détient le pouvoir : derrière leurs rangs serrés se trouvent le palais, les arsenaux et la volonté d'un empire immense.",
+   "Dans Revelations, Ezio Auditore les croise au cœur d'une ville partagée entre factions, complots et ambitions rivales. Les janissaires y apparaissent comme des soldats redoutables, à la fois gardes, policiers et instruments politiques entre les mains de princes qui se disputent la succession. Leur loyauté va d'abord au sultan, mais dans une cour où chacun manœuvre, même une troupe aussi disciplinée peut devenir l'enjeu d'une lutte de pouvoir. Pour un Assassin, les affronter de front est rarement une bonne idée : mieux vaut les éviter, les distraire ou frapper avant qu'ils ne se regroupent."
+  ],
+  "soldats": [
+   {
+    "description": "Il porte le grand bonnet de feutre caractéristique, une longue tunique ceinturée et des bottes souples adaptées aux marches. Son mousquet, manié avec une lenteur méthodique, fait des ravages lorsqu'il tire en rang avec ses compagnons. Une fois la salve partie, il dégaine son sabre courbe et avance sans rompre la ligne. Sa force n'est pas l'exploit individuel, mais la précision collective d'hommes entraînés depuis l'enfance.",
+    "nom": "Janissaire mousquetaire",
+    "role": "Fantassin d'élite tirant en formation avant la charge au sabre."
+   },
+   {
+    "description": "Reconnaissable à sa tunique ample, son bonnet distinctif et son sabre courbe à la ceinture, il garde souvent les entrées du palais ou les rues sensibles de Constantinople. Il peut porter un petit bouclier et une dague de secours. Au combat, il bloque, contre et frappe vite, en restant proche de ses camarades. Isolé, il reste dangereux ; en groupe, il transforme un passage étroit en mur d'acier.",
+    "nom": "Janissaire sabreur",
+    "role": "Combattant au corps à corps protégeant les tireurs et les portes."
+   },
+   {
+    "description": "Son uniforme plus riche, ses insignes et parfois un turban orné signalent son rang sans le couper de ses hommes. Il porte sabre et pistolet ou mousquet selon la mission, et se place là où il peut voir toute sa compagnie. Sa voix règle les tirs, les replis et les charges. Dans une ville en tension, il décide aussi qui contrôler, qui arrêter et quelles portes fermer.",
+    "nom": "Officier d'orta",
+    "role": "Commandant d'une compagnie, responsable de sa discipline et de ses ordres."
+   },
+   {
+    "description": "Posté aux portes du palais, il porte une tenue impeccable, bonnet de feutre, tunique aux couleurs du corps et sabre au côté. Son immobilité fait partie du cérémonial, mais son regard suit chaque visiteur, chaque serviteur et chaque ombre sur les toits. Si un intrus passe, il donne l'alerte et bloque le couloir avec ses compagnons. Pour Ezio, ces gardes imposent détours, distractions et escalades prudentes.",
+    "nom": "Garde du palais",
+    "role": "Sentinelle des appartements et des accès du sultan à Constantinople."
+   },
+   {
+    "description": "L'agha porte des étoffes précieuses, un turban imposant et les insignes de sa charge, loin de la tenue de campagne des simples soldats. Il commande rarement sabre en main : son arme est l'obéissance de milliers d'hommes disciplinés. Une parole de lui déplace des compagnies entières dans la capitale. Dans les luttes de succession, son soutien ou sa neutralité peuvent peser presque autant qu'une armée.",
+    "nom": "Agha des janissaires",
+    "role": "Chef du corps, interlocuteur direct du sultan et figure politique majeure."
+   }
+  ]
+ },
+ {
+  "couleur": "#b45309",
+  "couleurSecondaire": "#1d4ed8",
+  "devise": "Aucune taxe sans notre voix.",
+  "deviseFormulee": true,
+  "histoire": [
+   "Le mouvement prend forme au milieu des années 1760, lorsque le Parlement britannique impose de nouvelles taxes aux colonies, comme le Stamp Act, pour faire payer les dettes de la guerre contre la France. Dans plusieurs villes, des groupes se forment pour protester, faire pression sur les percepteurs et organiser le boycott des produits britanniques. À Boston, Samuel Adams et ses alliés entretiennent cette mobilisation par des comités, des lettres et une propagande très efficace contre les abus du pouvoir colonial.",
+   "La tension monte avec l'arrivée de troupes britanniques, les affrontements de rue et des événements comme le massacre de Boston en 1770, puis la Boston Tea Party en 1773, où des cargaisons de thé sont jetées dans le port. Le jeu place Connor au cœur de cette escalade, entre les discours des patriotes et les manipulations des Templiers. Historiquement, ces réseaux de résistance préparent le terrain des congrès continentaux et des milices de 1775. Les Fils de la Liberté ne gagnent pas seuls l'indépendance, mais ils apprennent aux colonies à agir ensemble. Leur nom devient ainsi le symbole d'une résistance qui apprend à durer au-delà des émeutes."
+  ],
+  "id": "fils-liberte",
+  "jeux": [
+   "ac3"
+  ],
+  "nom": "Fils de la Liberté",
+  "organisation": "Il n'existe pas un chef unique ni une armée formelle : chaque ville a ses comités, ses meneurs et ses réseaux de taverne, d'atelier et de port. À Boston, des figures comme Samuel Adams coordonnent discours, pamphlets, boycotts et manifestations, tandis que des hommes de main protègent les réunions ou intimident les loyalistes. Le recrutement se fait par conviction, par métier et par voisinage. Leurs méthodes mêlent politique publique et actions clandestines : réunions secrètes, déguisements, destructions ciblées de marchandises taxées et pression constante sur les représentants du roi, sans jamais dépendre d'un seul chef.",
+  "presentation": [
+   "Les Fils de la Liberté, Sons of Liberty en anglais, rassemblent des colons américains qui refusent les taxes et les décisions imposées par Londres sans représentation. À Boston, dans les années qui précèdent la guerre d'Indépendance, ils organisent réunions, pamphlets, boycotts et actions spectaculaires contre les marchandises britanniques taxées. Ce ne sont pas encore des soldats d'une armée régulière : ce sont des artisans, des marchands, des marins et des orateurs qui apprennent à transformer la colère des rues en mouvement politique durable.",
+   "Dans Assassin's Creed III, Connor les côtoie à travers Samuel Adams, figure centrale de la résistance bostonienne. Le jeu les montre aux côtés des Assassins sans les confondre avec eux : leur combat est public, patriotique et parfois turbulent, là où la Confrérie agit dans l'ombre. Leur cause attire parce qu'elle parle de droits et de liberté, mais elle avance aussi par la pression de la foule et des coups d'éclat. Ils incarnent le moment où une protestation contre des taxes devient, peu à peu, une révolution. Leur drapeau n'existe pas encore, mais leurs idées circulent déjà plus vite que les ordres du gouverneur."
+  ],
+  "soldats": [
+   {
+    "description": "Il porte les habits d'un bourgeois ou d'un artisan aisé, sans uniforme, avec parfois des pamphlets pliés sous le bras. Samuel Adams incarne ce profil dans le jeu : peu porté sur le duel, il combat par les discours, les comités et les lettres qui circulent de ville en ville. Sa force est de donner des mots simples à la colère. Une foule convaincue vaut, pour lui, plusieurs fusils.",
+    "nom": "Orateur patriote",
+    "role": "Voix publique qui transforme la colère fiscale en cause politique."
+   },
+   {
+    "description": "Vêtu de laine simple, tablier ou veste de marin, il vient des ateliers et des quais de Boston. Il peut brandir un gourdin, des pierres ou une hache d'outil plutôt qu'une arme militaire. En groupe, il crie, bloque les rues, escorte les orateurs et fait reculer les percepteurs. Sa colère est réelle mais instable : bien guidée, elle fait pression ; mal contenue, elle dégénère vite.",
+    "nom": "Homme de la foule bostonienne",
+    "role": "Artisan ou marin mobilisé pour les manifestations et les coups d'éclat."
+   },
+   {
+    "description": "Les mains tachées d'encre, il travaille dans un atelier discret où les presses tournent parfois la nuit. Il ne porte guère d'arme, sinon un couteau d'atelier, car son combat passe par le papier : dénoncer une taxe, annoncer une réunion, ridiculiser un gouverneur. Ses textes voyagent plus loin qu'une patrouille. Si les soldats britanniques ferment son atelier, c'est souvent le signe que ses mots ont touché juste.",
+    "nom": "Imprimeur et pamphlétaire",
+    "role": "Diffuseur des idées patriotes par affiches, journaux et tracts."
+   },
+   {
+    "description": "Il connaît les quais, les entrepôts et les heures où les douaniers regardent ailleurs. Vêtu comme un marin ou un charretier, il cache thé, poudre, lettres ou pamphlets sous des cargaisons ordinaires. Il évite l'affrontement, préfère la fuite, les ruelles et les complicités du port. Sans ces passeurs, les boycotts tiendraient mal et les comités des différentes colonies resteraient isolés les uns des autres.",
+    "nom": "Contrebandier patriote",
+    "role": "Passeur qui fait circuler marchandises, lettres et nouvelles hors des contrôles."
+   },
+   {
+    "description": "Il porte ses vêtements de tous les jours, un fusil de chasse ou un mousquet, une poire à poudre et parfois un tomahawk à la ceinture. Il s'entraîne avec ses voisins, apprend les signaux et les chemins autour de Boston. Au combat, il mise sur les embuscades, les murets et la connaissance du terrain plutôt que sur les batailles rangées. La milice naît de la rue.",
+    "nom": "Milicien en devenir",
+    "role": "Colon armé qui passe de la protestation à la défense des siens."
+   }
+  ]
+ },
+ {
+  "couleur": "#a5f3fc",
+  "couleurSecondaire": "#164e63",
+  "devise": "La brume garde ce que la terre a promis.",
+  "deviseFormulee": true,
+  "histoire": [
+   "Leur histoire est volontairement fragmentaire. Le nom de Lerion renvoie à une figure ancienne et obscure, et les femmes qui s'en réclament semblent liées à des lieux précis d'Angleterre, où la mémoire locale se mêle à la superstition. Plutôt qu'une chronique suivie, le jeu laisse des traces : rumeurs, lieux hantés, affrontements et objets associés à leur légende. Cette rareté fait partie de leur identité ; combler les vides par des certitudes serait trahir ce que le récit choisit de taire.",
+   "Dans le parcours d'Eivor, elles forment une série de défis optionnels mais marquants, dispersés dans le pays, dont l'issue renvoie à un lieu et à un héritage particuliers. On peut y lire, avec prudence, le souvenir de cultes ou de serments anciens, sans que le jeu transforme cette lecture en explication officielle. Leur rôle est donc double : tester la valeur du guerrier qui ose les chercher, et suggérer que certains serments survivent aux royaumes. Après leur défaite, la brume se lève, mais le mystère, lui, demeure presque entier. C'est précisément ce silence qui les rend si mémorables pour les joueurs qui les affrontent."
+  ],
+  "id": "femmes-brume",
+  "jeux": [
+   "valhalla"
+  ],
+  "nom": "Femmes de la Brume",
+  "organisation": "On ne connaît ni leur nombre exact, ni une hiérarchie claire, ni des règles écrites. Elles semblent agir séparément, chacune attachée à un lieu, plutôt qu'en armée ou en confrérie visible. Si un lien les unit, il tient au nom de Lerion, à des serments anciens et à une manière commune de combattre, rapide et déroutante. Elles ne recrutent pas au grand jour et ne tiennent ni ville ni forteresse connue. Cette discrétion les rend difficiles à décrire : ce sont moins une faction organisée qu'une présence dispersée, redoutée localement.",
+  "presentation": [
+   "Les Femmes de la Brume, appelées Daughters of Lerion ou Women of the Mist en anglais, comptent parmi les rencontres les plus mystérieuses de l'Angleterre de Valhalla. Guerrières liées au nom de Lerion, elles apparaissent dans des lieux isolés, souvent associés à la brume, aux ruines et aux vieilles pierres. On sait peu de choses certaines sur leurs origines : le jeu les présente surtout comme des adversaires redoutables, presque légendaires, que les habitants évoquent avec crainte plutôt qu'avec des explications claires.",
+   "Pour Eivor, les affronter relève moins de la bataille ordinaire que de l'épreuve. Elles se battent avec une rapidité et des effets troublants qui dépassent l'escrime commune, comme si un pouvoir ancien les accompagnait. Il vaut mieux rester prudent sur ce qu'elles sont vraiment : ni simples bandites, ni déesses, elles gardent une part d'ombre que le récit ne dissipe pas entièrement. Leur présence rappelle que l'Angleterre du jeu recèle des forces plus vieilles que les royaumes saxons et les clans vikings qui s'y disputent la terre. Les voyageurs prudents détournent leur route plutôt que de vérifier si les rumeurs disent vrai."
+  ],
+  "soldats": [
+   {
+    "description": "Sa silhouette émerge de la brume, vêtements sombres et voiles légers contrastant avec des armes bien réelles, souvent des lames courtes ou une épée. Elle se déplace avec une vivacité déconcertante, enchaîne les attaques et semble parfois échapper au regard. Il ne faut pas chercher chez elle l'équipement d'une soldate ordinaire : tout, dans sa tenue comme dans ses gestes, entretient l'impression d'un rite autant que d'un combat.",
+    "nom": "Fille de Lerion",
+    "role": "Guerrière mystérieuse liée à Lerion, rencontrée dans un lieu isolé."
+   },
+   {
+    "description": "Postée près de ruines ou de pierres dressées, elle porte des étoffes ternes, des ornements discrets et des lames prêtes à l'emploi. Elle observe longtemps avant de frapper, comme si le lieu lui-même l'avertissait des pas étrangers. Au combat, elle tourne autour de son adversaire, frappe, recule et réapparaît sous un autre angle. La battre demande patience et lecture du terrain autant que force brute.",
+    "nom": "Gardienne des vieilles pierres",
+    "role": "Veilleuse d'un lieu ancien, hostile aux intrus qui s'en approchent."
+   },
+   {
+    "description": "Légèrement vêtue pour ne pas gêner ses mouvements, elle manie des armes courtes et rapides, adaptées aux enchaînements rapprochés. Elle laisse l'adversaire frapper dans le vide, puis punit l'erreur par une série de coups précis. Les effets étranges qui accompagnent parfois ses attaques renforcent la peur qu'elle inspire. Contre elle, les grands coups lents sont dangereux : mieux vaut attendre, parer et riposter brièvement.",
+    "nom": "Dueliste de la brume",
+    "role": "Combattante rapide qui mise sur l'esquive et les contre-attaques."
+   },
+   {
+    "description": "On la devine d'abord à un mouvement dans le brouillard, puis à l'éclat d'une lame. Ses vêtements, sombres et adaptés aux lieux humides, la fondent dans le paysage des marais et des rives. Elle connaît les passages sûrs et les fondrières, et attire l'imprudent là où ses pas glissent. Son combat est celui de l'embuscade et du terrain : la brume fait la moitié du travail.",
+    "nom": "Veilleuse des marais",
+    "role": "Présence redoutée des zones humides et des chemins perdus."
+   },
+   {
+    "description": "Archétype prudent plutôt que titre attesté : elle incarne ce que les rumeurs prêtent à ces femmes, un serment hérité et gardé au prix de l'isolement. Sa tenue mêle étoffes de voyage et signes discrets, ses armes restent entretenues comme des objets de rite. Elle combat sans chercher la gloire, avec la détermination de quelqu'un qui défend plus qu'un lieu. Son vrai rang, si elle en a un, reste inconnu.",
+    "nom": "Héritière du serment",
+    "role": "Figure supposée porteuse d'un engagement ancien, aux contours incertains."
+   }
+  ]
  }
 ];
 
