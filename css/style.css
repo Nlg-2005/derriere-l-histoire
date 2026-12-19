@@ -2882,14 +2882,14 @@ a.frise-jeu:hover {
   .bouton-menu.croix span:nth-child(1) { transform: translateY(9px) rotate(45deg); }
   .bouton-menu.croix span:nth-child(2) { opacity: 0; }
   .bouton-menu.croix span:nth-child(3) { transform: translateY(-9px) rotate(-45deg); }
-  .menu-principal { display: none; }
-  .menu-principal.menu-ouvert {
+  .nav-links { display: none; }
+  .nav-links.menu-ouvert {
     display: flex; flex-direction: column; gap: .4rem;
     position: absolute; top: 100%; left: 0; right: 0;
     padding: 1rem; background: rgba(6,8,13,.97); backdrop-filter: blur(12px);
     border-bottom: 1px solid rgba(199,158,78,.4);
   }
-  .menu-principal.menu-ouvert a { padding: .8rem 1rem; font-size: 1.05rem; }
+  .nav-links.menu-ouvert a { padding: .8rem 1rem; font-size: 1.05rem; }
 }
 
 /* ===== Barre de recherche soignée, partout ===== */
@@ -2949,3 +2949,14 @@ input[type="search"]::-webkit-search-cancel-button {
     background-position: .95rem center, center;
   }
 }
+
+/* Classes retrouvées à la revérification */
+.lore-suite { margin-top: .8rem; }
+.btn-retour {
+  display: inline-block; font-family: Cinzel, serif; font-weight: 700;
+  color: #e9c979; text-decoration: none; letter-spacing: .04em;
+  border: 1px solid rgba(199,158,78,.5); border-radius: 999px;
+  padding: .6rem 1.2rem; background: rgba(10,12,18,.7);
+  transition: transform .25s ease, box-shadow .25s ease, color .25s ease;
+}
+.btn-retour:hover { color: #fff; transform: translateY(-2px); box-shadow: 0 10px 26px rgba(0,0,0,.5), 0 0 18px rgba(199,158,78,.4); }

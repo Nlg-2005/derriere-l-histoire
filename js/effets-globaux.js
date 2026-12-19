@@ -42,7 +42,7 @@
 
   // Menu téléphone : bouton trois barres qui devient une croix.
   const barreHaut = document.querySelector(".topbar");
-  const menu = document.querySelector(".menu-principal");
+  const menu = document.querySelector(".nav-links");
   if (barreHaut && menu && !document.querySelector(".bouton-menu")) {
     const boutonMenu = document.createElement("button");
     boutonMenu.type = "button";
@@ -118,7 +118,7 @@
 
   // Menu téléphone : bouton trois barres qui devient une croix.
   const barreHaut = document.querySelector(".topbar");
-  const menu = document.querySelector(".menu-principal");
+  const menu = document.querySelector(".nav-links");
   if (barreHaut && menu && !document.querySelector(".bouton-menu")) {
     const boutonMenu = document.createElement("button");
     boutonMenu.type = "button";
