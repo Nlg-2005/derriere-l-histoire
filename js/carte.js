@@ -191,6 +191,8 @@ function blocLieu(lieu) {
     + '<p class="lieu-epoque">' + lieu.epoque + " · " + lieu.pays + "</p>"
     + "<h3>" + lieu.nom + "</h3>"
     + "<p>" + lieu.presentation + "</p>"
+    + (lieu.dansLeJeu ? "<h4>Dans le jeu</h4><p>" + lieu.dansLeJeu + "</p>" : "")
+    + (lieu.aRetenir ? "<h4>À retenir</h4><p>" + lieu.aRetenir + "</p>" : "")
     + '<p class="lieu-evenement">◆ ' + lieu.evenement + "</p>"
     + '<div class="pastilles-jeux">' + jeux + "</div></div>";
 }
