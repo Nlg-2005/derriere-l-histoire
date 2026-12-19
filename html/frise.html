@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frise Chronologique — Derrière l'Histoire</title>
+    <link rel="icon" type="image/svg+xml" href="../images/favicon.svg?v=3">
+    <meta name="theme-color" content="#050608">
+    <link rel="stylesheet" href="../css/style.css?v=33">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header class="topbar">
+        <div class="brand">ANIMUS <span>// CONFRÉRIE</span></div>
+        <nav class="nav-links">
+            <a href="index.html">Accueil</a>
+            <a href="index.html#jeux-14">Les 19 Jeux</a>
+            <a href="factions.html">Factions</a>
+            <a href="carte.html">Carte</a>
+            <a href="frise.html" aria-current="page">Frise</a>
+        </nav>
+    </header>
+
+    <main class="conteneur">
+        <section class="section-bloc">
+            <p class="tag-animus">SYNCHRONISATION // 146 ÉVÉNEMENTS</p>
+            <h2 class="titre-factions">La Frise de la Guerre Secrète</h2>
+            <p class="intro-factions">Des Isu, il y a plus de 75 000 ans, jusqu'à aujourd'hui : tous les événements importants des 19 jeux, dans l'ordre chronologique. Descends la ligne du temps, filtre par époque, et clique un jeu pour ouvrir sa fiche complète.</p>
+            <div class="barre-frise">
+                <input id="recherche-frise" class="champ-recherche" type="search" placeholder="Rechercher un événement, un lieu, un héros...">
+                <span id="compteur-frise" class="compteur-frise"></span>
+            </div>
+            <div class="filtres-frise">
+                <button class="filtre-ere actif" data-ere="toutes">Toutes les époques</button>
+                <button class="filtre-ere" data-ere="origines">Origines Isu</button>
+                <button class="filtre-ere" data-ere="antiquite">Antiquité</button>
+                <button class="filtre-ere" data-ere="moyen-age">Moyen Âge</button>
+                <button class="filtre-ere" data-ere="renaissance">Renaissance</button>
+                <button class="filtre-ere" data-ere="pirates">Ère des pirates</button>
+                <button class="filtre-ere" data-ere="revolutions">Révolutions</button>
+                <button class="filtre-ere" data-ere="moderne">Ère moderne</button>
+            </div>
+        </section>
+
+        <div id="frise-zone" class="frise-zone">
+            <div class="frise-ligne"><div id="frise-remplissage" class="frise-remplissage"></div></div>
+            <div id="frise-evenements"></div>
+        </div>
+    </main>
+
+    <footer class="pied-page">
+        <p>Projet de fan, non affilié à Ubisoft. Assassin's Creed est une marque d'Ubisoft.</p>
+    </footer>
+
+    <script src="../js/frise.js?v=1"></script>
+</body>
+</html>

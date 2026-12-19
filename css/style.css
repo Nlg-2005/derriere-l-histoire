@@ -2380,3 +2380,229 @@ button { font-family: inherit; }
 @media (prefers-reduced-motion: reduce) {
     .assassin-vivant, .anneau-animus, .particule, .lame-deployee { animation: none; }
 }
+
+/* ===== Frise chronologique vivante ===== */
+.barre-frise {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-top: 22px;
+}
+.barre-frise .champ-recherche {
+    flex: 1 1 280px;
+}
+.compteur-frise {
+    font-family: Cinzel, serif;
+    font-weight: 700;
+    color: #e9c979;
+    letter-spacing: 0.08em;
+}
+.filtres-frise {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 16px;
+}
+.filtre-ere {
+    font-family: Cinzel, serif;
+    font-weight: 700;
+    font-size: 0.82rem;
+    letter-spacing: 0.06em;
+    color: #e8e2d4;
+    background: rgba(20, 22, 30, 0.72);
+    border: 1px solid rgba(199, 158, 78, 0.45);
+    border-radius: 999px;
+    padding: 9px 16px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+.filtre-ere:hover {
+    border-color: #e9c979;
+    box-shadow: 0 0 18px rgba(233, 201, 121, 0.35);
+    transform: translateY(-2px);
+}
+.filtre-ere.actif {
+    background: linear-gradient(135deg, #c8102e, #7f1d1d);
+    border-color: #e9c979;
+    color: #fff;
+    box-shadow: 0 0 22px rgba(200, 16, 46, 0.55);
+}
+.frise-zone {
+    position: relative;
+    max-width: 1080px;
+    margin: 10px auto 70px;
+    padding: 20px 0 10px;
+}
+.frise-ligne {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 4px;
+    transform: translateX(-50%);
+    background: rgba(199, 158, 78, 0.18);
+    border-radius: 4px;
+    overflow: hidden;
+}
+.frise-remplissage {
+    width: 100%;
+    height: 0;
+    background: linear-gradient(180deg, #e9c979, #c8102e);
+    box-shadow: 0 0 16px rgba(200, 16, 46, 0.8);
+    transition: height 0.15s linear;
+}
+.frise-ere {
+    position: relative;
+    text-align: center;
+    margin: 44px 0 30px;
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.frise-ere.visible {
+    opacity: 1;
+    transform: none;
+}
+.frise-ere span {
+    display: inline-block;
+    font-family: Cinzel, serif;
+    font-weight: 800;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--evt);
+    background: #0a0c12;
+    border: 1px solid var(--evt);
+    border-radius: 999px;
+    padding: 10px 26px;
+    box-shadow: 0 0 26px color-mix(in srgb, var(--evt) 45%, transparent);
+}
+.frise-carte {
+    position: relative;
+    width: calc(50% - 46px);
+    margin-bottom: 34px;
+    background: linear-gradient(160deg, rgba(24, 26, 36, 0.92), rgba(10, 12, 18, 0.94));
+    border: 1px solid color-mix(in srgb, var(--evt) 55%, transparent);
+    border-radius: 16px;
+    padding: 20px 22px;
+    opacity: 0;
+    transition: opacity 0.6s ease, transform 0.6s ease, box-shadow 0.3s ease;
+}
+.frise-carte.gauche {
+    margin-right: auto;
+    transform: translateX(-34px);
+}
+.frise-carte.droite {
+    margin-left: auto;
+    transform: translateX(34px);
+}
+.frise-carte.visible {
+    opacity: 1;
+    transform: none;
+}
+.frise-carte:hover {
+    box-shadow: 0 0 30px color-mix(in srgb, var(--evt) 40%, transparent);
+}
+.frise-point {
+    position: absolute;
+    top: 26px;
+    width: 17px;
+    height: 17px;
+    background: var(--evt);
+    transform: rotate(45deg);
+    box-shadow: 0 0 18px var(--evt);
+}
+.frise-carte.gauche .frise-point {
+    right: -55px;
+}
+.frise-carte.droite .frise-point {
+    left: -55px;
+}
+.frise-annee {
+    font-family: Cinzel, serif;
+    font-weight: 800;
+    font-size: 1.05rem;
+    letter-spacing: 0.1em;
+    color: var(--evt);
+    margin: 0 0 6px;
+}
+.frise-carte h3 {
+    font-family: Cinzel, serif;
+    font-size: 1.18rem;
+    margin: 0 0 4px;
+    color: #f4eedd;
+}
+.frise-lieu {
+    font-size: 0.85rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #b8b0a0;
+    margin: 0 0 10px;
+}
+.frise-texte {
+    line-height: 1.65;
+    color: #ddd6c6;
+    margin: 0 0 14px;
+    text-align: justify;
+}
+.frise-jeu {
+    display: inline-block;
+    font-family: Cinzel, serif;
+    font-weight: 700;
+    font-size: 0.82rem;
+    letter-spacing: 0.05em;
+    color: var(--evt);
+    border: 1px solid color-mix(in srgb, var(--evt) 65%, transparent);
+    border-radius: 999px;
+    padding: 7px 14px;
+    text-decoration: none;
+    transition: all 0.25s ease;
+}
+a.frise-jeu:hover {
+    background: var(--evt);
+    color: #0a0c12;
+    box-shadow: 0 0 18px color-mix(in srgb, var(--evt) 60%, transparent);
+}
+.frise-jeu-rien {
+    opacity: 0.75;
+}
+.frise-vide {
+    text-align: center;
+    color: #b8b0a0;
+    font-family: Cinzel, serif;
+    padding: 50px 0;
+}
+@media (max-width: 760px) {
+    .frise-ligne {
+        left: 14px;
+    }
+    .frise-carte {
+        width: calc(100% - 52px);
+        margin-left: 52px !important;
+        margin-right: 0 !important;
+    }
+    .frise-carte.gauche, .frise-carte.droite {
+        transform: translateX(24px);
+    }
+    .frise-carte.visible {
+        transform: none;
+    }
+    .frise-carte .frise-point {
+        left: -46px !important;
+        right: auto !important;
+    }
+    .frise-ere {
+        text-align: left;
+        margin-left: 40px;
+    }
+    .frise-texte {
+        text-align: left;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .frise-carte, .frise-ere {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}
