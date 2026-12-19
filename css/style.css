@@ -978,3 +978,108 @@ a:focus-visible, button:focus-visible, input:focus-visible {
         scroll-behavior: auto;
     }
 }
+
+/* ============================================================
+   AMÉLIORATIONS SUPPLÉMENTAIRES — éclat, présentation, intrigue
+   ============================================================ */
+
+/* Reflet de lame qui traverse la carte au survol */
+.bouton-jeu .bouton-contenu::before {
+    content: "";
+    position: absolute;
+    top: -320px;
+    bottom: -40px;
+    left: -70%;
+    width: 46%;
+    background: linear-gradient(105deg, transparent, rgba(255, 255, 255, 0.20), transparent);
+    transform: skewX(-18deg);
+    transition: left 0.65s ease;
+    pointer-events: none;
+}
+
+.bouton-jeu:hover .bouton-contenu::before {
+    left: 125%;
+}
+
+/* Badge du type de jeu sur la carte (principal / spin-off) */
+.bouton-type {
+    position: absolute;
+    top: 0.9rem;
+    right: 0.9rem;
+    z-index: 2;
+    font-size: 0.64rem;
+    font-weight: 800;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    color: var(--or-clair);
+    background-color: rgba(5, 6, 8, 0.66);
+    border: 1px solid rgba(199, 158, 78, 0.55);
+    border-radius: 999px;
+    padding: 0.16rem 0.65rem;
+    backdrop-filter: blur(4px);
+}
+
+/* Titre du hero : halo rouge qui respire doucement */
+.hero-animus h1 {
+    animation: halo-devise 6s ease-in-out infinite;
+}
+
+@keyframes halo-devise {
+    0%, 100% { text-shadow: 0 4px 34px rgba(0, 0, 0, 0.85), 0 0 0 rgba(200, 16, 46, 0); }
+    50% { text-shadow: 0 4px 34px rgba(0, 0, 0, 0.85), 0 0 42px rgba(200, 16, 46, 0.35); }
+}
+
+/* Sections présentation / intrigue / enjeux de la fiche */
+.bloc-presentation {
+    border-top-color: var(--accent-secondaire);
+}
+
+.bloc-presentation h2 {
+    color: var(--or-clair);
+}
+
+.bloc-intrigue {
+    border-top-color: var(--accent-clair);
+    background:
+        radial-gradient(ellipse 60% 40% at 100% 0%, rgba(200, 16, 46, 0.10), transparent 60%),
+        linear-gradient(170deg, var(--surface-hover), var(--surface) 45%, #0b0f16);
+}
+
+.bloc-enjeux {
+    border-top-color: var(--accent-secondaire);
+    background:
+        radial-gradient(ellipse 60% 40% at 0% 0%, rgba(199, 158, 78, 0.10), transparent 60%),
+        linear-gradient(170deg, var(--surface-hover), var(--surface) 45%, #0b0f16);
+}
+
+/* Jeux liés : pastilles cliquables */
+.jeux-lies {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.7rem;
+}
+
+.lien-jeu-lie {
+    text-decoration: none;
+    color: var(--texte);
+    background: linear-gradient(160deg, var(--surface-hover), var(--surface));
+    border: 1px solid var(--bordure);
+    border-left: 3px solid var(--accent-secondaire);
+    border-radius: 8px;
+    padding: 0.7rem 1.1rem;
+    font-size: 0.86rem;
+    font-weight: 600;
+    transition: all 0.25s ease;
+}
+
+.lien-jeu-lie:hover {
+    border-color: var(--accent-secondaire);
+    color: var(--or-clair);
+    transform: translateY(-3px);
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.55);
+}
+
+/* Temps de lecture dans l'en-tête de fiche */
+.badge-lecture {
+    border-color: rgba(200, 16, 46, 0.65) !important;
+}
