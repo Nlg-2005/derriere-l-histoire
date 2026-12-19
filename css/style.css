@@ -1128,7 +1128,7 @@ body::after {
 /* Emblème de la Confrérie dans le hero : flotte, respire, halo rouge/or */
 .embleme-hero {
     display: block;
-    width: clamp(110px, 16vw, 170px);
+    width: clamp(190px, 26vw, 300px);
     margin: 0 auto 1.1rem;
     border-radius: 26px;
     mix-blend-mode: screen;
@@ -1283,7 +1283,7 @@ body::after {
 
 /* Téléphone : effets allégés pour rester fluide */
 @media (max-width: 768px) {
-    .embleme-hero { width: 104px; }
+    .embleme-hero { width: 190px; }
     .bouton-jeu:hover { transform: none; }
     body::after { animation: none; }
 }
