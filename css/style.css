@@ -2148,3 +2148,37 @@ html { scroll-behavior: smooth; }
     .conteneur-carte { padding: 1.6rem 3%; }
     .grille-carte { grid-template-columns: 1fr; }
 }
+
+/* ===== Carte pleine largeur, présentation en dessous ===== */
+.grille-carte { grid-template-columns: 1fr; }
+.detail-lieu {
+    position: static;
+    max-height: none;
+    overflow: visible;
+    scroll-margin-top: 96px;
+    padding: 30px clamp(20px, 4vw, 48px);
+}
+.cadre-carte { scroll-margin-top: 96px; }
+.detail-lieu .ville-presentee { max-width: 980px; }
+.detail-lieu h3 { font-size: 2rem; }
+.detail-lieu p { font-size: 1.08rem; }
+.btn-retour-carte {
+    display: block;
+    width: 100%;
+    margin-top: 28px;
+    padding: 16px;
+    border-radius: 999px;
+    border: 1px solid rgba(233,201,121,.55);
+    background: linear-gradient(90deg, rgba(200,16,46,.85), rgba(120,10,30,.9));
+    color: #fff;
+    font-family: Cinzel, serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    letter-spacing: .04em;
+    cursor: pointer;
+    transition: transform .18s, box-shadow .18s;
+}
+.btn-retour-carte:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 30px rgba(0,0,0,.5), 0 0 24px rgba(200,16,46,.45);
+}

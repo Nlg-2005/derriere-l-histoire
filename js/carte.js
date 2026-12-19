@@ -197,12 +197,16 @@ function afficherLieu(lieu, defiler) {
   const villes = groupe ? GROUPE_ODYSSEY.map(function (id) { return parId[id]; }) : [lieu];
   zone.innerHTML = (groupe
     ? '<p class="lieu-epoque groupe-odyssey">Odyssey · les trois cités grecques</p>' : "")
-    + villes.map(blocLieu).join("");
+    + villes.map(blocLieu).join("")
+    + '<button type="button" class="btn-retour-carte">↑ Revenir à la carte</button>';
+  zone.querySelector(".btn-retour-carte").addEventListener("click", function () {
+    document.querySelector(".cadre-carte").scrollIntoView({ behavior: "smooth", block: "start" });
+  });
   document.querySelectorAll(".lieu").forEach(function (g) {
     g.classList.toggle("actif", villes.some(function (v) { return v.id === g.dataset.id; }));
   });
   appliquerVue();
-  if (defiler && window.innerWidth <= 980) {
+  if (defiler) {
     zone.scrollIntoView({ behavior: "smooth", block: "start" });
   }
 }
