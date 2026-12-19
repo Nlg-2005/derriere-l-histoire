@@ -969,6 +969,292 @@ const FACTIONS = [
    "ac2",
    "brotherhood"
   ]
+ },
+ {
+  "id": "huit-tigres",
+  "nom": "Les Huit Tigres",
+  "couleur": "#b91c1c",
+  "couleurSecondaire": "#e7e5e4",
+  "devise": "Le palais nous appartient, l’Empire nous obéit",
+  "deviseFormulee": true,
+  "presentation": [
+   "Dans la Chine des Ming, en 1526, les Huit Tigres règnent moins depuis un trône que depuis les couloirs du palais impérial. Ce cercle d’eunuques influents entoure l’empereur, contrôle l’accès à sa personne, filtre les informations et place ses fidèles aux postes qui comptent. Pour Shao Jun, Assassin revenue d’Italie après sa formation auprès d’Ezio Auditore, ils sont l’ennemi à abattre : ce sont eux qui ont presque anéanti la Confrérie chinoise et transformé la cour en piège permanent.",
+   "Leur force ne tient pas seulement aux gardes et aux lames. Elle tient à la peur, aux dossiers, aux faveurs accordées ou retirées, et à des liens discrets avec l’Ordre des Templiers, dont ils partagent le goût du contrôle. Sous leurs robes de cour et leurs sourires mesurés, les Tigres veulent un Empire docile, administré par quelques mains sûres. Shao Jun, porteuse d’une mystérieuse boîte héritée du passé, devient pour eux une menace à éliminer avant qu’elle ne rallume la flamme des Assassins. Leur nom même, celui de prédateurs patients, dit leur méthode : attendre dans l’ombre du trône, puis frapper quand la proie ne peut plus fuir ni appeler à l’aide."
+  ],
+  "histoire": [
+   "Le groupe tire son nom d’un cercle d’eunuques puissants de la cour Ming, mais dans le récit de Shao Jun, il a survécu et s’est reformé autour de figures comme Zhang Yong. À mesure que l’empereur Jiajing se retire des affaires et cherche l’immortalité, les Tigres occupent le vide : ils écartent les fonctionnaires gênants, surveillent les lettrés, punissent les opposants et font de la Cité interdite une forteresse où chaque porte peut se refermer sur un intrus.",
+   "Leur purge contre les Assassins de Chine a laissé Shao Jun presque seule, contrainte de fuir, d’apprendre loin de chez elle, puis de revenir en secret. Sa vengeance est aussi une reconquête : éliminer les Tigres un à un, libérer ceux qu’ils tiennent, et empêcher que leurs alliés templiers ne mettent la main sur les secrets qu’elle protège. Chaque assassinat fissure leur réseau, mais révèle aussi à quel point le palais, les prisons et les routes de l’Empire sont déjà entre leurs griffes. De retour en Chine, elle avance donc de ville en ville, de prison en résidence surveillée, en apprenant à chaque étape l’ampleur du réseau qu’elle doit défaire seule, sans armée ni refuge sûr."
+  ],
+  "organisation": "Au sommet, les Tigres eux-mêmes décident en petit comité, puis leurs ordres descendent par les eunuques de confiance, les officiers de palais et les gardes impériaux jusqu’aux patrouilles des rues et des prisons. Chacun surveille l’échelon inférieur, rapporte les rumeurs et peut dénoncer un collègue pour avancer. Les faveurs, les promotions et les punitions entretiennent cette chaîne de loyauté intéressée. Officiellement, tout sert l’empereur ; en réalité, l’information remonte vers les Tigres, qui choisissent ce que le souverain verra, entendra et signera, transformant l’administration en instrument de leur pouvoir personnel. Rien n’est laissé au hasard, car la loyauté, ici, se paie, se surveille et se punit chaque jour.",
+  "soldats": [
+   {
+    "nom": "Garde du palais",
+    "role": "Soldat chargé de tenir les portes, les cours et les couloirs de la résidence impériale.",
+    "description": "Casque ou chapeau officiel, armure lamellaire sur une tunique aux couleurs de la garde, le garde du palais porte lance, sabre courbe et parfois un bouclier. Il patrouille en groupe, contrôle les laissez-passer et donne l’alerte au moindre visage inconnu. Dans les couloirs étroits, il avance prudemment, lance en avant, pour repousser Shao Jun vers ses camarades plutôt que la poursuivre seul."
+   },
+   {
+    "nom": "Arbalétrier impérial",
+    "role": "Tireur posté sur les toits, les tours et les galeries pour couvrir les patrouilles.",
+    "description": "Vêtu plus légèrement que les gardes de porte, avec une tunique sombre et une protection de cuir, l’arbalétrier manie une arbalète puissante et garde une courte lame à la ceinture. Il préfère les positions hautes, d’où il vise les intrus qui traversent les cours. Son tir lent mais précis oblige Shao Jun à courir d’abri en abri, pendant que les patrouilles ferment les sorties."
+   },
+   {
+    "nom": "Lancier de patrouille",
+    "role": "Fantassin des rues, des prisons et des abords des bâtiments officiels.",
+    "description": "Le lancier porte une armure simple, un casque rond et une longue lance à la pointe effilée, complétée par un sabre. En formation, ses camarades et lui bloquent une ruelle ou une porte en présentant leurs pointes, rendant l’approche frontale très dangereuse. Il connaît les quartiers qu’il surveille, interroge les passants et n’hésite pas à sonner l’alerte dès qu’une silhouette voilée disparaît sur un toit."
+   },
+   {
+    "nom": "Agent eunuque",
+    "role": "Informateur et homme de main infiltré dans les services du palais.",
+    "description": "Robe de fonctionnaire, chapeau noir et démarche discrète : l’agent eunuque se fond parmi les serviteurs et les scribes, une dague cachée dans sa manche. Il écoute aux portes, transmet les ordres des Tigres, désigne les suspects aux gardes et peut faire disparaître un document gênant. Il évite le combat ouvert, mais son vrai danger est ailleurs : il sait qui fréquente qui, et à qui le rapporter."
+   },
+   {
+    "nom": "Officier des Tigres",
+    "role": "Commandant local qui coordonne gardes, prisons et pièges tendus à Shao Jun.",
+    "description": "Armure plus ornée, cape ou insignes de rang et sabre de qualité signalent l’officier qui parle au nom des Tigres, comme les lieutenants de Zhang Yong. Il ne patrouille pas : il place ses hommes, ferme les issues, fait fouiller les bâtiments et ordonne les exécutions. Au combat, il reste entouré de gardes, frappe avec assurance et cherche à encercler son adversaire plutôt qu’à risquer un duel loyal."
+   }
+  ],
+  "jeux": [
+   "chronicles-china"
+  ]
+ },
+ {
+  "id": "compagnie-indes",
+  "nom": "Compagnie des Indes orientales",
+  "couleur": "#92400e",
+  "couleurSecondaire": "#fbbf24",
+  "devise": "Le commerce d’abord, l’Empire toujours",
+  "deviseFormulee": true,
+  "presentation": [
+   "En 1841, la Compagnie des Indes orientales n’est plus seulement une entreprise de marchands : c’est une puissance qui lève des armées, administre des territoires et négocie d’égal à égal avec les princes indiens. Depuis ses comptoirs et ses garnisons, elle étend l’influence britannique, surveille le Pendjab encore indépendant et convoite ses richesses. Pour Arbaaz Mir, Assassin d’Amritsar, elle incarne une domination qui avance sous couvert de commerce, de traités et de protection. Ses drapeaux, ses forts et ses registres dessinent une carte où le profit et la conquête se confondent presque toujours, au détriment des populations prises entre les deux.",
+   "Derrière les uniformes et les registres se cache aussi une ambition plus secrète. Des hommes liés aux Templiers, comme le capitaine William Sleeman, cherchent le Koh-i-Noor, diamant légendaire du trésor sikh, dont la valeur dépasse de loin celle d’une pierre précieuse. La Compagnie fournit à cette quête soldats, espions, convois et prisons. Arbaaz doit donc protéger à la fois les siens, la femme qu’il aime et un artefact que trop de mains veulent saisir. Dans les rues d’Amritsar, cette menace prend des visages ordinaires : une patrouille qui s’arrête, une porte qu’on enfonce, un nom qu’on cherche."
+  ],
+  "histoire": [
+   "Née comme compagnie commerciale anglaise, l’organisation a grandi au fil des conquêtes, des alliances et des dettes imposées aux dirigeants locaux. Au XIXe siècle, elle gouverne de vastes régions de l’Inde, entretient une armée immense composée en grande partie de soldats indiens encadrés par des officiers britanniques, et regarde vers les frontières du nord-ouest. La mort du maharaja Ranjit Singh, en 1839, a fragilisé l’Empire sikh et attisé toutes les convoitises autour du Pendjab. Elle sait aussi jouer des rivalités entre princes, offrir sa protection aux uns pour mieux isoler les autres, puis transformer une aide militaire en tutelle durable et coûteuse.",
+   "C’est dans ce climat tendu qu’Arbaaz Mir croise la route de Sleeman et de ses hommes. Vols, poursuites, infiltrations de palais et de camps militaires rythment leur affrontement, tandis que la Compagnie resserre son étau sur Amritsar. Quelques années plus tard, la guerre puis l’annexion du Pendjab montreront jusqu’où cette logique d’expansion pouvait aller, avant que la révolte de 1857 ne mette fin au règne direct de la Compagnie sur l’Inde britannique. Pour Arbaaz, défendre le Pendjab ne signifie donc pas seulement vaincre un capitaine ambitieux : il faut retarder une machine bien plus vaste que lui."
+  ],
+  "organisation": "À Londres, les directeurs fixent les grandes orientations, puis le gouverneur général et les présidences locales les traduisent en ordres, en impôts et en campagnes militaires. En dessous, officiers britanniques, administrateurs, collecteurs et intermédiaires indiens font fonctionner la machine, tandis que les régiments de cipayes assurent la présence armée sur le terrain. Cette chaîne mélange profit et gouvernement : chaque comptoir doit rapporter, chaque territoire doit obéir, et les agents de la Compagnie surveillent aussi bien les marchés que les cours princières et les routes stratégiques. Même les marchands, les banquiers et les espions participent à cette chaîne, car l’information vaut parfois autant qu’un régiment entier sur une frontière disputée.",
+  "soldats": [
+   {
+    "nom": "Cipaye",
+    "role": "Soldat indien recruté par la Compagnie, pilier de son armée en Inde.",
+    "description": "Tunique rouge ou sombre selon le régiment, turban ou coiffe réglementaire, cartouchière en bandoulière : le cipaye porte un fusil à baïonnette et un sabre court. Il garde les portes, escorte les convois et tient les positions en formation serrée. Beaucoup servent loin de chez eux, pour la solde et la discipline, et se retrouvent face à Arbaaz sans toujours savoir quels secrets leurs officiers poursuivent."
+   },
+   {
+    "nom": "Officier britannique",
+    "role": "Commandant et représentant de la Compagnie auprès des troupes et des notables.",
+    "description": "Uniforme écarlate ou bleu foncé, épaulettes, sabre au côté et pistolet à la ceinture : l’officier affiche son rang jusque dans sa posture. Il donne les ordres, interroge les prisonniers et négocie avec les autorités locales, parfois avec une politesse glaciale. Au combat, il reste près de ses hommes pour les rallier, mais préfère faire tirer ses fusiliers plutôt que s’exposer seul face à un Assassin."
+   },
+   {
+    "nom": "Fusilier de garnison",
+    "role": "Fantassin chargé des postes de garde, des prisons et des patrouilles urbaines.",
+    "description": "Coiffé d’un shako ou d’un casque léger, le fusilier porte une tunique boutonnée, un havresac et un long fusil qu’il recharge lentement après chaque tir. Posté sur un rempart ou à un carrefour, il surveille les toits et les ruelles, puis donne l’alerte en criant ou en tirant. Sa force est le nombre : plusieurs fusils braqués sur une cour laissent peu de place à la fuite."
+   },
+   {
+    "nom": "Cavalier léger",
+    "role": "Éclaireur et poursuivant rapide sur les routes et aux abords des villes.",
+    "description": "Tunique ajustée, turban ou casque, lance ou sabre courbe et carabine en bandoulière : le cavalier léger patrouille vite et loin. Il escorte les courriers, traque les fugitifs dans la poussière et peut couper la retraite d’Arbaaz avant l’arrivée des fantassins. À cheval, il charge en groupe pour disperser une foule ; à pied, il devient un soldat ordinaire, moins à l’aise dans les ruelles étroites."
+   },
+   {
+    "nom": "Agent de la Compagnie",
+    "role": "Espion, interprète ou intermédiaire qui renseigne les officiers et prépare les arrestations.",
+    "description": "Habillé comme un marchand, un scribe ou un serviteur selon sa couverture, l’agent ne porte qu’une dague ou un pistolet dissimulé. Il écoute dans les bazars, achète des informations, suit les suspects et indique aux patrouilles quelle maison fouiller. Des hommes comme ceux de Sleeman s’appuient sur ce réseau discret : sans tirer un coup de feu, l’agent peut livrer un Assassin, un trésor ou une famille entière."
+   }
+  ],
+  "jeux": [
+   "chronicles-india"
+  ]
+ },
+ {
+  "id": "tcheka",
+  "nom": "La Tchéka",
+  "couleur": "#dc2626",
+  "couleurSecondaire": "#94a3b8",
+  "devise": "Surveiller, démasquer, frapper",
+  "deviseFormulee": true,
+  "presentation": [
+   "En 1918, alors que la Russie s’enfonce dans la guerre civile, la Tchéka est l’œil et le poing du nouveau pouvoir bolchevique. Cette police politique traque les opposants réels ou supposés, fouille les appartements, arrête la nuit et fait régner la peur dans les villes qu’elle contrôle. Pour Nikolaï Orelov, Assassin épuisé qui veut quitter le pays avec sa famille, elle transforme chaque gare, chaque rue et chaque contrôle de papiers en danger mortel. Son nom seul, murmuré dans un escalier ou sur un quai, suffit à faire taire une conversation et à disperser une file d’attente en quelques secondes.",
+   "Son affrontement avec la Tchéka dépasse pourtant la seule politique. Une jeune survivante de la famille impériale, Anastasia, et des artefacts anciens attirent l’attention de forces qui veulent s’en servir, dans une ombre qui se prolongera bien plus tard, à l’époque moderne, autour de recherches comme le projet Phoenix. Nikolaï, pris entre les ordres de la Confrérie, les agents du régime et ses propres promesses, doit choisir ce qu’il protège vraiment : une mission, une enfant, ou les siens. Dans ce monde de dénonciations et de papiers tamponnés, la discrétion d’un Assassin devient presque un luxe, et la confiance une denrée rare."
+  ],
+  "histoire": [
+   "La Tchéka naît fin 1917, peu après la révolution d’Octobre, comme commission extraordinaire chargée de combattre la contre-révolution et le sabotage. Sous la direction de Félix Dzerjinski, elle obtient vite des pouvoirs immenses : surveillance, arrestations, détention et exécutions, souvent sans procès véritable. En 1918, la Terreur rouge fait d’elle l’instrument redouté du régime, dans un pays déchiré entre Rouges, Blancs, armées étrangères et populations affamées. Les prisons se remplissent, les otages deviennent une monnaie d’échange, et la frontière entre ennemi du régime et simple malchanceux s’efface dangereusement vite pour beaucoup de familles.",
+   "C’est dans ce chaos que Nikolaï Orelov reçoit une dernière mission liée à Anastasia et aux secrets que plusieurs camps convoitent. Les agents de la Tchéka, les gardes rouges et les patrouilles ferment les villes, inspectent les trains et poursuivent les fugitifs jusque dans les gares et les usines. Leur histoire ne s’arrête pas en 1918 : l’organisation changera de nom et de forme, mais sa logique de surveillance politique marquera durablement l’État soviétique et ses services de sécurité. Nikolaï le comprend à chaque contrôle : fuir la Tchéka ne suffit pas, il faut aussi échapper au pays entier qu’elle est en train de quadriller."
+  ],
+  "organisation": "Au sommet, la direction de la Tchéka reçoit les orientations du parti bolchevique, puis les transmet aux commissions locales qui couvrent villes, provinces, armée et chemins de fer. En dessous, enquêteurs, agents en civil, gardes et informateurs collectent dénonciations, listes de suspects et rapports de surveillance, qui remontent vers les chefs avant de redescendre en ordres d’arrestation. Cette chaîne rapide et peu contrôlée permet de frapper partout, mais elle encourage aussi l’arbitraire : un nom sur une liste peut suffire à détruire une vie. Les chemins de fer, les télégraphes et les usines font l’objet d’une attention particulière, car qui tient les trains et les messages tient les fuites possibles.",
+  "soldats": [
+   {
+    "nom": "Agent tchekiste",
+    "role": "Enquêteur en civil qui surveille, interroge et désigne les suspects à arrêter.",
+    "description": "Manteau sombre, casquette ou chapeau, écharpe et revolver Nagant glissé sous le bras : l’agent tchekiste se fond dans la foule des gares et des marchés. Il suit les suspects, écoute les conversations, vérifie les papiers et fait signe aux gardes quand il faut saisir quelqu’un. Il évite les duels, mais son carnet de noms et ses dénonciateurs le rendent plus dangereux qu’un fusil."
+   },
+   {
+    "nom": "Garde rouge",
+    "role": "Milicien révolutionnaire chargé des patrouilles, des barrages et des bâtiments officiels.",
+    "description": "Casquette, brassard rouge, manteau usé et fusil Mosin-Nagant à baïonnette : le garde rouge tient les carrefours, contrôle les laissez-passer et fouille les passants. Souvent ouvrier ou ancien soldat, il agit en groupe, crie ses ordres et tire vite quand la panique le gagne. Pour Nikolaï, ces patrouilles imprévisibles sont un obstacle constant, surtout près des gares, des ponts et des dépôts de vivres."
+   },
+   {
+    "nom": "Fusilier de l’Armée rouge",
+    "role": "Soldat régulier affecté aux convois, aux prisons et aux positions défensives.",
+    "description": "Uniforme kaki ou gris, casquette à étoile, cartouchières et long fusil : le fusilier garde les trains, les entrepôts et les prisonniers que la Tchéka lui confie. Il obéit aux ordres, tient sa position et tire en salve sur les fuyards découverts à découvert. Moins impliqué dans les enquêtes que les agents, il fournit la force brute qui permet aux arrestations de se faire sans résistance ouverte."
+   },
+   {
+    "nom": "Commissaire politique",
+    "role": "Cadre du parti qui surveille les troupes et décide du sort des prisonniers importants.",
+    "description": "Veste de cuir, casquette, ceinturon et pistolet au côté : le commissaire affiche l’autorité du nouveau régime jusque dans sa silhouette. Il harangue les soldats, signe les ordres, assiste aux interrogatoires et peut ordonner une exécution d’un geste. Il combat rarement en première ligne, préférant envoyer gardes et fusiliers, mais sa présence suffit à durcir une patrouille et à fermer toute possibilité de négociation."
+   },
+   {
+    "nom": "Tireur posté",
+    "role": "Soldat placé sur un toit, un wagon ou une fenêtre pour couvrir une rue ou une gare.",
+    "description": "Manteau épais, bonnet ou casquette et fusil à lunette ou simple fusil de précision : le tireur posté attend immobile au-dessus des quais et des avenues. Il vise les fugitifs qui traversent à découvert et force Nikolaï à avancer d’abri en abri, parfois sous les balles d’une mitrailleuse voisine. Sa patience est son arme : il ne poursuit personne, mais rend chaque traversée de rue potentiellement mortelle."
+   }
+  ],
+  "jeux": [
+   "chronicles-russia"
+  ]
+ },
+ {
+  "couleur": "#1d4ed8",
+  "couleurSecondaire": "#e2e8f0",
+  "devise": "Tenir les mers pour la Couronne",
+  "deviseFormulee": true,
+  "histoire": [
+   "Née de siècles de rivalités maritimes européennes, la Royal Navy devient au XVIIIe siècle l'une des forces navales les plus puissantes du monde. La guerre de Succession d'Espagne, puis les conflits contre la France, l'obligent à patrouiller sans relâche l'Atlantique et les Caraïbes. Après les traités de paix, beaucoup de marins et de corsaires se retrouvent sans emploi, nourrissant la piraterie que la Navy doit ensuite traquer, notamment autour de Nassau et des Bahamas. Ses chantiers navals, ses arsenaux et ses ports coloniaux forment alors un réseau immense qui relie Londres à presque toutes les côtes connues.",
+   "Quelques décennies plus tard, pendant la guerre d'indépendance américaine, ses navires bloquent les ports, transportent les troupes britanniques et bombardent les positions rebelles. Dans Assassin's Creed III, Connor croise cette puissance à Boston et sur les mers, tandis que dans Rogue et Liberation, elle reste la présence officielle qui surveille les colonies. Son histoire dans la série est celle d'un empire qui veut garder le contrôle des océans, alors même que de nouveaux mondes lui échappent peu à peu. Chaque patrouille rappelle donc aux héros de la série que la liberté des mers reste surveillée, taxée et parfois confisquée par un empire."
+  ],
+  "id": "royal-navy",
+  "jeux": [
+   "ac3",
+   "black-flag",
+   "rogue",
+   "liberation",
+   "freedom-cry"
+  ],
+  "nom": "Royal Navy",
+  "organisation": "La Royal Navy fonctionne comme une chaîne de commandement très stricte qui descend de l'Amirauté de Londres vers les amiraux des escadres, puis vers les capitaines de chaque navire, maîtres absolus à bord, avant de passer par les lieutenants, les maîtres d'équipage et les officiers subalternes jusqu'aux simples matelots et fusiliers marins, chacun ayant un poste précis, un supérieur à qui obéir et des punitions prévues en cas de désobéissance, ce qui rend l'ensemble lent à improviser mais redoutablement coordonné en bataille navale comme dans les ports coloniaux surveillés. Cette chaîne s'étend aussi au recrutement forcé de marins et aux conseils de guerre qui jugent les fautes graves.",
+  "presentation": [
+   "Au XVIIIe siècle, la Royal Navy est le bras armé de la Grande-Bretagne sur toutes les mers du globe. Ses vaisseaux de ligne, ses frégates rapides et ses équipages disciplinés protègent les routes commerciales, escortent les convois et projettent la puissance de Londres jusque dans les Caraïbes, en Amérique du Nord et au-delà. Dans les jeux, elle incarne un ordre officiel, visible et parfois écrasant : drapeaux, uniformes, canons alignés et officiers sûrs de leur autorité. Un simple pavillon britannique à l'horizon suffit souvent à faire fuir les contrebandiers, les pirates prudents et les capitaines sans escorte suffisante.",
+   "Pour les pirates d'Edward Kenway comme pour les Assassins d'Amérique, elle est à la fois un adversaire redoutable et un outil que d'autres manipulent. Des gouverneurs, des officiers ambitieux ou des Templiers infiltrés peuvent orienter ses patrouilles vers leurs propres objectifs. La Royal Navy n'est donc ni simplement héroïque ni simplement tyrannique : elle défend un empire, ses colonies et ses intérêts, avec les moyens d'une machine militaire immense, mais aussi avec des hommes ordinaires pris dans une discipline très dure. Cette ambiguïté la rend particulièrement intéressante à croiser, car l'ennemi d'aujourd'hui peut devenir, demain, un allié de circonstance très utile."
+  ],
+  "soldats": [
+   {
+    "description": "Le matelot porte des vêtements de travail simples, souvent une veste, un pantalon de toile et un foulard ou un bonnet pour se protéger du vent et du soleil. Il grimpe dans les haubans, tire sur les cordages et sert les canons en équipe, armé seulement d'un couteau ou d'un sabre court lors d'un abordage. Endurant mais mal payé, il obéit aux ordres sous peine de punition.",
+    "nom": "Matelot",
+    "role": "Marin de base chargé des voiles, des cordages et des manœuvres du navire."
+   },
+   {
+    "description": "Reconnaissable à son uniforme plus soigné que celui des matelots, souvent rouge ou bleu selon les périodes et les postes, le fusilier marin garde les ponts, les ports et les bâtiments officiels. Il manie le mousquet à baïonnette et tire en salves depuis les haubans ou le bastingage. À terre, comme dans les rues de Boston, il avance en formation et fait respecter l'autorité de la Couronne.",
+    "nom": "Fusilier marin",
+    "role": "Soldat embarqué chargé de la garde, des débarquements et des tirs depuis le navire."
+   },
+   {
+    "description": "Le canonnier travaille dans la fumée et le vacarme des batteries, torse parfois dénudé ou chemise retroussée pour supporter la chaleur. Il charge la poudre et les boulets, vise avec l'aide de son équipe et tire au commandement de l'officier. Son adresse peut décider d'un combat naval en quelques bordées. En abordage, il abandonne sa pièce pour un sabre, une hache ou un pistolet.",
+    "nom": "Canonnier",
+    "role": "Spécialiste des pièces d'artillerie du bord, du chargement au tir coordonné."
+   },
+   {
+    "description": "Le lieutenant porte l'uniforme bleu et blanc des officiers, un sabre au côté et parfois un pistolet, signes visibles de son rang. Il transmet les ordres, surveille la discipline et mène les chaloupes lors des poursuites ou des abordages. Le lieutenant Robert Maynard, qui traque Barbe Noire dans Black Flag, illustre ce profil : déterminé, méthodique et prêt à risquer sa vie pour sa mission.",
+    "nom": "Lieutenant de vaisseau",
+    "role": "Officier qui seconde le capitaine et commande les hommes au quotidien."
+   },
+   {
+    "description": "Le capitaine porte un uniforme d'officier soigné, chapeau bordé, épée et parfois une longue-vue, et sa cabine reflète son autorité presque absolue à bord. Il choisit les routes, décide d'engager ou de fuir le combat et rend des comptes à l'Amirauté. Ambitieux ou loyal, il peut protéger les colonies comme servir les desseins de gouverneurs et de réseaux d'influence cachés.",
+    "nom": "Capitaine de navire",
+    "role": "Commandant d'un vaisseau, responsable de son équipage et de sa mission."
+   }
+  ]
+ },
+ {
+  "couleur": "#2563eb",
+  "couleurSecondaire": "#facc15",
+  "devise": "Tenir la ligne pour une nation à naître",
+  "deviseFormulee": true,
+  "histoire": [
+   "Créée en 1775 par le Congrès continental, au début des affrontements de Lexington, Concord et Bunker Hill, l'Armée continentale doit d'abord transformer des milices locales en une force capable de tenir face à l'armée britannique. Washington impose peu à peu une discipline commune, malgré les désertions, le manque de poudre et les rivalités entre colonies. Les défaites de New York montrent ses limites, mais les victoires de Trenton et Princeton relancent l'espoir des insurgés. Ces premiers mois forgent une armée qui n'a ni les moyens ni les certitudes de son adversaire, mais qui refuse de disparaître après une défaite.",
+   "Dans le jeu, Connor assiste à plusieurs moments clés de cette guerre et aide parfois les patriotes, tout en découvrant que des Templiers comme Charles Lee cherchent à influencer le camp américain de l'intérieur. Les hivers rigoureux, comme celui de Valley Forge, éprouvent les soldats autant que les batailles. À la fin du conflit, l'armée victorieuse est largement démobilisée : la jeune république se méfie déjà d'une armée permanente trop puissante pour ses libertés nouvelles. Beaucoup de vétérans repartent alors vers leurs fermes et leurs métiers, emportant le souvenir d'une guerre qui a changé leur pays et leurs vies."
+  ],
+  "id": "armee-continentale",
+  "jeux": [
+   "ac3"
+  ],
+  "nom": "Armée continentale",
+  "organisation": "L'Armée continentale dépend du Congrès continental, qui vote les fonds et nomme les généraux, puis de George Washington, commandant en chef, entouré d'officiers supérieurs et d'aides de camp qui transmettent ses ordres aux régiments levés par chaque colonie, eux-mêmes divisés en compagnies dirigées par des capitaines souvent élus ou respectés localement, tandis que les milices voisines viennent renforcer les lignes pour une bataille ou une saison avant de repartir chez elles, ce qui donne à l'ensemble une souplesse réelle mais une cohésion toujours fragile. Les officiers du génie, de l'artillerie et de l'intendance relient ces échelons en cherchant poudre, vivres, chevaux et routes praticables pour chaque campagne.",
+  "presentation": [
+   "L'Armée continentale est l'armée levée par les colonies américaines révoltées contre la Grande-Bretagne pendant la guerre d'indépendance. Commandée par George Washington, elle rassemble des volontaires, des miliciens et des soldats de métier venus de colonies très différentes, souvent mal équipés, mal payés et pourtant déterminés. Dans Assassin's Creed III, Connor la côtoie à plusieurs reprises, sans jamais s'y fondre complètement, car son combat pour la liberté de son peuple ne recoupe pas toujours celui des colons. Beaucoup de ses soldats ont quitté une ferme, un atelier ou un comptoir, en laissant derrière eux une famille qui attend leur retour incertain.",
+   "Elle incarne une naissance difficile : celle d'un pays qui n'existe pas encore vraiment. Ses uniformes bleus, quand ils existent, côtoient des vêtements civils, des chapeaux de feutre et des armes disparates. Face aux troupes britanniques professionnelles, elle apprend la guerre en la faisant, perd souvent, puis tient bon assez longtemps pour que l'alliance française et l'épuisement de Londres changent l'issue du conflit. Son héroïsme reste donc fragile, humain et profondément incertain. Même ses victoires laissent donc un goût de fatigue, de deuil et de promesses que la future république devra encore apprendre à tenir."
+  ],
+  "soldats": [
+   {
+    "description": "Le milicien porte le plus souvent ses vêtements civils, chapeau de feutre, veste de toile et besace, avec un mousquet personnel et parfois une hache ou un couteau de chasse. Il connaît le terrain, les bois et les chemins, ce qui le rend utile en embuscade. En bataille rangée, en revanche, son manque d'entraînement peut le faire reculer face aux salves britanniques bien coordonnées.",
+    "nom": "Milicien",
+    "role": "Citoyen-soldat appelé pour défendre sa colonie lors des alertes et des batailles proches."
+   },
+   {
+    "description": "Quand l'équipement le permet, le fantassin porte l'habit bleu à parements clairs associé aux continentaux, tricorne, cartouchière et mousquet à baïonnette. Il apprend à marcher en rang, à tirer en salve et à tenir sa position sous le feu. Mal nourri et parfois sans chaussures correctes, il endure les marches et les hivers qui font de cette armée une épreuve autant qu'un symbole.",
+    "nom": "Fantassin continental",
+    "role": "Soldat régulier de l'armée de Washington, engagé pour plusieurs campagnes."
+   },
+   {
+    "description": "L'éclaireur privilégie des vêtements discrets de chasseur ou de fermier, parfois inspirés des tenues de la frontière, et une arme longue plus précise qu'un mousquet ordinaire. Il avance dans les bois, observe les colonnes britanniques, tire sur les officiers ou les éclaireurs adverses, puis disparaît avant la riposte. Connor, allié occasionnel des patriotes, agit souvent dans cet esprit, sans être un soldat continental.",
+    "nom": "Tireur et éclaireur",
+    "role": "Soldat mobile chargé de harceler l'ennemi et de renseigner les officiers."
+   },
+   {
+    "description": "L'officier se distingue par un habit plus soigné, une épée, parfois un pistolet et des galons ou une écharpe indiquant son rang. Il doit convaincre autant qu'ordonner, car ses hommes sont des volontaires sensibles à l'honneur et aux promesses non tenues. Le marquis de La Fayette, jeune noble français venu servir la cause américaine, montre l'idéalisme que certains officiers apportent à cette armée.",
+    "nom": "Officier continental",
+    "role": "Cadre qui commande une compagnie ou un régiment et maintient la discipline."
+   },
+   {
+    "description": "Le général porte l'uniforme bleu des continentaux avec des distinctions dorées, monte à cheval et s'entoure d'aides de camp qui galopent porter ses instructions entre les lignes. George Washington incarne cette fonction : patient, prudent, soucieux de préserver son armée plutôt que de chercher une gloire immédiate. À l'inverse, Charles Lee illustre les ambitions et les divisions qui menacent le commandement patriote.",
+    "nom": "Général et aide de camp",
+    "role": "Commandement supérieur qui décide des campagnes et transmet les ordres sur le terrain."
+   }
+  ]
+ },
+ {
+  "couleur": "#6d28d9",
+  "couleurSecondaire": "#c4b5fd",
+  "devise": "Le savoir voilé garde ses portes",
+  "deviseFormulee": true,
+  "histoire": [
+   "Leur histoire reste volontairement fragmentaire et il serait imprudent d'en affirmer chaque détail. On peut seulement la replacer dans le contexte des récits atlantes d'Odyssey, où les souvenirs, les simulations et les héritages des Isu brouillent la frontière entre passé réel et reconstruction. Les cultistes y apparaissent comme des héritiers ou des gardiens d'un savoir qu'ils estiment trop important pour être abandonné, mais aussi trop dangereux pour être partagé librement avec tous. Les joueurs doivent ainsi distinguer ce qui est montré, ce qui est suggéré et ce qui relève seulement de l'interprétation prudente des indices laissés.",
+   "Cette prudence fait partie de leur identité dans la série : là où d'autres factions laissent des armées, des forteresses et des chroniques, eux laissent surtout des traces, des symboles et des questions. Leur lien supposé aux artefacts et aux lieux isus les place dans la longue lutte autour de l'héritage des anciens dieux. Que leur but soit de protéger l'humanité, de la guider ou de se réserver un pouvoir immense, le doute demeure, et c'est précisément ce qui les rend inquiétants. Cette part d'ombre explique pourquoi leurs soldats, dans cette fiche, sont des archétypes prudents et non des classes officielles présentées comme certaines."
+  ],
+  "id": "cultistes-hermes",
+  "jeux": [
+   "odyssey"
+  ],
+  "nom": "Cultistes d'Hermès Trismégiste",
+  "organisation": "On ne connaît pas leur organisation avec la certitude d'une armée ou d'un ordre public, mais on peut la décrire prudemment comme une chaîne de cercles discrets où des initiés de confiance transmettent des enseignements à des adeptes éprouvés, qui protègent à leur tour des lieux, des textes ou des objets liés aux Isu, tandis que des émissaires relient ces cercles sans révéler l'ensemble du réseau, de sorte que la capture ou la trahison d'un membre ne suffise pas, en principe, à exposer tout le culte. Cette prudence rend le culte difficile à cartographier, mais elle le rend aussi fragile si ses passeurs de savoir viennent à disparaître.",
+  "presentation": [
+   "Les Cultistes d'Hermès Trismégiste appartiennent aux récits les plus secrets d'Assassin's Creed Odyssey, notamment ceux liés au contenu additionnel du Sort de l'Atlantide. Il faut donc les aborder avec prudence : le jeu les présente de façon voilée, entre philosophie, religion et quête de connaissances interdites. Leur nom renvoie à Hermès Trismégiste, figure de sagesse ancienne associée aux savoirs cachés, ce qui dit déjà leur ambition : comprendre ce que le commun des mortels ne devrait pas approcher. Leur simple nom suffit à évoquer des bibliothèques fermées, des rites discrets et des vérités que seuls quelques initiés prétendent pouvoir supporter sans danger.",
+   "Contrairement au Culte de Kosmos, qui cherche ouvertement le pouvoir sur la Grèce, ces cultistes semblent davantage tournés vers les mystères des Isu, la civilisation disparue à l'origine des artefacts. Leur danger ne tient pas seulement aux armes, mais à ce qu'ils pourraient apprendre, réveiller ou transmettre. Dans une série où le savoir ancien peut asservir autant que libérer, un groupe discret obsédé par les secrets d'Atlantide ne peut jamais être regardé comme anodin. Il faut donc les lire comme un mystère assumé du jeu, plutôt que comme une faction dont chaque règle serait déjà parfaitement connue."
+  ],
+  "soldats": [
+   {
+    "description": "L'adepte peut être imaginé en tenue sombre aux reflets violets, capuche ou voile léger, avec un symbole discret plutôt qu'un uniforme éclatant. Il porte une dague ou un bâton court, mais sa première défense reste la fuite et le silence. Il copie des textes, surveille des visiteurs et apprend lentement quelles connaissances peuvent être dites, et lesquelles doivent rester voilées.",
+    "nom": "Adepte",
+    "role": "Membre initié qui apprend les enseignements du culte et sert ses cercles discrets."
+   },
+   {
+    "description": "Le gardien des archives porte des vêtements amples propices au travail d'étude, ceinture chargée de clés, de rouleaux ou de tablettes, et rarement une armure. Son arme principale est la mémoire : il sait où chaque fragment est rangé et qui a le droit de le consulter. En cas d'intrusion, il cherchera d'abord à sceller, déplacer ou détruire ce qui ne doit pas tomber aux mains des profanes.",
+    "nom": "Gardien des archives",
+    "role": "Conservateur de textes, de cartes et de récits liés aux mystères anciens."
+   },
+   {
+    "description": "Le veilleur se fond dans l'ombre des ruines ou des sanctuaires, manteau sombre, visage partiellement couvert et lance ou arc à portée de main. Il observe plus qu'il ne combat, signale les intrus et guide les siens par des chemins connus d'eux seuls. Face à un guerrier comme Kassandra ou Alexios, son rôle prudent serait d'alerter, de retarder, puis de disparaître.",
+    "nom": "Veilleur",
+    "role": "Sentinelle chargée de surveiller les approches des lieux secrets du culte."
+   },
+   {
+    "description": "L'émissaire voyage en habits ordinaires de marchand, de pèlerin ou de lettré, afin de ne pas attirer l'attention sur les routes grecques. Il cache ses messages dans des formules, des objets ou des souvenirs appris par cœur, et ne porte qu'une arme courte de défense. Sa valeur tient à ce qu'il relie sans tout savoir : chaque cercle ne connaît de lui que le nécessaire.",
+    "nom": "Émissaire",
+    "role": "Messager qui relie les cercles du culte sans exposer tout le réseau."
+   },
+   {
+    "description": "Le maître des rites peut porter une tenue plus solennelle, étoffes violettes et claires, bijoux symboliques et bâton cérémoniel, sans que cela fasse de lui un roi ou un prêtre public. Il parle peu, choisit les initiés et tranche les questions de savoir interdit. Son pouvoir supposé repose sur la confiance des adeptes et sur des connaissances que les autres ne possèdent pas encore.",
+    "nom": "Maître des rites",
+    "role": "Figure d'autorité spirituelle qui préside aux initiations et aux décisions secrètes."
+   }
+  ]
  }
 ];
 
