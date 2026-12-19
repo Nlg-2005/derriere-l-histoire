@@ -1083,3 +1083,216 @@ a:focus-visible, button:focus-visible, input:focus-visible {
 .badge-lecture {
     border-color: rgba(200, 16, 46, 0.65) !important;
 }
+
+/* ============================================================
+   COUCHE "OUF" — effets visuels renforcés (19 décembre)
+   ============================================================ */
+
+/* Fond vivant : deux halos qui dérivent lentement, comme une mémoire Animus */
+body::before {
+    content: "";
+    position: fixed;
+    inset: -20%;
+    z-index: -2;
+    background:
+        radial-gradient(38rem 26rem at 18% 8%, rgba(200, 16, 46, 0.20), transparent 65%),
+        radial-gradient(34rem 24rem at 86% 22%, rgba(199, 158, 78, 0.14), transparent 65%),
+        radial-gradient(30rem 30rem at 50% 95%, rgba(200, 16, 46, 0.10), transparent 65%);
+    animation: derive-halos 26s ease-in-out infinite alternate;
+    pointer-events: none;
+}
+
+@keyframes derive-halos {
+    from { transform: translate3d(-2%, -1%, 0) scale(1); }
+    to   { transform: translate3d(2%, 2%, 0) scale(1.08); }
+}
+
+/* Grille Animus qui glisse doucement */
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background:
+        repeating-linear-gradient(0deg, rgba(120, 140, 180, 0.045) 0 1px, transparent 1px 56px),
+        repeating-linear-gradient(90deg, rgba(120, 140, 180, 0.045) 0 1px, transparent 1px 56px);
+    animation: glisse-grille 40s linear infinite;
+    pointer-events: none;
+}
+
+@keyframes glisse-grille {
+    from { background-position: 0 0, 0 0; }
+    to   { background-position: 0 560px, 560px 0; }
+}
+
+/* Emblème de la Confrérie dans le hero : flotte, respire, halo rouge/or */
+.embleme-hero {
+    display: block;
+    width: clamp(110px, 16vw, 170px);
+    margin: 0 auto 1.1rem;
+    border-radius: 26px;
+    mix-blend-mode: screen;
+    filter: drop-shadow(0 0 26px rgba(200, 16, 46, 0.55)) drop-shadow(0 0 60px rgba(199, 158, 78, 0.25));
+    animation: flotte-embleme 5.5s ease-in-out infinite;
+}
+
+@keyframes flotte-embleme {
+    0%, 100% { transform: translateY(0) scale(1); }
+    50%      { transform: translateY(-10px) scale(1.03); }
+}
+
+/* Grand titre : dégradé or/rouge/blanc qui voyage dans les lettres */
+.hero-animus h1 {
+    background: linear-gradient(100deg, #f4f6fb 15%, #e9c979 38%, #ff3b57 55%, #f4f6fb 78%);
+    background-size: 220% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: voyage-degrade 7s ease-in-out infinite;
+    letter-spacing: 0.06em;
+}
+
+@keyframes voyage-degrade {
+    0%, 100% { background-position: 0% 50%; }
+    50%      { background-position: 100% 50%; }
+}
+
+/* Barre du haut : verre fumé + ligne de lumière qui voyage en dessous */
+.topbar {
+    backdrop-filter: blur(14px) saturate(1.3);
+    -webkit-backdrop-filter: blur(14px) saturate(1.3);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.55);
+}
+
+.topbar::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #c8102e, #c79e4e, transparent);
+    background-size: 45% 100%;
+    background-repeat: no-repeat;
+    animation: voyage-ligne 5s ease-in-out infinite;
+}
+
+@keyframes voyage-ligne {
+    0%   { background-position: -50% 0; }
+    100% { background-position: 150% 0; }
+}
+
+/* Cartes jeux : inclinaison 3D au survol (pilotée par le JS), image qui zoome,
+   bordure lumineuse de la couleur du jeu, ombre portée profonde */
+.grille-14 { perspective: 1200px; }
+
+.carte-jeu {
+    transform-style: preserve-3d;
+    will-change: transform;
+    transition: transform 0.25s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.55);
+}
+
+.carte-jeu:hover {
+    box-shadow:
+        0 26px 55px rgba(0, 0, 0, 0.70),
+        0 0 0 1px var(--couleur-jeu, #c8102e),
+        0 0 42px -6px var(--couleur-jeu, #c8102e);
+}
+
+.carte-jeu img,
+.carte-jeu .carte-image {
+    transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1), filter 0.5s ease;
+}
+
+.carte-jeu:hover img,
+.carte-jeu:hover .carte-image {
+    transform: scale(1.09);
+    filter: saturate(1.25) contrast(1.06);
+}
+
+/* Reflet de lame qui traverse la carte au survol */
+.carte-jeu::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.16) 48%, transparent 62%);
+    transform: translateX(-120%);
+    transition: transform 0.9s ease;
+    pointer-events: none;
+}
+
+.carte-jeu:hover::after { transform: translateX(120%); }
+
+/* Boutons : lueur qui pulse doucement, soulèvement au survol */
+.btn-rouge {
+    box-shadow: 0 0 0 rgba(200, 16, 46, 0);
+    animation: pulse-bouton 3.2s ease-in-out infinite;
+    transition: transform 0.25s ease, filter 0.25s ease;
+}
+
+.btn-rouge:hover { transform: translateY(-3px) scale(1.02); filter: brightness(1.12); }
+.btn-contour { transition: transform 0.25s ease, box-shadow 0.25s ease; }
+.btn-contour:hover { transform: translateY(-3px); box-shadow: 0 12px 30px rgba(199, 158, 78, 0.25); }
+
+@keyframes pulse-bouton {
+    0%, 100% { box-shadow: 0 8px 26px rgba(200, 16, 46, 0.35); }
+    50%      { box-shadow: 0 8px 42px rgba(200, 16, 46, 0.65); }
+}
+
+/* Filtres : pastille active qui brille, survol qui soulève */
+.filtre-btn { transition: transform 0.2s ease, box-shadow 0.25s ease, background 0.25s ease; }
+.filtre-btn:hover { transform: translateY(-2px); }
+.filtre-btn.actif { box-shadow: 0 6px 24px rgba(200, 16, 46, 0.55), inset 0 0 0 1px rgba(255, 255, 255, 0.25); }
+
+/* Recherche : halo doré quand on écrit dedans */
+.champ-recherche:focus {
+    box-shadow: 0 0 0 2px rgba(199, 158, 78, 0.75), 0 0 34px rgba(199, 158, 78, 0.30);
+}
+
+/* Cartes lore : verre sombre, bordure qui s'allume au survol */
+.carte-lore {
+    background: linear-gradient(160deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.012));
+    backdrop-filter: blur(6px);
+    transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+}
+
+.carte-lore:hover {
+    transform: translateY(-5px);
+    border-color: rgba(199, 158, 78, 0.55);
+    box-shadow: 0 22px 48px rgba(0, 0, 0, 0.60), 0 0 36px -10px rgba(199, 158, 78, 0.45);
+}
+
+/* Titres de section : barre rouge qui grandit, ligne or qui voyage */
+.section-bloc h2 { position: relative; }
+
+/* Fiche jeu : en-tête cinéma, image qui respire lentement */
+.entete-fiche, .fiche-hero { overflow: hidden; }
+.entete-fiche img, .fiche-hero img { animation: respire-image 16s ease-in-out infinite alternate; }
+
+@keyframes respire-image {
+    from { transform: scale(1); }
+    to   { transform: scale(1.07); }
+}
+
+/* Apparition douce des sections quand on descend (classe ajoutée par le JS) */
+.reveler {
+    opacity: 0;
+    transform: translateY(34px);
+    transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.reveler.visible { opacity: 1; transform: none; }
+
+/* Téléphone : effets allégés pour rester fluide */
+@media (max-width: 768px) {
+    .embleme-hero { width: 104px; }
+    .carte-jeu:hover { transform: none; }
+    body::after { animation: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body::before, body::after, .embleme-hero, .hero-animus h1,
+    .topbar::after, .btn-rouge, .entete-fiche img, .fiche-hero img { animation: none; }
+    .reveler { opacity: 1; transform: none; transition: none; }
+}

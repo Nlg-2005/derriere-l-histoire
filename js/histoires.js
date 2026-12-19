@@ -1564,3 +1564,39 @@ if (zoneDetail) {
         </div>
     `;
 }
+/* Effets visuels : inclinaison 3D des cartes + apparition des sections */
+(function effetsVisuels() {
+    const reduit = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    /* Les sections apparaissent en montant quand on descend la page */
+    const sections = document.querySelectorAll(".section-bloc, .carte-lore");
+    if ("IntersectionObserver" in window && !reduit) {
+        const observateur = new IntersectionObserver(function (entrees) {
+            entrees.forEach(function (entree) {
+                if (entree.isIntersecting) {
+                    entree.target.classList.add("visible");
+                    observateur.unobserve(entree.target);
+                }
+            });
+        }, { threshold: 0.12 });
+        sections.forEach(function (section) {
+            section.classList.add("reveler");
+            observateur.observe(section);
+        });
+    }
+
+    /* Inclinaison 3D : la carte suit légèrement la souris (ordinateur seulement) */
+    if (reduit || !window.matchMedia("(hover: hover)").matches) return;
+    document.addEventListener("pointermove", function (evenement) {
+        const carte = evenement.target.closest(".carte-jeu");
+        document.querySelectorAll(".carte-jeu").forEach(function (autre) {
+            if (autre !== carte) autre.style.transform = "";
+        });
+        if (!carte) return;
+        const zone = carte.getBoundingClientRect();
+        const x = (evenement.clientX - zone.left) / zone.width - 0.5;
+        const y = (evenement.clientY - zone.top) / zone.height - 0.5;
+        carte.style.transform =
+            "translateY(-8px) rotateX(" + (-y * 9).toFixed(2) + "deg) rotateY(" + (x * 11).toFixed(2) + "deg)";
+    });
+})();
