@@ -2756,3 +2756,58 @@ a.frise-jeu:hover {
   .grille-persos { grid-template-columns: 1fr; }
   .fiche-perso-nav button { flex: 1; padding: .85rem .5rem; }
 }
+
+/* ===== Personnages : passe soignée ===== */
+#recherche-persos {
+  width: min(640px, 100%); font-size: 1.05rem; color: #fff;
+  background: rgba(10, 12, 18, .78); backdrop-filter: blur(8px);
+  border: 1px solid rgba(199, 158, 78, .5); border-radius: 999px;
+  padding: .85rem 1.4rem; outline: none;
+  transition: border-color .3s ease, box-shadow .3s ease;
+}
+#recherche-persos:focus { border-color: #e9c979; box-shadow: 0 0 0 3px rgba(233,201,121,.18), 0 0 26px rgba(233,201,121,.35); }
+#recherche-persos::placeholder { color: #8f8a7c; }
+.filtre-camp { position: relative; overflow: hidden; }
+.filtre-camp::after {
+  content: ""; position: absolute; top: 0; left: -80%; width: 55%; height: 100%;
+  background: linear-gradient(105deg, transparent, rgba(255,255,255,.28), transparent);
+  transform: skewX(-20deg); transition: left .55s ease;
+}
+.filtre-camp:hover::after { left: 130%; }
+.filtre-camp[data-camp="assassins"].actif { background: linear-gradient(135deg, #c8102e, #7f1d1d); border-color: #ff5b74; }
+.filtre-camp[data-camp="templiers"].actif { background: linear-gradient(135deg, #c79e4e, #8a6a2a); border-color: #e9c979; color: #171106; }
+.filtre-camp[data-camp="allies"].actif { background: linear-gradient(135deg, #0284c7, #0c4a6e); border-color: #38bdf8; }
+.filtre-camp[data-camp="antagonistes"].actif { background: linear-gradient(135deg, #be185d, #500724); border-color: #f472b6; }
+.filtre-camp[data-camp="isu-present"].actif { background: linear-gradient(135deg, #e2e8f0, #94a3b8); border-color: #fff; color: #0f172a; }
+.carte-perso { position: relative; overflow: hidden; animation: villeArrivee .55s ease both; }
+.carte-perso::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background:
+    radial-gradient(420px 180px at 85% -10%, var(--perso-couleur, #c79e4e), transparent 62%),
+    repeating-linear-gradient(0deg, rgba(255,255,255,.025) 0 1px, transparent 1px 5px);
+  opacity: .16; transition: opacity .35s ease;
+}
+.carte-perso::after {
+  content: "◆"; position: absolute; right: .9rem; top: .75rem;
+  color: var(--perso-couleur, #c79e4e); font-size: .8rem;
+  text-shadow: 0 0 10px var(--perso-couleur, #c79e4e);
+}
+.carte-perso:hover::before { opacity: .34; }
+.carte-perso:hover .perso-nom { text-shadow: 0 0 16px var(--perso-couleur, #c79e4e); }
+.perso-nom { transition: text-shadow .3s ease; }
+.fiche-perso-carte { position: relative; overflow: hidden; }
+.fiche-perso-carte::before {
+  content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: linear-gradient(90deg, transparent, var(--perso-couleur, #c8102e), #e9c979, var(--perso-couleur, #c8102e), transparent);
+  background-size: 220% 100%; animation: ligneVoyageuse 5s linear infinite;
+}
+.fiche-perso-carte h3 { text-shadow: 0 0 22px var(--perso-couleur, #c79e4e); }
+.fiche-perso-citation { background: linear-gradient(90deg, rgba(200,16,46,.12), transparent 70%); border-radius: 0 10px 10px 0; }
+.fiche-perso-carte h4::after {
+  content: ""; display: block; height: 2px; margin-top: .35rem;
+  background: linear-gradient(90deg, var(--perso-couleur, #c79e4e), transparent 65%);
+}
+.pastilles-jeux { display: flex; flex-wrap: wrap; gap: .55rem; }
+@media (prefers-reduced-motion: reduce) {
+  .carte-perso, .fiche-perso-carte::before { animation: none; }
+}
