@@ -1761,6 +1761,8 @@ document.querySelectorAll(".btn-lire-suite").forEach(function (bouton) {
             }, index * 700);
         });
         /* Et dans une fiche : bordures, titres et lettrine suivent */
+        const titreLore = document.querySelector("#lore h2");
+        if (titreLore) titreLore.style.setProperty("--lore-accent", palette[Math.floor(Math.random() * palette.length)]);
         const fiche = document.getElementById("detail-jeu") || document.querySelector(".zone-detail");
         if (fiche) {
             const jeu = histoires[Math.floor(Math.random() * histoires.length)];
@@ -1776,5 +1778,11 @@ document.querySelectorAll(".btn-lire-suite").forEach(function (bouton) {
             setTimeout(cycleCouleurs, 2500);
         }, 5000);
     }
+    /* Couleurs de départ tirées au hasard dès l'ouverture de la page */
+    document.querySelectorAll(".carte-lore").forEach(function (carte) {
+        carte.style.setProperty("--lore-accent", palette[Math.floor(Math.random() * palette.length)]);
+    });
+    const titreLore = document.querySelector("#lore h2");
+    if (titreLore) titreLore.style.setProperty("--lore-accent", palette[Math.floor(Math.random() * palette.length)]);
     cycleCouleurs();
 })();

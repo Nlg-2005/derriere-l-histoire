@@ -1383,3 +1383,6 @@ body::after {
 #detail-jeu { transition: --accent-jeu 2.5s ease, --accent-jeu-2 2.5s ease; }
 .bouton-ouvrir, .bouton-num, .grille-deux .carte-lore h3,
 .bloc-chapitre, .bloc-chapitre h2, .citation-opus { transition: color 2.5s ease, border-color 2.5s ease, background 2.5s ease; }
+
+/* Titre "Dans l'Ombre de l'Histoire" : même couleur vivante progressive */
+#lore h2 { color: var(--lore-accent, #e9c979); transition: --lore-accent 2.5s ease, color 2.5s ease; }
