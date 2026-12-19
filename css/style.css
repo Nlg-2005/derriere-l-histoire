@@ -1465,3 +1465,14 @@ html { scroll-behavior: smooth; }
     .filtre-btn { padding: .65rem 1rem; }
     .pied-page { padding-bottom: 4rem; }
 }
+
+/* Étiquettes des camps devant les citations du pied de page */
+.camp-citation {
+    font-family: Cinzel, serif;
+    font-weight: 800;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    font-size: .82em;
+}
+.camp-assassins { color: #ff5b74; }
+.camp-templiers { color: #e9c979; }
