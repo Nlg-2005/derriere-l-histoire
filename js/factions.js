@@ -30,9 +30,7 @@ const FACTIONS = [
    "mirage"
   ],
   "nom": "Confrérie des Assassins",
-  "organisation": [
-   "Chaque branche est dirigée par un Mentor, entouré de Maîtres Assassins qui forment les recrues et choisissent les cibles. Les novices apprennent d’abord la patience, l’escalade, la discrétion et le maniement des armes avant de recevoir leur lame secrète. La Confrérie recrute des orphelins, des révoltés, des artisans ou des nobles déçus : ce qui compte, c’est la conviction, pas la naissance. Ses méthodes privilégient l’infiltration, l’espionnage et l’assassinat ciblé plutôt que les batailles rangées, qu’elle perdrait presque toujours. Cette souplesse explique leur survie : même réduite à quelques personnes, une cellule peut recommencer presque de zéro."
-  ],
+  "organisation": "Chaque branche est dirigée par un Mentor, entouré de Maîtres Assassins qui forment les recrues et choisissent les cibles. Les novices apprennent d’abord la patience, l’escalade, la discrétion et le maniement des armes avant de recevoir leur lame secrète. La Confrérie recrute des orphelins, des révoltés, des artisans ou des nobles déçus : ce qui compte, c’est la conviction, pas la naissance. Ses méthodes privilégient l’infiltration, l’espionnage et l’assassinat ciblé plutôt que les batailles rangées, qu’elle perdrait presque toujours. Cette souplesse explique leur survie : même réduite à quelques personnes, une cellule peut recommencer presque de zéro.",
   "presentation": [
    "La Confrérie des Assassins rassemble des hommes et des femmes qui ont choisi de défendre la liberté des peuples contre toute domination, qu’elle vienne d’un tyran, d’une armée ou d’une idée imposée par la force. Dissimulés dans la foule, vêtus de blanc et de rouge selon les époques, ils frappent rarement au hasard : leur cible est presque toujours une personne dont le pouvoir écrase les autres. Leur lame secrète, cachée sous l’avant-bras, est devenue le symbole de cette guerre silencieuse menée dans l’ombre des villes.",
    "Leur credo repose sur trois règles simples : ne pas verser le sang d’innocents, rester discret, et ne jamais compromettre la Confrérie. Derrière ces règles se cache une conviction profonde : aucun ordre durable ne peut naître de la peur, et chaque être humain doit pouvoir choisir sa vie. Cette vision les oppose depuis des siècles à l’Ordre des Templiers, qui rêve au contraire d’un monde guidé et contrôlé. Les Assassins ne cherchent ni trônes ni richesses ; ils acceptent d’être oubliés, pourvu que les autres restent libres. C’est ce choix, répété génération après génération, qui fait leur force et leur solitude."
@@ -89,9 +87,7 @@ const FACTIONS = [
    "syndicate"
   ],
   "nom": "Ordre des Templiers",
-  "organisation": [
-   "L’Ordre est très hiérarchisé : un Grand Maître dirige chaque rite régional, entouré de conseillers et de membres infiltrés dans la politique, l’armée ou les affaires. Le recrutement vise les personnes de pouvoir ou de talent, séduites par la promesse d’un monde stable et par les avantages d’un réseau mondial. Ses méthodes mêlent corruption, chantage, propagande et violence ciblée. Contrairement aux Assassins, les Templiers aiment les structures durables : une banque, un parti ou une entreprise leur sert plus qu’une lame. La discipline y est stricte, et trahir l’Ordre expose à une vengeance aussi méthodique que ses complots."
-  ],
+  "organisation": "L’Ordre est très hiérarchisé : un Grand Maître dirige chaque rite régional, entouré de conseillers et de membres infiltrés dans la politique, l’armée ou les affaires. Le recrutement vise les personnes de pouvoir ou de talent, séduites par la promesse d’un monde stable et par les avantages d’un réseau mondial. Ses méthodes mêlent corruption, chantage, propagande et violence ciblée. Contrairement aux Assassins, les Templiers aiment les structures durables : une banque, un parti ou une entreprise leur sert plus qu’une lame. La discipline y est stricte, et trahir l’Ordre expose à une vengeance aussi méthodique que ses complots.",
   "presentation": [
    "L’Ordre des Templiers est l’ennemi juré de la Confrérie des Assassins, mais il ne se voit pas comme un camp de méchants : il se croit le seul capable de sauver l’humanité d’elle-même. Pour ses membres, les hommes livrés à leur liberté se déchirent, font la guerre et répètent les mêmes erreurs. La solution, selon eux, est un monde ordonné, guidé par une élite éclairée qui décide à la place des autres, au besoin sans leur demander leur avis.",
    "Leur symbole, la croix rouge sur fond clair, traverse les siècles : chevaliers en armure pendant les croisades, banquiers et nobles à la Renaissance, industriels et politiciens à l’époque moderne. Les Templiers cherchent depuis toujours les Fragments d’Éden, ces artefacts d’une civilisation disparue capables de contrôler les esprits. Avec eux, ils espèrent imposer une paix définitive. Les Assassins y voient au contraire la pire des prisons : un monde calme, mais où plus personne ne serait libre de penser. Cette promesse de paix attire des esprits sincères, fatigués des guerres et du désordre, ce qui rend l’Ordre plus dangereux qu’une simple bande de conspirateurs avides de pouvoir."
@@ -149,9 +145,7 @@ const FACTIONS = [
    "valhalla"
   ],
   "nom": "Abstergo Industries",
-  "organisation": [
-   "Abstergo fonctionne comme une grande entreprise : un conseil d’administration, des filiales spécialisées et des milliers d’employés qui ignorent tout de l’Ordre des Templiers. Au sommet, un cercle restreint de dirigeants templiers fixe les vraies priorités. Le recrutement mélange talents scientifiques, cadres ambitieux et anciens militaires pour la sécurité. Ses méthodes sont celles du monde moderne : surveillance numérique, contrats contraignants, opérations clandestines et communication soigneusement contrôlée pour que rien ne paraisse jamais anormal. Les employés ordinaires ne voient que des objectifs commerciaux, des délais et des promotions, jamais le dessein templier qui guide leurs dirigeants depuis l’ombre."
-  ],
+  "organisation": "Abstergo fonctionne comme une grande entreprise : un conseil d’administration, des filiales spécialisées et des milliers d’employés qui ignorent tout de l’Ordre des Templiers. Au sommet, un cercle restreint de dirigeants templiers fixe les vraies priorités. Le recrutement mélange talents scientifiques, cadres ambitieux et anciens militaires pour la sécurité. Ses méthodes sont celles du monde moderne : surveillance numérique, contrats contraignants, opérations clandestines et communication soigneusement contrôlée pour que rien ne paraisse jamais anormal. Les employés ordinaires ne voient que des objectifs commerciaux, des délais et des promotions, jamais le dessein templier qui guide leurs dirigeants depuis l’ombre.",
   "presentation": [
    "Abstergo Industries est, en apparence, une multinationale moderne comme les autres : laboratoires pharmaceutiques, technologies de pointe, jeux vidéo et divertissement grand public. Ses bureaux vitrés et son logo épuré inspirent confiance aux investisseurs comme aux employés. Mais derrière cette façade, l’entreprise est le principal visage contemporain de l’Ordre des Templiers, qui s’en sert pour poursuivre, avec des moyens industriels, le même objectif vieux de plusieurs siècles : contrôler l’humanité.",
    "Sa technologie la plus célèbre est l’Animus, une machine capable de lire la mémoire génétique d’une personne et de lui faire revivre les souvenirs de ses ancêtres. Officiellement, elle sert à la recherche et au divertissement ; en réalité, Abstergo l’utilise pour retrouver la trace des Fragments d’Éden et surveiller ses ennemis. L’entreprise excelle à transformer une arme de domination en produit commercial, vendu au public avec un sourire et une campagne de communication impeccable. Pour le grand public, Abstergo reste pourtant synonyme d’innovation et d’emplois, une réputation soigneusement entretenue qui protège ses activités secrètes bien mieux qu’une armée de gardes armés. Peu de gens imaginent ce qui se cache derrière ses murs."
@@ -201,9 +195,7 @@ const FACTIONS = [
    "mirage"
   ],
   "nom": "Ordre des Anciens",
-  "organisation": [
-   "L’Ordre est organisé en branches régionales, chacune dirigée par des membres influents et coiffée par une figure appelée Père ou Mère de la Compréhension. Le recrutement cible les prêtres, les généraux, les scribes et les nobles, c’est-à-dire tous ceux qui approchent déjà le pouvoir. Les initiés portent des masques lors des réunions pour protéger leur identité. Leurs méthodes combinent assassinats politiques, corruption, manipulation des croyances et recherche obsessionnelle des artefacts Isu, source de leur autorité. Cette structure cloisonnée protège l’ensemble : un membre capturé ne peut révéler que sa propre branche, jamais le visage de ceux qui commandent réellement."
-  ],
+  "organisation": "L’Ordre est organisé en branches régionales, chacune dirigée par des membres influents et coiffée par une figure appelée Père ou Mère de la Compréhension. Le recrutement cible les prêtres, les généraux, les scribes et les nobles, c’est-à-dire tous ceux qui approchent déjà le pouvoir. Les initiés portent des masques lors des réunions pour protéger leur identité. Leurs méthodes combinent assassinats politiques, corruption, manipulation des croyances et recherche obsessionnelle des artefacts Isu, source de leur autorité. Cette structure cloisonnée protège l’ensemble : un membre capturé ne peut révéler que sa propre branche, jamais le visage de ceux qui commandent réellement.",
   "presentation": [
    "L’Ordre des Anciens est l’ancêtre commun des Templiers : une société secrète très ancienne, convaincue que l’humanité doit être guidée par ceux qui savent. Ses membres se cachent derrière les trônes, les temples et les armées des grandes civilisations antiques, de l’Égypte des pharaons à la Grèce des cités rivales, puis jusqu’aux royaumes de l’Angleterre médiévale. Ils ne cherchent pas la gloire publique, mais le contrôle discret des décisions qui façonnent le monde.",
    "Leurs masques, leurs rituels et leur goût du secret les rendent particulièrement inquiétants : un membre peut être un prêtre respecté le jour et conspirer la nuit. L’Ordre traque les artefacts des Isu, la civilisation disparue qui a précédé l’humanité, car ces objets offrent un pouvoir presque divin. Face à eux se dressent les Ceux qu’on ne voit pas, ancêtres des Assassins. Cette guerre de l’ombre, commencée dans l’Antiquité, est la racine de tout le conflit qui suivra pendant des millénaires. Leur influence est d’autant plus efficace qu’elle reste invisible : quand un roi change soudain de politique, peu de gens soupçonnent la main qui a guidé sa décision."
@@ -250,9 +242,7 @@ const FACTIONS = [
    "odyssey"
   ],
   "nom": "Culte de Kosmos",
-  "organisation": [
-   "Le Fantôme de Kosmos dirige l'ensemble sans montrer son visage, tandis que chaque branche est supervisée par un Sage qui connaît ses agents, ses fonds et ses cibles. Le recrutement vise les personnes utiles : notables, soldats, prêtres, espions, armateurs et tueurs. Les membres portent des masques lors des rituels, communiquent par intermédiaires et ne connaissent souvent qu'une partie du réseau. Chantage, pots-de-vin, prophéties arrangées et assassinats ciblés sont leurs méthodes favorites, car le Culte préfère faire agir les cités elles-mêmes plutôt que régner ouvertement. Cette prudence explique pourquoi tant de Grecs le croient partout, même lorsqu'il n'est pas directement responsable d'un malheur."
-  ],
+  "organisation": "Le Fantôme de Kosmos dirige l'ensemble sans montrer son visage, tandis que chaque branche est supervisée par un Sage qui connaît ses agents, ses fonds et ses cibles. Le recrutement vise les personnes utiles : notables, soldats, prêtres, espions, armateurs et tueurs. Les membres portent des masques lors des rituels, communiquent par intermédiaires et ne connaissent souvent qu'une partie du réseau. Chantage, pots-de-vin, prophéties arrangées et assassinats ciblés sont leurs méthodes favorites, car le Culte préfère faire agir les cités elles-mêmes plutôt que régner ouvertement. Cette prudence explique pourquoi tant de Grecs le croient partout, même lorsqu'il n'est pas directement responsable d'un malheur.",
   "presentation": [
    "Dans la Grèce déchirée par la guerre du Péloponnèse, le Culte de Kosmos avance masqué derrière les assemblées, les temples et les champs de bataille. Ses membres ne cherchent pas seulement à gagner une guerre entre Athènes et Sparte : ils veulent décider qui gouverne, qui s'enrichit, qui hérite du sang des héros et qui disparaît sans laisser de trace. Leur force vient de cette invisibilité. Un magistrat respecté, un prêtre écouté, un général victorieux ou un marchand prospère peuvent, la nuit venue, revêtir le masque du Culte et obéir à une autre loi.",
    "Le Culte parle d'ordre, de destin et d'un monde enfin débarrassé du chaos des cités libres. En réalité, il nourrit le conflit, achète les consciences, fait chanter les familles et transforme la peur en instrument de gouvernement. Sa fascination pour les lignées anciennes et pour les artefacts des Isu le rend plus dangereux encore : il ne veut pas seulement contrôler les hommes, il veut s'approprier une puissance qui les dépasse. Face à Kassandra ou Alexios, cette machine secrète révèle peu à peu ses visages, ses branches et son chef caché, le Fantôme de Kosmos."
@@ -301,9 +291,7 @@ const FACTIONS = [
    "valhalla"
   ],
   "nom": "Ceux qu'on ne voit pas",
-  "organisation": [
-   "Un mentor guide la confrérie locale, tandis que des rafiqs ou responsables de bureau accueillent les agents, transmettent les contrats et protègent les planques. Les recrues sont observées, formées au combat, à l'infiltration, au parkour et à la discrétion avant de recevoir pleinement la lame cachée. Le recrutement cherche moins la force brute que la conviction, la patience et la capacité à renoncer à une vie normale. Leurs méthodes reposent sur l'information, les alliés dans la population, les assassinats ciblés et la fuite rapide, jamais sur l'occupation ouverte d'une ville. Leur discrétion protège aussi les habitants qui les aident."
-  ],
+  "organisation": "Un mentor guide la confrérie locale, tandis que des rafiqs ou responsables de bureau accueillent les agents, transmettent les contrats et protègent les planques. Les recrues sont observées, formées au combat, à l'infiltration, au parkour et à la discrétion avant de recevoir pleinement la lame cachée. Le recrutement cherche moins la force brute que la conviction, la patience et la capacité à renoncer à une vie normale. Leurs méthodes reposent sur l'information, les alliés dans la population, les assassinats ciblés et la fuite rapide, jamais sur l'occupation ouverte d'une ville. Leur discrétion protège aussi les habitants qui les aident.",
   "presentation": [
    "Ceux qu'on ne voit pas, appelés Hidden Ones en anglais, sont les ancêtres directs de la Confrérie des Assassins. Nés en Égypte antique après les drames vécus par Bayek et Aya, ils refusent de laisser les tyrans, les prêtres corrompus et les empires décider seuls du sort des peuples. Leur nom dit leur méthode : frapper sans être vus, disparaître avant que les gardes comprennent, puis laisser derrière eux une question plutôt qu'un trône. Ils ne cherchent pas à gouverner à la place des puissants, mais à empêcher que le pouvoir devienne une prison.",
    "Leur symbole, d'abord lié à l'amulette de Bayek, annonce déjà l'emblème futur des Assassins. Leur lame cachée, leur capuche, leurs bureaux secrets et leur discipline formeront le cœur d'une tradition qui traversera les siècles. De Memphis à Bagdad, de l'Égypte des pharaons tardifs à l'âge d'or abbasside, ils protègent les opprimés tout en luttant contre l'Ordre des Anciens, ancêtre des Templiers. Mais leur combat n'est jamais simple : chaque assassinat peut libérer une ville, ou créer un vide qu'un autre tyran remplira. Leur force n'est donc pas le nombre, mais la confiance des quartiers qu'ils protègent et la peur durable qu'ils inspirent aux oppresseurs."
@@ -352,9 +340,7 @@ const FACTIONS = [
    "rogue"
   ],
   "nom": "Pirates des Caraïbes",
-  "organisation": [
-   "Chaque navire est une petite république armée : le capitaine commande au combat, mais l'équipage peut voter, contester et parfois déposer celui qui le met en danger. Le quartier-maître répartit le butin, surveille la discipline et représente les marins. Le recrutement se fait dans les ports, parmi d'anciens corsaires, des esclaves libérés, des déserteurs et des aventuriers. Leurs méthodes combinent navigation, abordage, intimidation, canonnades ciblées et fuite dans les hauts-fonds. Un pavillon noir bien connu peut parfois éviter le combat, car la peur rapporte plus qu'une coque trouée. Cette démocratie de bord reste fragile, car la faim, la peur et l'appât du gain peuvent vite la briser."
-  ],
+  "organisation": "Chaque navire est une petite république armée : le capitaine commande au combat, mais l'équipage peut voter, contester et parfois déposer celui qui le met en danger. Le quartier-maître répartit le butin, surveille la discipline et représente les marins. Le recrutement se fait dans les ports, parmi d'anciens corsaires, des esclaves libérés, des déserteurs et des aventuriers. Leurs méthodes combinent navigation, abordage, intimidation, canonnades ciblées et fuite dans les hauts-fonds. Un pavillon noir bien connu peut parfois éviter le combat, car la peur rapporte plus qu'une coque trouée. Cette démocratie de bord reste fragile, car la faim, la peur et l'appât du gain peuvent vite la briser.",
   "presentation": [
    "Au début du XVIIIe siècle, les Caraïbes sont un carrefour d'empires, de colonies, de sucre, d'esclaves, d'or et de navires de guerre. Les pirates y forment moins une armée qu'une constellation d'équipages libres, de capitaines charismatiques et de ports où l'on répare les coques autant que les réputations. À Nassau, dans les tavernes, les criques et les îles oubliées, ils rêvent d'une république de marins où aucun roi ne déciderait de leur vie. Mais ce rêve se nourrit de pillage, de violence et de trahisons.",
    "Dans Assassin's Creed, cette liberté croise la guerre secrète entre Assassins et Templiers. Edward Kenway, d'abord corsaire devenu pirate, cherche la fortune et l'Observatoire, un lieu Isu capable de surveiller quiconque. Autour de lui, Barbe Noire, Anne Bonny, Calico Jack, Charles Vane ou Mary Read incarnent chacun une façon de vivre libre ou de se perdre. Les pirates ne sont ni de simples héros ni de simples criminels : ils refusent les chaînes des empires, mais beaucoup acceptent celles de l'argent, de la gloire ou de la peur. Leur pavillon noir promet à la fois la liberté, la fortune et une mort souvent rapide, loin des lois des rois."
@@ -401,9 +387,7 @@ const FACTIONS = [
    "valhalla"
   ],
   "nom": "Clan du Corbeau",
-  "organisation": [
-   "Le jarl ou chef de clan décide des expéditions, mais son autorité repose sur la confiance, les dons, les festins et les victoires partagées. Randvi organise la vie du village, les cartes, les alliances et les besoins des habitants pendant qu'Eivor part en raid ou en mission. Le recrutement se fait par naissance, mariage, adoption, serment et réputation : un bon rameur, un forgeron ou un scalde peut valoir autant qu'un guerrier. Leurs méthodes mêlent drakkars rapides, attaques surprises, négociations fermes et construction patiente d'un foyer durable. Cette solidarité explique sa force : chacun sait que le clan peut le nourrir, le venger ou l'enterrer avec honneur."
-  ],
+  "organisation": "Le jarl ou chef de clan décide des expéditions, mais son autorité repose sur la confiance, les dons, les festins et les victoires partagées. Randvi organise la vie du village, les cartes, les alliances et les besoins des habitants pendant qu'Eivor part en raid ou en mission. Le recrutement se fait par naissance, mariage, adoption, serment et réputation : un bon rameur, un forgeron ou un scalde peut valoir autant qu'un guerrier. Leurs méthodes mêlent drakkars rapides, attaques surprises, négociations fermes et construction patiente d'un foyer durable. Cette solidarité explique sa force : chacun sait que le clan peut le nourrir, le venger ou l'enterrer avec honneur.",
   "presentation": [
    "Le Clan du Corbeau est une famille viking partie de Norvège pour chercher en Angleterre une terre où vivre librement. Guidé par Sigurd Styrbjornsson, puis porté au quotidien par Eivor Varinsdottir ou Varinsson selon le choix du joueur, le clan fonde Ravensthorpe, un village qui grandit au rythme des alliances, des raids et des retours de drakkars. Le corbeau n'est pas qu'un emblème : il annonce la guerre, surveille les champs de bataille et relie le clan aux dieux, aux morts et aux présages.",
    "Ces Vikings ne sont pas seulement des pillards. Ils construisent, négocient, marient, commercent, se disputent et tentent de tenir ensemble des loyautés parfois contraires : famille, honneur, survie, foi païenne et avenir en terre chrétienne. Eivor, lié à Odin par des visions troublantes, doit décider ce que le clan deviendra lorsque la conquête ne suffira plus. Autour de Ravensthorpe, chaque alliance avec un royaume saxon, chaque monastère pillé et chaque promesse tenue ou brisée façonne une nouvelle Angleterre où les Nordiques cherchent leur place. Le clan doit donc apprendre à durer sans renier ce qui l'a fait partir : l'honneur, la parenté et le refus de vivre courbé."
@@ -458,9 +442,7 @@ const FACTIONS = [
    "valhalla"
   ],
   "nom": "Les Isu, Première Civilisation",
-  "organisation": [
-   "La société isu reposait sur des cités-États et de grandes maisons, chacune avec ses savants, ses architectes et ses chefs, sans qu'un seul empereur gouverne l'ensemble. La Triade capitoline — Minerva, Junon et Tinia — occupait une place centrale dans les décisions majeures, notamment les recherches pour échapper à la catastrophe solaire. Les humains, eux, formaient la base servile de cet ordre, maintenus sous contrôle par les Fragments d'Éden. Leurs méthodes mêlaient science et mise en scène : hologrammes, temples-machines et messages gravés dans le temps pour guider, ou manipuler, leurs héritiers."
-  ],
+  "organisation": "La société isu reposait sur des cités-États et de grandes maisons, chacune avec ses savants, ses architectes et ses chefs, sans qu'un seul empereur gouverne l'ensemble. La Triade capitoline — Minerva, Junon et Tinia — occupait une place centrale dans les décisions majeures, notamment les recherches pour échapper à la catastrophe solaire. Les humains, eux, formaient la base servile de cet ordre, maintenus sous contrôle par les Fragments d'Éden. Leurs méthodes mêlaient science et mise en scène : hologrammes, temples-machines et messages gravés dans le temps pour guider, ou manipuler, leurs héritiers.",
   "presentation": [
    "Bien avant les pyramides, les temples grecs ou les premières cités humaines, une autre humanité marchait déjà sur Terre : les Isu, que les Assassins appellent la Première Civilisation. Plus grands, plus robustes et dotés de sens que nous ne possédons plus, ils ont bâti des cités de pierre, de métal et de lumière dont les ruines dorment encore sous les déserts, les océans et les montagnes. Leur science dépassait de loin la nôtre : ils manipulaient l'énergie, la matière et même l'esprit grâce à des artefacts devenus, pour les hommes, des objets de légende.",
    "Car les Isu ne sont pas seulement des ancêtres disparus : ils sont à l'origine des mythes humains. Leurs noms ont traversé les âges sous d'autres visages — Minerva, Junon, Tinia — et leurs inventions, les Fragments d'Éden, continuent de décider du sort du monde des millénaires après leur chute. Pommes capables de soumettre les volontés, bâtons, épées et boucliers aux pouvoirs terrifiants : chaque artefact retrouvé relance la guerre entre Assassins et Templiers. Comprendre les Isu, c'est donc comprendre pourquoi cette guerre existe, et ce qu'elle risque de réveiller."
@@ -507,9 +489,7 @@ const FACTIONS = [
    "syndicate"
   ],
   "nom": "Les Rooks",
-  "organisation": [
-   "À leur tête, Jacob Frye joue le chef de guerre charismatique, tandis qu'Evie apporte la rigueur de l'Assassin : infiltration, renseignement et objectifs précis. Le recrutement se fait dans la rue, parmi les ouvriers, les cochers et les enfants des quartiers pauvres, à qui le gang offre protection et salaire. Les Rooks tiennent des planques, patrouillent en groupe, escortent des convois et s'emparent des points stratégiques. Leur force n'est pas la discipline militaire, mais le nombre, la connaissance du terrain et une loyauté farouche envers les jumeaux. Les enfants des rues, yeux et oreilles du gang, complètent ce réseau d'alerte permanente."
-  ],
+  "organisation": "À leur tête, Jacob Frye joue le chef de guerre charismatique, tandis qu'Evie apporte la rigueur de l'Assassin : infiltration, renseignement et objectifs précis. Le recrutement se fait dans la rue, parmi les ouvriers, les cochers et les enfants des quartiers pauvres, à qui le gang offre protection et salaire. Les Rooks tiennent des planques, patrouillent en groupe, escortent des convois et s'emparent des points stratégiques. Leur force n'est pas la discipline militaire, mais le nombre, la connaissance du terrain et une loyauté farouche envers les jumeaux. Les enfants des rues, yeux et oreilles du gang, complètent ce réseau d'alerte permanente.",
   "presentation": [
    "Dans le Londres de 1868, capitale fumante d'un empire en pleine révolution industrielle, les rues appartiennent à ceux qui osent les prendre. Les Rooks sont le gang fondé par Jacob et Evie Frye, jumeaux Assassins fraîchement arrivés de Crawley, pour arracher la ville des mains des Blighters et de leur maître templier, Crawford Starrick. Leur couleur est le vert, porté fièrement sur les vestes, les foulards et les calèches, et leur territoire grandit quartier après quartier, de Whitechapel aux quais de la Tamise.",
    "Mais les Rooks ne sont pas de simples voyous : sous la gouaille et les coups de poing, ils protègent les ouvriers, libèrent les enfants des usines et rendent aux quartiers populaires un peu de dignité. Jacob y voit une armée et une famille, Evie un outil au service de la Confrérie, et cette différence nourrira leurs plus belles disputes. Pour les Londoniens des bas-fonds, en revanche, le vert des Rooks signifie une chose simple : enfin quelqu'un tient tête aux puissants. Leur train, leur planque mobile sur rails, symbolise cette conquête : Londres défile, et chaque gare devient un avant-poste du vert."
@@ -556,9 +536,7 @@ const FACTIONS = [
    "syndicate"
   ],
   "nom": "Les Blighters",
-  "organisation": [
-   "Les Blighters fonctionnent comme une armée de rue hiérarchisée : Starrick donne les ordres depuis ses salons, des lieutenants les traduisent en opérations, et des chefs de quartier tiennent chaque territoire avec leurs hommes. Le recrutement puise dans la misère londonienne, attirant les désespérés par l'argent et la protection du gang. Leurs méthodes sont celles de la terreur organisée : racket des commerçants, intimidation des ouvriers, convois armés et représailles exemplaires contre quiconque ose défier le rouge. L'argent du racket remonte ainsi, échelon par échelon, jusqu'aux coffres de Starrick, qui finance en retour armes, hommes et impunité."
-  ],
+  "organisation": "Les Blighters fonctionnent comme une armée de rue hiérarchisée : Starrick donne les ordres depuis ses salons, des lieutenants les traduisent en opérations, et des chefs de quartier tiennent chaque territoire avec leurs hommes. Le recrutement puise dans la misère londonienne, attirant les désespérés par l'argent et la protection du gang. Leurs méthodes sont celles de la terreur organisée : racket des commerçants, intimidation des ouvriers, convois armés et représailles exemplaires contre quiconque ose défier le rouge. L'argent du racket remonte ainsi, échelon par échelon, jusqu'aux coffres de Starrick, qui finance en retour armes, hommes et impunité.",
   "presentation": [
    "Avant l'arrivée des jumeaux Frye, une seule couleur régnait sur les bas-fonds de Londres : le rouge des Blighters. Gang le plus puissant de la capitale en 1868, ils contrôlent les quartiers populaires, les docks, les usines et les réseaux de contrebande, imposant leur loi par la terreur. Derrière eux se tient Crawford Starrick, magnat templier qui a fait de Londres son empire personnel, et qui utilise les Blighters comme une armée privée pour écraser toute opposition, ouvrière ou assassin.",
    "Leur nom dit tout : blight, la flétrissure, la maladie qui ronge. Là où les Rooks promettent protection, les Blighters promettent la punition : rackets, enfants enchaînés aux machines, syndicalistes roués de coups et témoins réduits au silence. Ils sont le visage brutal du Londres victorien, celui des fortunes bâties sur la misère. Les affronter, pour Jacob et Evie, ce n'est pas seulement gagner une guerre de gangs : c'est arracher la ville à un système entier. Leur simple présence suffit à faire fermer les boutiques, baisser les yeux et taire les conversations, car chacun sait que le rouge ne pardonne ni les dettes ni les insultes."
@@ -605,9 +583,7 @@ const FACTIONS = [
    "shadows"
   ],
   "nom": "Shinobi d'Iga",
-  "organisation": [
-   "Iga n'a ni château ni daimyō : ses villages shinobi forment une ligue où les familles de maîtres, comme les Fujibayashi et les Momochi, enseignent l'art dès l'enfance. L'entraînement mêle escalade, natation, déguisement, poisons, explosifs et maniement d'armes courtes adaptées aux espaces étroits. En mission, le shinobi agit seul ou en petite équipe, privilégie l'information à l'affrontement et disparaît avant l'alerte. Leur loyauté première va à Iga et à leur famille ; les contrats extérieurs ne viennent qu'ensuite. Les femmes y reçoivent aussi une formation, car une servante ou une musicienne peut approcher des cibles interdites aux hommes."
-  ],
+  "organisation": "Iga n'a ni château ni daimyō : ses villages shinobi forment une ligue où les familles de maîtres, comme les Fujibayashi et les Momochi, enseignent l'art dès l'enfance. L'entraînement mêle escalade, natation, déguisement, poisons, explosifs et maniement d'armes courtes adaptées aux espaces étroits. En mission, le shinobi agit seul ou en petite équipe, privilégie l'information à l'affrontement et disparaît avant l'alerte. Leur loyauté première va à Iga et à leur famille ; les contrats extérieurs ne viennent qu'ensuite. Les femmes y reçoivent aussi une formation, car une servante ou une musicienne peut approcher des cibles interdites aux hommes.",
   "presentation": [
    "Dans les montagnes brumeuses de la province d'Iga, au cœur du Japon féodal, des villages entiers vivent d'un art que les samouraïs méprisent et redoutent : l'espionnage, l'infiltration et l'assassinat silencieux. Les shinobi d'Iga ne servent pas un seul seigneur ; ils louent leurs talents aux daimyō qui les paient, tout en protégeant farouchement l'indépendance de leur terre natale. Leur réputation est telle que les plus grands noms du pays, de Tokugawa Ieyasu à Oda Nobunaga, doivent compter avec eux.",
    "C'est de ce monde que vient Naoe, jeune shinobi formée par son père Fujibayashi Nagato, dont le destin bascule lorsque l'invasion d'Iga par les forces de Nobunaga ravage sa province en 1581. À travers elle, c'est toute une culture de l'ombre qui se révèle : techniques de dissimulation, armes cachées, connaissance intime des forêts et des toits. Les shinobi d'Iga ne cherchent ni gloire ni honneur de samouraï ; leur fierté est de rentrer vivants, mission accomplie, sans que personne sache leur nom. Leurs villages, perdus entre rizières et forêts, semblent paisibles au voyageur de passage, mais chaque paysan y cache peut-être un maître de l'infiltration."
@@ -637,6 +613,295 @@ const FACTIONS = [
     "description": "Déguisé en marchand, moine ou serviteur, le shinobi infiltré entre dans les châteaux par les cuisines et les égouts plutôt que par les portes. Tenue sombre sous ses vêtements ordinaires, tantō caché, poudre aveuglante et outils de crochetage à la ceinture, il écoute, vole des plans, empoisonne ou incendie, puis s'évanouit dans la nuit. Son arme principale reste l'information, et sa meilleure armure, de n'exister pour personne.",
     "nom": "Shinobi infiltré",
     "role": "Espion et saboteur type des villages d'Iga, loué aux seigneurs en guerre."
+   }
+  ]
+ },
+ {
+  "id": "instruments-premiere-volonte",
+  "nom": "Instruments de la Première Volonté",
+  "couleur": "#a21caf",
+  "couleurSecondaire": "#3b0764",
+  "devise": "La Première Volonté reviendra, et nous serons prêts.",
+  "deviseFormulee": true,
+  "presentation": [
+   "Les Instruments de la Première Volonté forment un culte discret, presque invisible, qui ne cherche ni trône ni fortune. Ses membres vénèrent une volonté ancienne, antérieure aux Assassins comme aux Templiers : celle des Isu, la civilisation disparue qui a précédé l'humanité. Au centre de leur foi se trouvent les Sages, des individus rares qui portent en eux des souvenirs et une part d'un être ancien, et Junon, figure isu dont ils espèrent le retour. Pour le culte, l'histoire humaine n'est qu'une longue attente avant cette renaissance.",
+   "Cette croyance rend les Instruments imprévisibles pour les deux camps de la guerre secrète. Ils peuvent servir les Templiers, infiltrer leurs rangs ou les trahir sans remords, car leur loyauté ne va ni à l'Ordre ni à la Confrérie, mais à leur propre prophétie. Un Sage peut ainsi apparaître comme un pirate, un révolutionnaire ou un employé modèle, puis tout faire basculer en quelques instants. Là où Assassins et Templiers se disputent le sort des hommes, les Instruments préparent le retour de maîtres bien plus anciens qu'eux. Leur discrétion les rend d'autant plus inquiétants qu'on les découvre souvent trop tard, lorsque le Sage a déjà agi."
+  ],
+  "histoire": [
+   "Le culte reste longtemps une rumeur, car il agit surtout à travers les Sages, qui réapparaissent à différentes époques sans toujours comprendre ce qu'ils sont. Dans les Caraïbes de l'âge d'or de la piraterie, un Sage attire l'attention des Templiers comme des Assassins, tant son savoir sur les lieux anciens semble dépasser celui d'un homme ordinaire. À Paris, pendant la Révolution, un autre Sage manipule les événements depuis l'ombre, au cœur même des tensions entre Confrérie et Ordre. Chaque apparition laisse des morts et des questions.",
+   "À l'époque moderne, le culte profite des failles d'Abstergo : un Sage infiltré parmi ses employés tente de faire avancer le retour de Junon, au risque de détruire l'équilibre que Templiers et Assassins croyaient maîtriser. Les Instruments n'ont pas besoin d'armée ni de territoire ; il leur suffit d'attendre le bon Sage, le bon artefact et le bon moment. Leur histoire est donc faite de longs silences entrecoupés de crises brèves et violentes. Tant qu'un Sage peut naître quelque part, leur prophétie reste vivante, et aucun camp ne peut vraiment les effacer. C'est cette endurance silencieuse, plus que leur nombre, qui en fait une menace durable pour l'équilibre du monde."
+  ],
+  "organisation": "Le culte fonctionne en petites cellules cloisonnées, réunies par la foi plus que par une hiérarchie visible. Les Sages y occupent une place à part : on les protège, on les écoute et parfois on les guide, sans toujours pouvoir les contrôler. Autour d'eux gravitent des adeptes recrutés pour leur dévotion, leur position utile ou leur fascination pour les Isu. Les Instruments infiltrent volontiers d'autres organisations, y compris les Templiers, afin d'approcher les artefacts et les informations qui servent leur cause. Leur force est la patience ; leur faiblesse, la dépendance à des êtres imprévisibles.",
+  "soldats": [
+   {
+    "description": "Le Sage n'a pas d'uniforme : il peut porter l'habit d'un pirate des Caraïbes, d'un notable parisien ou d'un employé moderne, selon l'époque où il réapparaît. Bartholomew Roberts dans Black Flag et François-Thomas Germain dans Unity illustrent ce profil troublant. Il agit souvent seul, avec une assurance presque prophétique, et son savoir sur les artefacts isu le rend précieux autant que dangereux pour tous les camps.",
+    "nom": "Le Sage",
+    "role": "Figure centrale du culte, porteuse de souvenirs anciens et de la prophétie."
+   },
+   {
+    "description": "L'adepte porte des vêtements sobres, parfois une capuche ou un signe discret aux tons sombres et violets lors des réunions secrètes. Il manie au besoin une lame courte ou une arme à feu selon son époque, mais préfère observer, transmettre et préparer le terrain. Sa façon d'agir est celle d'un fidèle patient : il accepte d'attendre des années, puis d'obéir sans discuter quand le moment annoncé semble enfin venu.",
+    "nom": "Adepte du culte",
+    "role": "Croyant dévoué qui sert la prophétie et protège les Sages."
+   },
+   {
+    "description": "L'émissaire se fond dans son milieu : costume d'employé, habit de cour ou tenue de marin, rien ne doit trahir sa vraie allégeance. Son arme principale est l'accès, aux dossiers, aux artefacts ou aux dirigeants qu'il approche de près. Il transmet ce qu'il apprend, détourne parfois une mission de l'intérieur, puis disparaît avant que ses employeurs comprennent qu'ils servaient, sans le savoir, une volonté bien plus ancienne.",
+    "nom": "Émissaire infiltré",
+    "role": "Agent placé dans une autre organisation pour y servir le culte en secret."
+   },
+   {
+    "description": "Le gardien veille sur des salles cachées, des artefacts ou des documents que le culte ne veut voir tomber ni chez les Assassins ni chez les Templiers. Tenue sombre, arme discrète à la ceinture et connaissance parfaite des passages secrets font sa force. Il combat rarement en terrain ouvert : il piège, retarde et égare les intrus, car gagner du temps suffit souvent à sauver ce qu'il protège.",
+    "nom": "Gardien des reliques",
+    "role": "Protecteur des lieux, objets et secrets liés aux Isu."
+   },
+   {
+    "description": "Le veilleur voyage léger, habillé comme n'importe quel voyageur, marchand ou fonctionnaire de son époque. Il écoute les rumeurs, suit les individus au comportement étrange et note les rêves, les visions ou les savoirs impossibles qui pourraient annoncer un Sage. Sans arme voyante, il évite le combat et disparaît dans la foule. Son rapport, parfois attendu pendant des années, peut réveiller tout le culte d'un coup.",
+    "nom": "Veilleur de la prophétie",
+    "role": "Observateur chargé de repérer les signes et les futurs Sages."
+   }
+  ],
+  "jeux": [
+   "black-flag",
+   "rogue",
+   "unity",
+   "syndicate"
+  ]
+ },
+ {
+  "couleur": "#65a30d",
+  "couleurSecondaire": "#bef264",
+  "devise": "Protéger sans régner, veiller sans être vus.",
+  "deviseFormulee": true,
+  "histoire": [
+   "L'histoire de la Ligue se confond avec celle d'un Japon en pleine tourmente, à la fin du XVIe siècle, lorsque l'unification du pays se joue par le fer, les alliances et les trahisons. Dans ce contexte, des shinobi et des guerriers liés à la cause des Assassins se regroupent pour empêcher que des artefacts et des secrets anciens ne deviennent des armes entre les mains de factions avides de domination. Leur combat reste discret, loin des grandes batailles qui font les chroniques officielles. Chaque refuge, chaque alliance locale et chaque secret gardé y compte autant qu'une victoire les armes à la main.",
+   "Au fil des épreuves, la Ligue accueille de nouveaux visages, dont la shinobi Naoe et le samouraï Yasuke, dont les parcours très différents finissent par se rejoindre dans la même lutte. Chacun apporte ses blessures, ses loyautés et ses doutes, et la Ligue devient aussi un lieu où l'on apprend à dépasser la vengeance pour défendre plus grand que soi. Affaiblie par les pertes et les secrets qu'elle porte, elle demeure pourtant l'un des derniers remparts entre le Japon et ceux qui voudraient le gouverner depuis l'ombre, masqués et sans pitié. Leur héritage tient dans cette idée simple : protéger les gens avant de prétendre diriger leur destin."
+  ],
+  "id": "kakushiba-ikki",
+  "jeux": [
+   "shadows"
+  ],
+  "nom": "Ligue Kakushiba Ikki",
+  "organisation": "La Ligue fonctionne comme un réseau souple plutôt que comme une hiérarchie rigide : des maîtres expérimentés orientent les missions, des éclaireurs shinobi recueillent l'information, et des samouraïs alliés assurent la protection des villages et des convois. Le recrutement repose sur la confiance et les actes, non sur la naissance : un paysan courageux ou un guerrier repenti peut y trouver sa place. Ses méthodes privilégient la discrétion, les refuges cachés, les messages codés et les frappes ciblées, car la Ligue sait qu'une bataille ouverte contre un seigneur puissant lui serait presque toujours fatale.",
+  "presentation": [
+   "Dans le Japon féodal d'Assassin's Creed Shadows, déchiré par les guerres entre seigneurs, la Ligue Kakushiba Ikki avance à contre-courant : là où les armées cherchent des territoires, elle cherche à préserver des vies, des villages et un équilibre fragile. Shinobi, samouraïs et alliés discrets y partagent une même conviction, proche de celle des Assassins : aucun pouvoir ne devrait écraser les gens ordinaires au nom de l'ordre, de la gloire ou d'un destin imposé par la force. Cette discrétion n'est pas de la faiblesse : c'est une façon de durer quand les puissants se déchirent.",
+   "La Ligue n'est ni une armée ni une cour : c'est un réseau de veilleurs enracinés dans le pays, qui connaissent les routes, les forêts, les temples et les rumeurs des marchés. Des figures comme Hattori Hanzō ou Tsuyu incarnent cette alliance entre l'art du shinobi et l'honneur du sabre. Face aux ambitions qui menacent le Japon, et notamment aux manœuvres des Onmoraki-gumi, la Ligue protège ce qui peut encore l'être, parfois au prix de lourds sacrifices personnels. Son nom circule à voix basse, entre gratitude et prudence, car ceux qu'elle aide savent rarement qui les a vraiment sauvés. On la reconnaît moins à un emblème qu'à ses actes."
+  ],
+  "soldats": [
+   {
+    "description": "Vêtu de tissus sombres aux reflets verts, l'éclaireur se déplace en silence sur les toits, dans les bambous et le long des rivières. Il manie le tantō, les shuriken et le grappin, mais son arme principale reste l'observation : compter les gardes, repérer un convoi, écouter une conversation. S'il est découvert, il préfère disparaître dans la brume plutôt que risquer un combat qui révélerait la Ligue.",
+    "nom": "Éclaireur shinobi",
+    "role": "Œil de la Ligue sur les routes, les toits et les camps ennemis."
+   },
+   {
+    "description": "Le samouraï allié porte une armure lamellaire sombre relevée de vert, et le katana à la ceinture selon son rang. Contrairement au shinobi, il peut se montrer au grand jour : escorter des paysans, tenir un pont, dissuader des pillards. Son honneur le pousse à protéger plutôt qu'à conquérir, ce qui le rapproche de la Ligue, même lorsque ses anciens maîtres voient cette loyauté d'un mauvais œil.",
+    "nom": "Samouraï allié",
+    "role": "Guerrier d'honneur qui protège ouvertement les villages et les alliés de la Ligue."
+   },
+   {
+    "description": "Souvent un ancien soldat, un chasseur ou un artisan respecté, le gardien vit au milieu des habitants qu'il protège. Il connaît chaque sentier, chaque famille et chaque étranger de passage. En cas d'alerte, il cache les enfants, barricade les entrées et envoie un messager. Son combat est celui de la défense : gagner du temps, jamais chercher la gloire, jusqu'à l'arrivée des renforts de la Ligue.",
+    "nom": "Gardien de village",
+    "role": "Veilleur enraciné qui défend un hameau et prévient la Ligue du danger."
+   },
+   {
+    "description": "Le messager voyage léger, déguisé en marchand, en pèlerin ou en simple paysan, avec des lettres cachées dans un manche d'outil ou une doublure. Il mémorise aussi des messages entiers pour ne rien laisser à l'ennemi en cas de capture. Rapide à pied comme à cheval, il évite les grandes routes surveillées et connaît les auberges sûres où la Ligue laisse parfois des signes discrets.",
+    "nom": "Messager de la Ligue",
+    "role": "Liaison discrète entre les refuges, les alliés et les maîtres de la Ligue."
+   },
+   {
+    "description": "Le maître, à l'image de figures comme Hattori Hanzō ou Tsuyu, combine l'expérience du combat et le poids des décisions difficiles. Sa tenue reste sobre, car son autorité vient de la confiance, non des ornements. Il choisit quand frapper, quand patienter et quand renoncer, tout en formant les nouveaux venus. Sa plus grande crainte n'est pas la mort, mais de voir la Ligue devenir ce qu'elle combat.",
+    "nom": "Maître de la Ligue",
+    "role": "Guide expérimenté qui décide des missions et transmet l'esprit de la Ligue."
+   }
+  ]
+ },
+ {
+  "couleur": "#1e293b",
+  "couleurSecondaire": "#cbd5e1",
+  "devise": "Derrière le masque, le Japon obéira.",
+  "deviseFormulee": true,
+  "histoire": [
+   "Les Onmoraki-gumi naissent dans l'ombre des luttes de pouvoir qui déchirent le Japon de la fin du XVIe siècle. Alors que les grands seigneurs s'affrontent pour unifier le pays, ce cercle secret rassemble des ambitieux convaincus que le Japon doit être guidé par une main ferme, la leur. Plutôt que de lever une armée sous leur nom, ils infiltrent les cours, les temples et les réseaux d'influence, et font agir des intermédiaires qui ignorent souvent pour qui ils travaillent vraiment. Cette patience les rend difficiles à repérer, car leurs décisions semblent venir de partout et de nulle part à la fois, sans signature claire.",
+   "Leur quête de la boîte et des regalia les conduit à semer la violence sur leur passage, jusqu'à provoquer la vengeance et la résistance de ceux qu'ils ont brisés. Naoe et Yasuke, en remontant leur piste, dévoilent peu à peu des visages, des trahisons et des alliances inattendues. Mais chaque masque arraché en révèle un autre, et le groupe montre une capacité inquiétante à survivre à ses pertes. Leur histoire est celle d'une ambition qui se croit nécessaire, et qui accepte tous les crimes au nom de l'ordre futur. C'est aussi ce qui les rend si dangereux pour un pays déjà fragilisé par la guerre civile."
+  ],
+  "id": "onmoraki-gumi",
+  "jeux": [
+   "shadows"
+  ],
+  "nom": "Onmoraki-gumi",
+  "organisation": "Les Onmoraki-gumi forment un cercle restreint et cloisonné : chaque membre masqué connaît une partie du plan, dispose de ses propres réseaux et peut mobiliser soldats, espions ou assassins sans exposer l'ensemble. Le recrutement vise les personnes déjà proches du pouvoir, séduites par la promesse de peser sur l'avenir du Japon. Leurs méthodes mêlent chantage, corruption, embuscades et assassinats déguisés en accidents ou en actes de guerre. Le secret est leur armure principale : tant que personne ne peut nommer leurs visages, personne ne peut vraiment les accuser. Chacun surveille aussi les autres, car la trahison interne est leur hantise permanente.",
+  "presentation": [
+   "Dans Assassin's Creed Shadows, les Onmoraki-gumi, aussi appelés Shinbakufu, sont l'ennemi masqué qui tire les ficelles derrière les drames du Japon féodal. Derrière leurs masques inquiétants se cachent des personnages influents, réunis par une même ambition : s'emparer d'un pouvoir capable de décider du destin du pays. Ils ne règnent pas ouvertement ; ils manipulent, menacent et éliminent, laissant les autres porter la responsabilité de leurs crimes. Leur nom même, associé aux démons du folklore, entretient volontairement la crainte autour de leurs réunions secrètes et de leurs ordres sans visage.",
+   "Leur traque d'une boîte mystérieuse, liée aux regalia et à des secrets anciens, met en mouvement toute l'histoire de Naoe et de Yasuke. Pour les Onmoraki-gumi, cet objet n'est pas un trésor ordinaire : c'est une clé vers une autorité que personne ne pourrait contester. Face à eux, la Ligue Kakushiba Ikki tente de protéger le Japon d'un avenir écrit par des visages cachés. Le masque devient alors leur symbole parfait : il efface l'homme, ne laisse que la peur, et permet à chacun de nier ce qu'il a fait. Pour leurs victimes, il ne reste souvent qu'un souvenir confus : une silhouette sombre, un masque pâle, puis le silence retombé sur des maisons endeuillées."
+  ],
+  "soldats": [
+   {
+    "description": "Le masqué porte une armure sombre ou des vêtements de cour selon sa couverture, mais le masque, aux traits inquiétants, ne le quitte pas lors des réunions du groupe. Il peut manier le katana avec compétence, sans être un grand guerrier : sa force vient de ses réseaux et de ses secrets. Le démasquer vaut souvent plus que le tuer, car son nom peut ébranler tout le cercle.",
+    "nom": "Masqué des Onmoraki-gumi",
+    "role": "Membre du cercle secret, dont l'identité réelle reste cachée même des alliés."
+   },
+   {
+    "description": "Le traqueur voyage avec une petite escorte, interroge les villages, suit les rumeurs et remonte les pistes que d'autres auraient abandonnées. Vêtu de noir, le visage couvert, il utilise la peur comme un outil : un témoin terrorisé parle plus vite. En combat, il coordonne ses hommes plutôt que de chercher le duel, car sa mission compte plus que son honneur, et l'échec se paie très cher.",
+    "nom": "Traqueur masqué",
+    "role": "Chasseur envoyé sur la piste de la boîte, des témoins et des fugitifs."
+   },
+   {
+    "description": "Le garde porte une armure lamellaire noire, un casque sobre et un katana ou une lance selon son poste. Il tient les portes, escorte les coffres et surveille les abords des lieux où les masqués se rencontrent. Beaucoup ignorent l'identité de leurs maîtres, obéissant à un capitaine bien payé. Discipliné et nombreux, ces gardes transforment un temple paisible ou un relais de route en forteresse silencieuse.",
+    "nom": "Garde en armure noire",
+    "role": "Soldat chargé de protéger les convois, les temples et les réunions secrètes."
+   },
+   {
+    "description": "L'espion ne porte ni masque ni armure : serviteur, scribe, marchand ou courtisan, il se fond dans la vie quotidienne des puissants. Il copie des lettres, retient des conversations et signale les faiblesses à exploiter, dettes, jalousies ou ambitions secrètes. S'il est découvert, il compte sur ses protecteurs masqués pour le faire disparaître avant qu'il ne parle, ou pour faire taire ceux qui l'ont démasqué.",
+    "nom": "Espion de cour",
+    "role": "Oreille des Onmoraki-gumi dans les châteaux, les temples et les maisons influentes."
+   },
+   {
+    "description": "Le stratège apparaît rarement en première ligne : il reçoit les rapports, compare les rumeurs, choisit les cibles et décide quel masqué agira, et où. Sa tenue, souvent riche mais sans emblème reconnaissable, rappelle qu'il fréquente les cercles du pouvoir. Son arme est la patience : il prépare pendant des mois une chute politique qui semblera naturelle. Le neutraliser désorganise le groupe, au moins pour un temps.",
+    "nom": "Stratège du Shinbakufu",
+    "role": "Esprit organisateur qui coordonne les plans et répartit les missions du cercle."
+   }
+  ]
+ },
+ {
+  "id": "erudito",
+  "nom": "Erudito, le Collectif",
+  "couleur": "#22d3ee",
+  "couleurSecondaire": "#164e63",
+  "devise": "La vérité ne s'achète pas : elle se libère.",
+  "deviseFormulee": true,
+  "presentation": [
+   "Erudito est le nom que se donne un collectif de hackers anonymes du monde moderne, décidé à exposer les secrets d'Abstergo et, derrière l'entreprise, ceux de l'Ordre des Templiers. Pas de visage, pas de chef connu, pas de quartier général à prendre d'assaut : seulement des pseudonymes, des messages chiffrés et des fuites soigneusement préparées. Pour ses membres, une multinationale qui fouille la mémoire génétique des gens et surveille ses ennemis ne doit jamais pouvoir agir sans témoins. Leur arme n'est pas la lame, mais l'information rendue publique.",
+   "Le Collectif se situe en marge de la guerre entre Assassins et Templiers. Il peut aider les uns en révélant les plans des autres, tout en gardant ses distances et ses propres méthodes. Ses membres se méfient de toutes les organisations secrètes, même de celles qui prétendent défendre la liberté. Cette indépendance fait sa force et son mystère : on ne sait jamais exactement qui parle au nom d'Erudito, combien ils sont, ni jusqu'où ils sont prêts à aller. Une seule certitude demeure : quand Abstergo cache quelque chose, quelqu'un, quelque part, essaie de le montrer."
+  ],
+  "histoire": [
+   "Erudito apparaît dans le présent moderne, à l'ère des serveurs, des caméras et des données personnelles devenues une richesse. Pendant qu'Abstergo développe l'Animus et transforme les souvenirs des ancêtres en produits, le Collectif s'infiltre dans ses réseaux, copie des documents et laisse des messages là où les employés et les analystes finiront par les trouver. Ces fuites entretiennent le doute au sein même de l'entreprise : chacun peut découvrir que son travail sert un dessein bien plus sombre qu'annoncé. Chaque message laissé derrière eux est aussi une invitation à douter, adressée à ceux qui travaillent sans savoir pour qui.",
+   "Au fil des années, malgré les traques et les mesures de sécurité d'Abstergo, le Collectif continue de refaire surface, sous la même signature ou des formes voisines. Ses révélations accompagnent les grandes étapes du présent moderne, des recherches sur les Fragments d'Éden aux opérations clandestines de l'entreprise. Erudito ne gagne jamais de bataille rangée, et c'est bien le principe : une copie de fichier survit à toutes les descentes. Tant qu'il restera un réseau à pénétrer et un secret à publier, le Collectif pourra renaître ailleurs, avec d'autres mains sur le clavier."
+  ],
+  "organisation": "Erudito fonctionne comme un réseau horizontal : des cellules et des individus qui ne se connaissent pas forcément, reliés par des canaux chiffrés et une signature commune. Le recrutement se fait par la réputation et la confiance, jamais par des bureaux ou des uniformes. Chacun apporte une compétence, intrusion, analyse, diffusion ou protection des sources. Le Collectif privilégie les fuites vérifiées et mises en scène pour frapper l'opinion, plutôt que les attaques aveugles. Cette structure diffuse le rend presque impossible à démanteler d'un seul coup, mais elle rend aussi ses décisions lentes et parfois imprévisibles.",
+  "soldats": [
+   {
+    "description": "Le hacker travaille de nuit, capuche relevée ou visage dans l'ombre d'un écran, loin de tout uniforme. Ses armes sont un clavier, des programmes d'intrusion et une patience redoutable face aux pare-feu d'Abstergo. Il ne cherche pas l'affrontement physique : il entre, copie, efface ses traces et ressort avant l'alerte. Si la sécurité réagit, il coupe la connexion et disparaît, laissant l'entreprise face à ses propres journaux vides.",
+    "nom": "Hacker du Collectif",
+    "role": "Membre anonyme qui pénètre les réseaux d'Abstergo et en extrait les secrets."
+   },
+   {
+    "description": "L'analyste passe des heures devant plusieurs écrans, casque sur les oreilles, à comparer des courriels, des rapports et des enregistrements dérobés. Sa tenue est celle de n'importe quel noctambule, mais son travail est méthodique : dater, recouper, retirer ce qui exposerait une source. Il transforme une masse de fichiers bruts en révélation lisible par le public. Sans lui, une fuite spectaculaire risquerait de n'être qu'un bruit vite oublié.",
+    "nom": "Analyste des fuites",
+    "role": "Membre qui trie, vérifie et met en forme les documents volés avant publication."
+   },
+   {
+    "description": "La taupe porte le badge, le costume ou l'uniforme de son poste, et rien ne la distingue de ses collègues. Elle observe les réunions, les accès refusés et les projets dont on ne parle qu'à voix basse, puis transmet par des canaux prudents. Elle ne pirate pas toujours elle-même : parfois, un mot de passe aperçu ou un horaire suffit. Découverte, elle risque son emploi et sa liberté.",
+    "nom": "Taupe infiltrée",
+    "role": "Source placée à l'intérieur ou près d'Abstergo, qui transmet ce qu'elle voit."
+   },
+   {
+    "description": "Le passeur change souvent de lieu, de compte et d'apparence, avec des vêtements ordinaires choisis pour ne pas attirer l'œil. Il dépose une clé chiffrée, relaie un message, prête un serveur ou une planque le temps d'une opération. Son arme est la discrétion : il ne connaît qu'un maillon de la chaîne, jamais toute l'opération. Si un relais tombe, les autres continuent, et la fuite finit quand même par sortir.",
+    "nom": "Passeur et relais",
+    "role": "Intermédiaire qui fait circuler messages, fichiers et matériel sans laisser de trace directe."
+   },
+   {
+    "description": "La voix du Collectif n'a ni visage ni nom : un texte, parfois une voix déformée, et une signature que les initiés reconnaissent. Elle choisit le moment et le ton de chaque révélation, entre avertissement, ironie et accusation documentée. Son but n'est pas de convaincre Abstergo, mais de briser son image publique et de prévenir ceux qu'elle exploite. Derrière cette voix unique peuvent se cacher plusieurs membres.",
+    "nom": "Voix du Collectif",
+    "role": "Porte-parole anonyme qui signe les messages publics d'Erudito."
+   }
+  ],
+  "jeux": [
+   "ac3",
+   "black-flag",
+   "rogue",
+   "unity",
+   "syndicate"
+  ]
+ },
+ {
+  "couleur": "#84cc16",
+  "couleurSecondaire": "#14532d",
+  "devise": "La lune nous guide, la forêt nous garde.",
+  "deviseFormulee": true,
+  "histoire": [
+   "Les Filles d'Artémis tirent leur identité des cultes anciens dédiés à la déesse, protectrice des jeunes filles, des accouchements et des animaux sauvages. Dans Assassin's Creed Odyssey, elles forment une communauté de chasseresses installée dans les régions boisées de la Grèce, notamment autour de leurs sanctuaires et de leurs camps de chasse. Leur cheffe la plus connue, Daphnae, veille sur ses sœurs et sur les épreuves de chasse qu'elle impose, au nom de la déesse, à celles et ceux qui veulent prouver leur valeur face aux bêtes les plus redoutées du pays.",
+   "Ces épreuves consistent à traquer des bêtes légendaires, des animaux immenses et agressifs qui terrorisent les environs : sangliers monstrueux, lions, ours ou loups d'une taille surnaturelle. Le misthios qui les affronte gagne le respect des Filles, mais aussi un dilemme, car Daphnae demande parfois de choisir entre la gloire de la chasse et la vie d'une créature que la déesse protège. Cette tension résume leur histoire : défendre l'équilibre de la nature, même contre les héros, et rappeler que toute chasse a un prix, surtout lorsque la proie est sacrée. Les chasseresses, elles, continuent de veiller en silence sur les forêts grecques, indifférentes aux guerres des cités comme aux ambitions des rois."
+  ],
+  "id": "filles-artemis",
+  "jeux": [
+   "odyssey"
+  ],
+  "nom": "Filles d'Artémis",
+  "organisation": "La communauté est dirigée par une cheffe expérimentée, comme Daphnae, qui attribue les territoires de chasse, organise les rituels et juge les fautes contre la déesse. Les chasseresses vivent en petits groupes autour d'un sanctuaire ou d'un camp forestier, partagent la nourriture, les peaux et les flèches, et s'entraînent dès l'enfance au tir à l'arc, au pistage et à la survie. Le recrutement se fait parmi les jeunes femmes qui choisissent cette vie libre, loin des cités. Leur discipline est simple : respecter la forêt, ne jamais chasser par vanité et protéger ses sœurs avant tout.",
+  "presentation": [
+   "Dans les forêts de la Grèce antique, loin des assemblées et des champs de bataille, vivent les Filles d'Artémis, des chasseresses qui ont voué leur vie à la déesse de la chasse et de la lune. Elles portent des peaux de bêtes, manient l'arc avec une précision redoutable et connaissent chaque sentier, chaque source et chaque tanière de leur territoire. Pour les villageois, ce sont des figures à la fois rassurantes et inquiétantes : elles protègent les bois et les voyageurs égarés, mais malheur à celui qui chasse sans respect ou qui profane un sanctuaire.",
+   "Leur monde est celui de la nature sauvage, qu'elles considèrent comme un temple à ciel ouvert. Elles traquent les bêtes dangereuses, veillent sur les animaux sacrés et transmettent leurs savoirs de femme en femme, à l'écart des cités en guerre. Face au misthios Kassandra ou Alexios, elles se montrent méfiantes, parfois hostiles, car un étranger armé n'est jamais innocent à leurs yeux. Pourtant, lorsqu'une menace dépasse les forces d'une seule chasseresse, elles savent reconnaître une alliée capable de respecter leurs règles et la déesse qu'elles servent."
+  ],
+  "soldats": [
+   {
+    "description": "Daphnae porte des peaux de bêtes, un arc finement travaillé et les marques de sa dévotion à Artémis. Chasseresse hors pair, elle connaît les bêtes légendaires mieux que personne et décide qui peut les traquer. Au combat, elle reste à distance, décoche des flèches précises et protège ses sœurs. Sa parole fait loi dans les camps, car elle parle au nom de la déesse autant qu'en son nom propre.",
+    "nom": "Daphnae, cheffe des chasseresses",
+    "role": "Dirigeante spirituelle et militaire des Filles d'Artémis dans sa région."
+   },
+   {
+    "description": "La chasseresse porte une tunique courte, des peaux de cerf ou de loup et un carquois toujours plein. Elle se déplace sans bruit entre les arbres, grimpe aux rochers et tire depuis les hauteurs avant que l'ennemi comprenne d'où vient la flèche. En combat rapproché, elle utilise une dague ou une lance courte, mais préfère fuir dans les bois pour reprendre l'avantage à distance.",
+    "nom": "Chasseresse à l'arc",
+    "role": "Combattante de base chargée de défendre le territoire et les sanctuaires."
+   },
+   {
+    "description": "La traqueuse lit les empreintes, les branches cassées et les odeurs portées par le vent comme d'autres lisent des lettres. Équipée d'un arc puissant, de pièges et de flèches empoisonnées ou enflammées selon la proie, elle prépare le terrain avant l'affrontement. Face à un sanglier monstrueux ou à un lion immense, son sang-froid fait la différence entre une chasse réussie et un massacre.",
+    "nom": "Traqueuse de bêtes",
+    "role": "Spécialiste du pistage des animaux dangereux et des bêtes légendaires."
+   },
+   {
+    "description": "La gardienne veille sur les autels, les statues et les bois sacrés où nul ne doit verser le sang sans permission. Elle porte une lance, un arc et souvent une couronne de feuillage ou un diadème en forme de croissant de lune. Son rôle n'est pas seulement militaire : elle accueille les voyageuses, soigne les blessées et rappelle aux imprudents que la déesse punit ceux qui méprisent ses lois.",
+    "nom": "Gardienne du sanctuaire",
+    "role": "Protectrice des lieux sacrés, des offrandes et des animaux consacrés à Artémis."
+   },
+   {
+    "description": "La novice porte des vêtements simples de cuir et de lin, un petit arc d'entraînement et une dague à la ceinture. Elle apprend à suivre une piste, à dépecer un gibier, à reconnaître les plantes utiles et à tirer sans trembler. Ses aînées la surveillent, car une erreur peut coûter une vie. Si elle prouve son courage et son respect de la nature, elle deviendra chasseresse.",
+    "nom": "Jeune sœur novice",
+    "role": "Recrue en formation qui apprend la chasse, les rituels et la vie en forêt."
+   }
+  ]
+ },
+ {
+  "couleur": "#d97706",
+  "couleurSecondaire": "#7c2d12",
+  "devise": "Protéger l'Égypte, du Nil au désert.",
+  "deviseFormulee": true,
+  "histoire": [
+   "À l'origine, le nom de Medjaÿ désignait des populations du désert oriental et de Nubie, réputées pour leur connaissance des pistes, leur endurance et leur habileté d'archers. Au fil des siècles, des Medjaÿ ont été recrutés comme éclaireurs, gardes et policiers du désert, protégeant les caravanes, les mines d'or et les frontières de l'Égypte. Leur réputation de gardiens fiables s'est construite sur cette vie rude, entre sable, rochers et fleuve, loin des palais et de leurs intrigues. Cette tradition ancienne explique le respect presque sacré qui entoure encore leur nom dans les villages les plus reculés du pays.",
+   "Dans Origins, l'Égypte de Bayek est celle des derniers pharaons, dominée par Cléopâtre, Ptolémée et l'influence grandissante de Rome. Les anciens repères s'effondrent, et la fonction de Medjaÿ, autrefois respectée, ne survit plus qu'à travers quelques familles comme celle de Bayek, qui l'a reçue de son père Sabu. Après la mort de son fils Khemu, tué par l'Ordre des Anciens, Bayek transforme son devoir de protecteur en quête de vengeance, puis en fondation de Ceux qu'on ne voit pas, ancêtres des Assassins. Le dernier Medjaÿ devient ainsi le premier d'une nouvelle confrérie."
+  ],
+  "id": "medjay",
+  "jeux": [
+   "origins"
+  ],
+  "nom": "Les Medjaÿ",
+  "organisation": "Les Medjaÿ ne forment pas une grande armée hiérarchisée : chacun veille sur un territoire, un village ou une oasis, souvent en transmettant la charge au sein de sa famille, comme Bayek l'a reçue de son père. Le Medjaÿ connaît les habitants, les pistes, les points d'eau et les dangers de sa région, et il agit seul ou avec l'aide de volontaires locaux. Son recrutement repose sur la confiance et l'exemple plutôt que sur un examen. Ses méthodes sont directes : patrouiller, enquêter, protéger les convois et affronter bandits ou soldats abusifs lorsque la parole ne suffit plus.",
+  "presentation": [
+   "Les Medjaÿ sont les protecteurs traditionnels de l'Égypte antique, des gardiens chargés de veiller sur les villages, les routes du désert, les temples et les nécropoles. Ni soldats d'une armée régulière ni prêtres, ils occupent une place à part : on les appelle quand un village est menacé, quand des bandits rôdent, quand une tombe est profanée ou quand les autorités sont trop loin, trop lentes ou trop corrompues pour agir. Leur autorité vient de la confiance des habitants autant que de leurs armes. On les reconnaît à leur bouclier, à leur arc et à cette réputation d'hommes justes qui ne servent aucun maître ambitieux.",
+   "Dans Assassin's Creed Origins, cette fonction est devenue rare, presque éteinte. Bayek, Medjaÿ de l'oasis de Siwa, est présenté comme le dernier de son ordre, héritier d'une charge transmise dans sa famille. Il parcourt l'Égypte de son époque, entre le Nil, les pyramides, Alexandrie et les déserts, pour aider les gens ordinaires écrasés par les puissants. À travers lui, le jeu montre ce que les Medjaÿ représentaient : un bouclier pour les faibles, dans un pays déchiré par les ambitions des pharaons, des prêtres et de l'Ordre des Anciens."
+  ],
+  "soldats": [
+   {
+    "description": "Bayek porte les vêtements de Siwa, un bouclier, un arc et des armes variées. Accompagné de son aigle Senu, il observe ses ennemis depuis le ciel avant de frapper. Combattant complet, il sait aussi bien tirer à l'arc, se battre au corps à corps que se faufiler en silence. Sa force vient de son devoir : protéger les siens, même au prix de sa vie.",
+    "nom": "Bayek, dernier Medjaÿ",
+    "role": "Protecteur de Siwa devenu fondateur de Ceux qu'on ne voit pas."
+   },
+   {
+    "description": "Le protecteur de village porte une tunique de lin, un bouclier de bois et de cuir, une lance ou une épée courte et un arc pour les alertes lointaines. Il connaît chaque famille, chaque champ et chaque puits de son territoire. En cas d'attaque de bandits ou de bêtes sauvages, il organise la défense, met les enfants à l'abri et se bat en première ligne pour donner l'exemple.",
+    "nom": "Protecteur de village",
+    "role": "Gardien local chargé de la sécurité des habitants et de leurs biens."
+   },
+   {
+    "description": "L'éclaireur voyage léger, avec une outre d'eau, un arc, des flèches et un bouclier accroché dans le dos. Il suit les caravanes, repère les traces de pillards, surveille les points d'eau et guide les voyageurs égarés. Sa connaissance du désert est son arme principale : il sait où trouver l'ombre, éviter les tempêtes de sable et tendre une embuscade là où l'ennemi ne voit que des dunes.",
+    "nom": "Éclaireur du désert",
+    "role": "Patrouilleur des pistes, des oasis et des frontières sableuses de l'Égypte."
+   },
+   {
+    "description": "Le garde des nécropoles patrouille entre les pyramides, les mastabas et les temples funéraires, une lance et une torche à la main la nuit. Il traque les pilleurs de tombes, qui risquent de lourdes peines pour avoir profané les morts. Son travail est solitaire et dangereux, entre couloirs piégés, bêtes sauvages et voleurs armés, mais il protège la mémoire des ancêtres et la paix des défunts.",
+    "nom": "Garde des nécropoles",
+    "role": "Veilleur des tombes, des temples et des trésors sacrés des morts."
+   },
+   {
+    "description": "Le patrouilleur du Nil se déplace en barque entre les villages riverains, armé d'un arc, d'une lance et d'un bouclier. Il escorte les bateaux de grain, surveille les crocodiles et les hippopotames qui menacent les pêcheurs, et intervient contre les pirates du fleuve. Le Nil étant la route principale de l'Égypte, sa vigilance protège le commerce, les récoltes et la nourriture de tout un pays.",
+    "nom": "Patrouilleur du Nil",
+    "role": "Gardien des quais, des barques et des villages le long du fleuve."
    }
   ]
  }
