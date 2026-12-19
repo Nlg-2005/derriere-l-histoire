@@ -1583,6 +1583,8 @@ if (zoneDetail) {
     const precedent = indexJeu > 0 ? histoires[indexJeu - 1] : null;
     const suivant = indexJeu < histoires.length - 1 ? histoires[indexJeu + 1] : null;
 
+    zoneDetail.style.setProperty("--accent-jeu", jeu.couleurPrincipale);
+    zoneDetail.style.setProperty("--accent-jeu-2", jeu.couleurSecondaire);
     zoneDetail.innerHTML = `
         <header class="entete-dossier" style="background-image: url('${IMAGES_JEUX[jeu.image]}');">
             <div class="entete-dossier-contenu">
