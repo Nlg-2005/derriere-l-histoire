@@ -720,17 +720,19 @@ const FACTIONS = [
   "deviseFormulee": true,
   "histoire": [
    "Les Onmoraki-gumi naissent dans l'ombre des luttes de pouvoir qui déchirent le Japon de la fin du XVIe siècle. Alors que les grands seigneurs s'affrontent pour unifier le pays, ce cercle secret rassemble des ambitieux convaincus que le Japon doit être guidé par une main ferme, la leur. Plutôt que de lever une armée sous leur nom, ils infiltrent les cours, les temples et les réseaux d'influence, et font agir des intermédiaires qui ignorent souvent pour qui ils travaillent vraiment. Cette patience les rend difficiles à repérer, car leurs décisions semblent venir de partout et de nulle part à la fois, sans signature claire.",
-   "Leur quête de la boîte et des regalia les conduit à semer la violence sur leur passage, jusqu'à provoquer la vengeance et la résistance de ceux qu'ils ont brisés. Naoe et Yasuke, en remontant leur piste, dévoilent peu à peu des visages, des trahisons et des alliances inattendues. Mais chaque masque arraché en révèle un autre, et le groupe montre une capacité inquiétante à survivre à ses pertes. Leur histoire est celle d'une ambition qui se croit nécessaire, et qui accepte tous les crimes au nom de l'ordre futur. C'est aussi ce qui les rend si dangereux pour un pays déjà fragilisé par la guerre civile."
+   "Leur quête de la boîte et des regalia les conduit à semer la violence sur leur passage, jusqu'à provoquer la vengeance et la résistance de ceux qu'ils ont brisés. Naoe et Yasuke, en remontant leur piste, dévoilent peu à peu des visages, des trahisons et des alliances inattendues. Mais chaque masque arraché en révèle un autre, et le groupe montre une capacité inquiétante à survivre à ses pertes. Leur histoire est celle d'une ambition qui se croit nécessaire, et qui accepte tous les crimes au nom de l'ordre futur. C'est aussi ce qui les rend si dangereux pour un pays déjà fragilisé par la guerre civile.",
+   "Leur ombre plane sur les drames qui ouvrent l'histoire de Shadows : attaques de villages, convois interceptés, familles brisées pour une boîte dont presque personne ne connaît le vrai contenu. À mesure que Naoe et Yasuke remontent la piste, le Shinbakufu se révèle moins uni qu'il n'y paraît : ambitions personnelles, rancunes anciennes et visions opposées de l'avenir du Japon fissurent le cercle de l'intérieur. Certains masques tombent, d'autres choisissent de fuir ou de négocier, et le groupe survit en sacrifiant ses membres exposés. Cette capacité à se régénérer fait du Shinbakufu un ennemi durable, dont la défaite complète demanderait bien plus qu'une seule bataille."
   ],
   "id": "onmoraki-gumi",
   "jeux": [
    "shadows"
   ],
-  "nom": "Onmoraki-gumi",
+  "nom": "Onmoraki-gumi, le Shinbakufu",
   "organisation": "Les Onmoraki-gumi forment un cercle restreint et cloisonné : chaque membre masqué connaît une partie du plan, dispose de ses propres réseaux et peut mobiliser soldats, espions ou assassins sans exposer l'ensemble. Le recrutement vise les personnes déjà proches du pouvoir, séduites par la promesse de peser sur l'avenir du Japon. Leurs méthodes mêlent chantage, corruption, embuscades et assassinats déguisés en accidents ou en actes de guerre. Le secret est leur armure principale : tant que personne ne peut nommer leurs visages, personne ne peut vraiment les accuser. Chacun surveille aussi les autres, car la trahison interne est leur hantise permanente.",
   "presentation": [
    "Dans Assassin's Creed Shadows, les Onmoraki-gumi, aussi appelés Shinbakufu, sont l'ennemi masqué qui tire les ficelles derrière les drames du Japon féodal. Derrière leurs masques inquiétants se cachent des personnages influents, réunis par une même ambition : s'emparer d'un pouvoir capable de décider du destin du pays. Ils ne règnent pas ouvertement ; ils manipulent, menacent et éliminent, laissant les autres porter la responsabilité de leurs crimes. Leur nom même, associé aux démons du folklore, entretient volontairement la crainte autour de leurs réunions secrètes et de leurs ordres sans visage.",
-   "Leur traque d'une boîte mystérieuse, liée aux regalia et à des secrets anciens, met en mouvement toute l'histoire de Naoe et de Yasuke. Pour les Onmoraki-gumi, cet objet n'est pas un trésor ordinaire : c'est une clé vers une autorité que personne ne pourrait contester. Face à eux, la Ligue Kakushiba Ikki tente de protéger le Japon d'un avenir écrit par des visages cachés. Le masque devient alors leur symbole parfait : il efface l'homme, ne laisse que la peur, et permet à chacun de nier ce qu'il a fait. Pour leurs victimes, il ne reste souvent qu'un souvenir confus : une silhouette sombre, un masque pâle, puis le silence retombé sur des maisons endeuillées."
+   "Leur traque d'une boîte mystérieuse, liée aux regalia et à des secrets anciens, met en mouvement toute l'histoire de Naoe et de Yasuke. Pour les Onmoraki-gumi, cet objet n'est pas un trésor ordinaire : c'est une clé vers une autorité que personne ne pourrait contester. Face à eux, la Ligue Kakushiba Ikki tente de protéger le Japon d'un avenir écrit par des visages cachés. Le masque devient alors leur symbole parfait : il efface l'homme, ne laisse que la peur, et permet à chacun de nier ce qu'il a fait. Pour leurs victimes, il ne reste souvent qu'un souvenir confus : une silhouette sombre, un masque pâle, puis le silence retombé sur des maisons endeuillées.",
+   "Ce qui rend le Shinbakufu si inquiétant, c'est qu'il ne ressemble à aucune armée : pas de château à son nom, pas de bannière levée sur un champ de bataille, seulement des réunions de masques dans des lieux retirés et des ordres qui circulent sans signature. Chacun de ses membres vit une double vie, respectable le jour, conspirateur la nuit, et c'est cette façade qui protège le cercle. Pour Naoe et Yasuke, le combat n'est donc pas seulement une affaire de lames : il faut d'abord découvrir qui se cache derrière chaque masque, puis prouver ce que ces visages ont fait, dans un pays où accuser un puissant peut coûter la vie à l'accusateur."
   ],
   "soldats": [
    {
@@ -757,6 +759,21 @@ const FACTIONS = [
     "description": "Le stratège apparaît rarement en première ligne : il reçoit les rapports, compare les rumeurs, choisit les cibles et décide quel masqué agira, et où. Sa tenue, souvent riche mais sans emblème reconnaissable, rappelle qu'il fréquente les cercles du pouvoir. Son arme est la patience : il prépare pendant des mois une chute politique qui semblera naturelle. Le neutraliser désorganise le groupe, au moins pour un temps.",
     "nom": "Stratège du Shinbakufu",
     "role": "Esprit organisateur qui coordonne les plans et répartit les missions du cercle."
+   },
+   {
+    "nom": "Porteur de la boîte",
+    "role": "Gardien chargé de transporter et de protéger le coffret convoité par le cercle.",
+    "description": "Le porteur voyage sous escorte, souvent de nuit, le coffret laqué serré contre lui ou caché dans un palanquin banal. Il ne connaît pas toujours ce qu'il transporte, seulement l'ordre de mourir plutôt que de le lâcher. Vêtu sombrement, katana au côté, il évite les grandes routes et change d'itinéraire au moindre doute. Pour le Shinbakufu, perdre la boîte serait pire que perdre un château entier."
+   },
+   {
+    "nom": "Ronin à la solde des masqués",
+    "role": "Sabreur sans maître, engagé pour les embuscades et les basses besognes.",
+    "description": "Le ronin engagé par les masqués a perdu son seigneur ou sa réputation, et vend son katana au plus offrant sans poser de questions. Armure usée, regard dur, il excelle dans les embuscades de route et les attaques de villages où aucun témoin ne doit survivre. Le Shinbakufu l'apprécie pour une raison simple : si le ronin est capturé ou tué, rien ne remonte jusqu'aux visages cachés qui l'ont payé."
+   },
+   {
+    "nom": "Prêtre ou moine infiltré",
+    "role": "Religieux complice qui offre aux masqués des refuges et une couverture respectable.",
+    "description": "Sous ses robes de prêtre ou de moine, l'infiltré accueille les réunions secrètes dans son temple, cache des coffrets dans les réserves et écoute les confessions des visiteurs importants. Son autorité spirituelle le met à l'abri des soupçons : qui accuserait un homme de prière ? Il transmet les ordres déguisés en pèlerinages et signale les étrangers trop curieux, faisant du lieu sacré une forteresse invisible du Shinbakufu."
    }
   ]
  },
@@ -903,6 +920,54 @@ const FACTIONS = [
     "nom": "Patrouilleur du Nil",
     "role": "Gardien des quais, des barques et des villages le long du fleuve."
    }
+  ]
+ },
+ {
+  "id": "borgia",
+  "nom": "Famille Borgia",
+  "couleur": "#7f1d1d",
+  "couleurSecondaire": "#e9c979",
+  "devise": "Rome nous appartient, et l'Italie suivra.",
+  "deviseFormulee": true,
+  "presentation": [
+   "Les Borgia ne sont pas un ordre secret comme les Assassins ou les Templiers : c'est une famille, mais une famille qui a transformé la papauté en instrument de pouvoir. Originaires d'Espagne, installés en Italie, Rodrigo Borgia devient le pape Alexandre VI et place ses enfants, Cesare et Lucrèce, au cœur de ses ambitions. Dans Assassin's Creed II et Brotherhood, leur cour de Rome mêle faste, corruption, mariages arrangés et éliminations discrètes, le tout sous les couleurs rouge et or qui signalent partout leur présence.",
+   "Leur force tient à ce mélange unique : l'autorité religieuse du Vatican, l'argent des terres et des charges vendues au plus offrant, et l'armée que Cesare lève pour conquérir la Romagne et tenir Rome. Là où les Templiers agissent dans l'ombre depuis des siècles, les Borgia avancent au grand jour, persuadés que personne n'osera toucher à la famille du pape. C'est précisément cette arrogance qui fait d'eux la cible d'Ezio Auditore, venu à Rome pour libérer la ville de leur emprise."
+  ],
+  "histoire": [
+   "L'ascension commence avec Rodrigo, cardinal ambitieux devenu pape Alexandre VI en 1492, dans des conditions que ses ennemis jugent déjà douteuses. Il fait de son fils Cesare un cardinal, puis un chef de guerre, et marie sa fille Lucrèce au gré des alliances utiles. En Italie, les Borgia écrasent ou achètent les familles rivales, s'emparent de villes et placent leurs fidèles aux postes clés de l'Église. Rodrigo, lié de longue date aux Templiers, cherche aussi les Fragments d'Éden, convaincu qu'ils lui donneront un pouvoir sans limite sur les hommes.",
+   "La chute vient de Rome même : Ezio, soutenu par les Assassins et par le peuple romain lassé des taxes et des soldats, démantèle peu à peu leur réseau, tour après tour, quartier après quartier. Cesare, privé de ses appuis et de son argent, finit trahi par les siens et exilé loin d'Italie, tandis que la mort de Rodrigo met fin au règne de la famille sur le Vatican. Les Borgia laissent derrière eux une réputation de poison, de débauche et d'ambition dévorante, que l'Histoire n'a jamais vraiment effacée."
+  ],
+  "organisation": "Les Borgia fonctionnent comme une cour autant que comme une armée : le pape décide, Cesare commande les troupes et la peur, Lucrèce sert les alliances, et une foule de capitaines, d'espions, de banquiers et de gardes exécutent. Les charges religieuses et les terres se vendent pour financer les campagnes, les tours de garde surveillent Rome, et les opposants disparaissent ou sont ruinés. Tout repose sur la loyauté achetée plutôt que sur une conviction : quand l'argent et la peur faiblissent, l'édifice entier commence à craquer.",
+  "soldats": [
+   {
+    "nom": "Garde du Vatican",
+    "role": "Soldat chargé de protéger le pape, ses palais et les cérémonies officielles.",
+    "description": "Le garde du Vatican porte une armure soignée aux couleurs rouge et or, une hallebarde ou une épée, et tient les portes des palais pontificaux. Choisi pour sa prestance autant que pour son bras, il impressionne les visiteurs avant même de combattre. En cas d'alerte, ces gardes se regroupent vite autour de la famille, formant un mur de lances entre les Borgia et leurs ennemis."
+   },
+   {
+    "nom": "Soldat Borgia",
+    "role": "Fantassin des troupes qui occupent Rome et tiennent les quartiers de la ville.",
+    "description": "Le soldat Borgia patrouille les rues de Rome en armure rouge, épée au côté, parfois une arbalète ou une arquebuse pour les postes en hauteur. Payé par la famille, il fait régner l'ordre à coups de taxes forcées et d'arrestations, ce qui le rend détesté du peuple. En groupe, il est dangereux ; isolé sur un toit, il devient une proie facile pour un Assassin patient."
+   },
+   {
+    "nom": "Capitaine Borgia",
+    "role": "Officier qui commande une tour, un quartier ou une troupe de la famille.",
+    "description": "Le capitaine Borgia tient une tour de garde ou un secteur de Rome, avec une armure plus riche, une cape rouge et des ordres directs de Cesare. Il organise les patrouilles, encaisse les taxes et signale toute agitation au palais. Tant qu'il vit, son quartier reste verrouillé ; sa mort, souvent suivie de l'incendie de sa tour, libère les habitants et rend le secteur aux Assassins."
+   },
+   {
+    "nom": "Espion et courrier Borgia",
+    "role": "Messager et informateur qui relie le Vatican aux alliés et aux garnisons.",
+    "description": "L'espion Borgia voyage léger, en habits discrets de marchand ou de clerc, une dague cachée sous le manteau et des lettres scellées dans sa sacoche. Il écoute dans les tavernes, suit les suspects et rapporte au palais les noms des mécontents. Intercepter un courrier permet parfois aux Assassins de connaître les plans de Cesare avant même ses propres capitaines, un avantage précieux dans la guerre des rues."
+   },
+   {
+    "nom": "Assassin à gages",
+    "role": "Tueur payé par la famille pour éliminer un gêneur sans salir ses mains.",
+    "description": "L'assassin à gages n'a ni uniforme ni bannière : il reçoit un nom, une bourse et une date, puis disparaît dans la foule de Rome. Dague, poison ou chute arrangée, il choisit la méthode la plus discrète et ne connaît souvent que l'intermédiaire qui l'a engagé. Les Borgia s'en servent contre les témoins gênants, mais un tueur acheté peut toujours être acheté par un autre, ou retourner sa lame."
+   }
+  ],
+  "jeux": [
+   "ac2",
+   "brotherhood"
   ]
  }
 ];
