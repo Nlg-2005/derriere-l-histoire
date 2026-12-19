@@ -98,5 +98,44 @@ document.querySelectorAll(".filtre-camp").forEach(function (bouton) {
     afficherPersonnages();
   });
 });
-document.getElementById("recherche-persos").addEventListener("input", afficherPersonnages);
 afficherPersonnages();
+
+// ===== Finitions JS : compteurs, hasard, clavier, révélation =====
+// Nombre de personnages dans chaque bouton de filtre.
+document.querySelectorAll(".filtre-camp").forEach(function (bouton) {
+  const camp = bouton.dataset.camp;
+  const nombre = camp === "tous"
+    ? PERSONNAGES.length
+    : PERSONNAGES.filter(function (p) { return p.camp === camp; }).length;
+  bouton.textContent = bouton.textContent + " (" + nombre + ")";
+});
+
+// Bouton « Personnage au hasard » ajouté à côté des filtres.
+const boutonHasard = document.createElement("button");
+boutonHasard.type = "button";
+boutonHasard.className = "filtre-camp bouton-hasard";
+boutonHasard.textContent = "🎲 Au hasard";
+document.querySelector(".filtres-frise").appendChild(boutonHasard);
+boutonHasard.addEventListener("click", function () {
+  if (!listeVisible.length) return;
+  ouvrirFiche(Math.floor(Math.random() * listeVisible.length));
+});
+
+// Flèches du clavier pour changer de fiche, Échap pour fermer.
+document.addEventListener("keydown", function (evenement) {
+  if (document.getElementById("fiche-perso").hidden) return;
+  if (evenement.key === "ArrowRight") {
+    ouvrirFiche((indexFiche + 1) % listeVisible.length);
+  } else if (evenement.key === "ArrowLeft") {
+    ouvrirFiche((indexFiche - 1 + listeVisible.length) % listeVisible.length);
+  } else if (evenement.key === "Escape") {
+    document.getElementById("fiche-perso").hidden = true;
+  }
+});
+
+// Recherche douce : on attend une petite pause de frappe avant de filtrer.
+let minuteurRecherche = null;
+document.getElementById("recherche-persos").addEventListener("input", function () {
+  clearTimeout(minuteurRecherche);
+  minuteurRecherche = setTimeout(afficherPersonnages, 160);
+});

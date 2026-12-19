@@ -2811,3 +2811,26 @@ a.frise-jeu:hover {
 @media (prefers-reduced-motion: reduce) {
   .carte-perso, .fiche-perso-carte::before { animation: none; }
 }
+
+/* ===== Personnages : perfection ===== */
+.filtres-frise {
+  position: sticky; top: 64px; z-index: 20;
+  display: flex; flex-wrap: wrap; gap: .6rem; justify-content: center;
+  padding: .8rem 1rem; margin: 1rem auto 0; max-width: 980px;
+  background: rgba(8, 10, 16, .82); backdrop-filter: blur(10px);
+  border: 1px solid rgba(199, 158, 78, .3); border-radius: 18px;
+  box-shadow: 0 14px 34px rgba(0,0,0,.5);
+}
+.bouton-hasard { color: #fff; border-color: #ff5b74; background: linear-gradient(135deg, rgba(200,16,46,.35), rgba(127,29,29,.35)); }
+.bouton-hasard:hover { box-shadow: 0 8px 22px rgba(200,16,46,.45); }
+.carte-perso:focus-visible, .filtre-camp:focus-visible, .fiche-perso-nav button:focus-visible {
+  outline: 2px solid #e9c979; outline-offset: 3px;
+}
+.carte-perso:active { transform: translateY(-2px) scale(.99); }
+.perso-arme::before { content: "⚔ "; color: var(--perso-couleur, #c79e4e); }
+.fiche-perso-carte { max-width: 880px; margin: 0 auto; }
+.fiche-perso-carte p:first-of-type { text-align: left; }
+@media (max-width: 700px) {
+  .filtres-frise { top: 56px; padding: .6rem; gap: .45rem; }
+  .filtre-camp { padding: .55rem .8rem; font-size: .85rem; }
+}
