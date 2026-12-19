@@ -1887,3 +1887,23 @@ html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) {
     .trajet, .lieu.evenement .halo-lieu { animation: none; }
 }
+
+/* Carte : boutons hors de la carte, rien ne cache les points */
+.barre-carte {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 18px;
+}
+.barre-carte .controles-carte {
+    position: static;
+    flex-direction: row;
+    flex-wrap: wrap;
+}
+.barre-carte .controles-carte button {
+    min-width: 56px;
+}
+.cadre-carte { margin-top: 12px; }
+@media (max-width: 640px) {
+    .barre-carte { justify-content: center; }
+    .barre-carte .controles-carte button { flex: 1; }
+}
