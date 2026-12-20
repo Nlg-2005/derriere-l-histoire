@@ -3138,3 +3138,15 @@ img { max-width: 100%; }
   text-decoration: none; border-radius: 10px; background: rgba(255,255,255,.04);
 }
 @media (min-width: 861px) { .panneau-menu-tel { display: none !important; } }
+
+/* Page Conseils : par ou commencer */
+.bloc-conseil { background: rgba(255,255,255,.03); border: 1px solid rgba(199,158,78,.35); border-radius: 14px; padding: 1.2rem 1.4rem; margin: 1rem 0; }
+.bloc-conseil h3 { font-family: Cinzel, serif; color: #f3ead2; margin: 0 0 .6rem; }
+.bloc-conseil h3 a { color: inherit; text-decoration: none; }
+.bloc-conseil h4 { color: #e9c979; margin: 1rem 0 .3rem; font-family: Cinzel, serif; }
+.bloc-conseil p, .bloc-conseil li { line-height: 1.75; color: #d8d2c2; }
+.pour-qui { font-style: italic; color: #e9c979 !important; }
+.meta-conseil { color: #e9c979 !important; font-weight: 600; }
+.ordre-parcours a { color: #f3ead2; text-decoration: none; }
+.ordre-parcours a:hover { color: #e9c979; }
+.a-savoir { border-left: 3px solid #c8102e; padding-left: .8rem; }
