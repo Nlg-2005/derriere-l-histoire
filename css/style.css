@@ -3291,3 +3291,10 @@ img { max-width: 100%; }
 }
 .retour-jeux a:hover { transform: translateX(-6px) scale(1.03); background: linear-gradient(120deg, #c8102e, #7f1d1d); box-shadow: 0 18px 42px rgba(0,0,0,.65), 0 0 38px rgba(233,201,121,.45); }
 @media (max-width: 860px) { .retour-jeux a { display: block; text-align: center; padding: 1rem; } }
+
+/* Histoire interactive : bientot */
+.carte-jeu-bientot { opacity: .72; filter: grayscale(.35); cursor: not-allowed; }
+.carte-jeu-bientot:hover { transform: none; box-shadow: 0 20px 48px rgba(0,0,0,.55); }
+.carte-jeu-bientot span { color: #e9c979; }
+.histoire-bientot { text-align: center; padding: 2.4rem 1.6rem; }
+.histoire-bientot h2 { font-family: Cinzel, serif; font-size: clamp(2rem,6vw,3.2rem); color: #e9c979; text-shadow: 0 0 26px rgba(233,201,121,.65); margin: 0 0 1rem; }
