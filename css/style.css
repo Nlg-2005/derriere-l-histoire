@@ -3270,3 +3270,7 @@ img { max-width: 100%; }
 .barre-jeu { padding: 1rem 1.2rem; border-radius: 14px; background: linear-gradient(120deg, rgba(200,16,46,.2), rgba(10,12,18,.85)); border: 1px solid rgba(233,201,121,.55); }
 #etat-jeu { font-weight: 700; text-shadow: 0 0 14px rgba(233,201,121,.55); }
 @media (prefers-reduced-motion: reduce) { #toile-jeu { animation: none; } }
+
+/* Difficultes du jeu d'infiltration */
+.difficultes-jeu { display: inline-flex; gap: .45rem; flex-wrap: wrap; }
+.difficulte-btn.actif { background: linear-gradient(120deg, #c8102e, #7f1d1d); color: #fff; border-color: #e9c979; }

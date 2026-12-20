@@ -27,13 +27,13 @@
       {x:720,y:360,dx:0,dy:2,min:180,max:500},{x:260,y:480,dx:2,dy:0,min:120,max:520},
       {x:470,y:120,dx:0,dy:1.9,min:70,max:230}] }
   ];
-  let niveau = 0, joueur, cible, sortie, gardes, murs, ciblePrise, fini, debutChrono, ombres;
+  let niveau = 0, joueur, cible, sortie, gardes, murs, ciblePrise, fini, debutChrono, ombres, difficulte = 1;
   const touches = {};
   function demarrer(n) {
     niveau = n % niveaux.length;
     const conf = niveaux[niveau];
     murs = conf.murs.map(m => ({x:m[0],y:m[1],w:m[2],h:m[3]}));
-    gardes = conf.gardes.map(g => Object.assign({}, g));
+    gardes = conf.gardes.map(g => { const c = Object.assign({}, g); c.dx *= difficulte; c.dy *= difficulte; return c; });
     joueur = {x:55,y:H-55,r:14};
     cible = {x:L-70,y:70,r:16};
     sortie = {x:L-70,y:H-60,w:56,h:56};
@@ -50,7 +50,7 @@
     if (dansOmbre()) return false;
     const dx = joueur.x-g.x, dy = joueur.y-g.y;
     const dist = Math.hypot(dx,dy);
-    if (dist > 150) return false;
+    if (dist > 150 * difficulte) return false;
     const angleGarde = Math.atan2(g.dy,g.dx);
     let diff = Math.atan2(dy,dx) - angleGarde;
     while (diff > Math.PI) diff -= 2*Math.PI;
@@ -107,7 +107,7 @@
       const a = Math.atan2(g.dy,g.dx);
       ctx.fillStyle = "rgba(250,204,21,.20)";
       ctx.beginPath(); ctx.moveTo(g.x,g.y);
-      ctx.arc(g.x,g.y,150,a-0.55,a+0.55); ctx.closePath(); ctx.fill();
+      ctx.arc(g.x,g.y,150*difficulte,a-0.55,a+0.55); ctx.closePath(); ctx.fill();
       ctx.fillStyle = "#e9c979"; ctx.beginPath(); ctx.arc(g.x,g.y,14,0,7); ctx.fill();
       ctx.fillStyle = "#111"; ctx.font = "bold 14px Montserrat"; ctx.textAlign="center"; ctx.fillText("G", g.x, g.y+5);
     });
@@ -131,6 +131,13 @@
     b.addEventListener("pointerleave", function () { touches[dir] = false; });
   });
   document.getElementById("recommencer-jeu").addEventListener("click", function () { demarrer(niveau); });
+  document.querySelectorAll(".difficulte-btn").forEach(function (b) {
+    b.addEventListener("click", function () {
+      difficulte = Number(b.dataset.niveau);
+      document.querySelectorAll(".difficulte-btn").forEach(x => x.classList.toggle("actif", x === b));
+      demarrer(niveau);
+    });
+  });
   demarrer(0);
   maj();
 })();

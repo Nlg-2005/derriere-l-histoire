@@ -6,7 +6,7 @@
     <title>Jeu d'Infiltration — Derrière l'Histoire</title>
     <link rel="icon" type="image/svg+xml" href="../images/favicon.svg?v=3">
     <meta name="theme-color" content="#050608">
-    <link rel="stylesheet" href="../css/style.css?v=62">
+    <link rel="stylesheet" href="../css/style.css?v=63">
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
@@ -33,6 +33,11 @@
             <div class="barre-jeu">
                 <span id="niveau-jeu">Niveau 1</span>
                 <span id="etat-jeu">Atteins la cible rouge.</span>
+                <span class="difficultes-jeu">
+                    <button type="button" class="filtre-btn difficulte-btn" data-niveau="0.7">Facile</button>
+                    <button type="button" class="filtre-btn difficulte-btn actif" data-niveau="1">Normal</button>
+                    <button type="button" class="filtre-btn difficulte-btn" data-niveau="1.35">Difficile</button>
+                </span>
                 <button type="button" id="recommencer-jeu" class="filtre-btn">Recommencer</button>
             </div>
             <canvas id="toile-jeu" width="900" height="560" aria-label="Jeu d'infiltration Assassin's Creed"></canvas>
@@ -43,7 +48,7 @@
         </section>
     </main>
     <footer class="pied-page"><p>Projet de fan, non affilié à Ubisoft.</p></footer>
-    <script src="../js/jeu-infiltration.js?v=3"></script>
+    <script src="../js/jeu-infiltration.js?v=4"></script>
     <script src="../js/effets-globaux.js?v=7"></script>
 </body>
 </html>
