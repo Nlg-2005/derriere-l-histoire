@@ -3306,3 +3306,6 @@ img { max-width: 100%; }
 .journal-strategie { max-height: 320px; overflow-y: auto; }
 .journal-strategie p { border-bottom: 1px solid rgba(233,201,121,.16); padding-bottom: .45rem; }
 button:disabled { opacity: .45; cursor: not-allowed; }
+
+.carte-strategie { background: rgba(8,12,22,.9); border: 1px solid rgba(233,201,121,.5); border-radius: 16px; padding: 1rem; box-shadow: 0 18px 44px rgba(0,0,0,.55); }
+.carte-strategie svg { width: 100%; height: auto; display: block; border-radius: 12px; }
