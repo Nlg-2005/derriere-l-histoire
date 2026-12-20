@@ -27,7 +27,7 @@
       {x:720,y:360,dx:0,dy:2,min:180,max:500},{x:260,y:480,dx:2,dy:0,min:120,max:520},
       {x:470,y:120,dx:0,dy:1.9,min:70,max:230}] }
   ];
-  let niveau = 0, joueur, cible, sortie, gardes, murs, ciblePrise, fini, debutChrono, ombres, difficulte = 1;
+  let niveau = 0, joueur, cible, sortie, gardes, murs, ciblePrise, fini, debutChrono, ombres, difficulte = 1, fragments, alerte, particules;
   const touches = {};
   function demarrer(n) {
     niveau = n % niveaux.length;
@@ -37,9 +37,10 @@
     joueur = {x:55,y:H-55,r:14};
     cible = {x:L-70,y:70,r:16};
     sortie = {x:L-70,y:H-60,w:56,h:56};
-    ciblePrise = false; fini = false; debutChrono = Date.now(); ombres = [{x:90,y:90,w:150,h:110},{x:L-260,y:H-190,w:150,h:110},{x:L/2-80,y:H/2-55,w:160,h:110}];
+    ciblePrise = false; fini = false; debutChrono = Date.now(); alerte = 0; particules = [];
+    fragments = [{x:120,y:120,pris:false},{x:L/2,y:90,pris:false},{x:L-140,y:H/2,pris:false}]; ombres = [{x:90,y:90,w:150,h:110},{x:L-260,y:H-190,w:150,h:110},{x:L/2-80,y:H/2-55,w:160,h:110}];
     niveauTexte.textContent = "Niveau " + (niveau + 1) + " / " + niveaux.length;
-    etat.textContent = "Atteins la cible rouge.";
+    etat.textContent = "Ramasse les 3 fragments dorés, puis atteins la cible rouge. Maj pour courir.";
   }
   function collision(x,y,r) {
     if (x < r || y < r || x > L-r || y > H-r) return true;
@@ -59,11 +60,13 @@
   }
   function maj() {
     if (!fini) {
+      const vitesse = touches.sprint ? 5.6 : 3.4;
       let vx = 0, vy = 0;
-      if (touches.gauche) vx -= 3.4;
-      if (touches.droite) vx += 3.4;
-      if (touches.haut) vy -= 3.4;
-      if (touches.bas) vy += 3.4;
+      if (touches.gauche) vx -= vitesse;
+      if (touches.droite) vx += vitesse;
+      if (touches.haut) vy -= vitesse;
+      if (touches.bas) vy += vitesse;
+      if ((vx || vy) && Math.random() < 0.5) particules.push({x:joueur.x,y:joueur.y,vie:22});
       if (!collision(joueur.x+vx, joueur.y, joueur.r)) joueur.x += vx;
       if (!collision(joueur.x, joueur.y+vy, joueur.r)) joueur.y += vy;
       gardes.forEach(function (g) {
@@ -71,10 +74,22 @@
         if (g.dx && (g.x < g.min || g.x > g.max)) g.dx *= -1;
         if (g.dy && (g.y < g.min || g.y > g.max)) g.dy *= -1;
       });
+      fragments.forEach(function (f) {
+        if (!f.pris && Math.hypot(joueur.x-f.x, joueur.y-f.y) < joueur.r+13) {
+          f.pris = true;
+          const reste = fragments.filter(x => !x.pris).length;
+          etat.textContent = reste ? "Fragment ramassé. Encore " + reste + "." : "Tous les fragments. Atteins la cible rouge.";
+        }
+      });
       if (gardes.some(vu)) {
+        alerte = Math.min(100, alerte + (touches.sprint ? 3.2 : 2.1) * difficulte);
+      } else {
+        alerte = Math.max(0, alerte - 1.1);
+      }
+      if (alerte >= 100) {
         fini = true;
         etat.textContent = "Repéré ! Appuie sur Recommencer.";
-      } else if (!ciblePrise && Math.hypot(joueur.x-cible.x, joueur.y-cible.y) < joueur.r+cible.r) {
+      } else if (!ciblePrise && fragments.every(f => f.pris) && Math.hypot(joueur.x-cible.x, joueur.y-cible.y) < joueur.r+cible.r) {
         ciblePrise = true;
         etat.textContent = "Cible atteinte. Rejoins la sortie verte.";
       } else if (ciblePrise && joueur.x > sortie.x-sortie.w/2 && joueur.x < sortie.x+sortie.w/2
@@ -96,6 +111,15 @@
     ctx.fillStyle = "rgba(2,4,10,.82)"; ombres.forEach(o => ctx.fillRect(o.x,o.y,o.w,o.h)); ctx.strokeStyle = "rgba(56,189,248,.5)"; ombres.forEach(o => ctx.strokeRect(o.x,o.y,o.w,o.h)); ctx.fillStyle = "rgba(56,189,248,.75)"; ctx.font = "bold 13px Montserrat"; ctx.textAlign = "left"; ctx.fillText("OMBRE", ombres[0].x+8, ombres[0].y+20);
     ctx.fillStyle = "#1c2436";
     murs.forEach(m => { ctx.fillRect(m.x,m.y,m.w,m.h); ctx.strokeStyle="#c79e4e"; ctx.strokeRect(m.x,m.y,m.w,m.h); });
+    particules = particules.filter(pt => --pt.vie > 0);
+    particules.forEach(function (pt) { ctx.fillStyle = "rgba(233,201,121,"+(pt.vie/28)+")"; ctx.beginPath(); ctx.arc(pt.x,pt.y,4,0,7); ctx.fill(); });
+    fragments.forEach(function (f) {
+      if (f.pris) return;
+      const pulse = 11 + Math.sin(Date.now()/220)*3;
+      ctx.fillStyle = "#e9c979"; ctx.beginPath(); ctx.arc(f.x,f.y,pulse,0,7); ctx.fill();
+      ctx.strokeStyle = "#fff"; ctx.lineWidth = 2; ctx.stroke();
+      ctx.fillStyle = "#111"; ctx.font = "bold 13px Montserrat"; ctx.textAlign = "center"; ctx.fillText("◆", f.x, f.y+5);
+    });
     ctx.fillStyle = ciblePrise ? "rgba(34,197,94,.35)" : "rgba(34,197,94,.12)";
     ctx.fillRect(sortie.x-sortie.w/2, sortie.y-sortie.h/2, sortie.w, sortie.h);
     ctx.strokeStyle = "#22c55e"; ctx.strokeRect(sortie.x-sortie.w/2, sortie.y-sortie.h/2, sortie.w, sortie.h);
@@ -114,8 +138,14 @@
     ctx.fillStyle = dansOmbre() ? "#64748b" : "#f3ead2"; ctx.beginPath(); ctx.arc(joueur.x,joueur.y,joueur.r,0,7); ctx.fill();
     ctx.strokeStyle = "#c8102e"; ctx.lineWidth = 3; ctx.stroke();
     ctx.fillStyle = "#c8102e"; ctx.font = "bold 15px Montserrat"; ctx.textAlign="center"; ctx.fillText("A", joueur.x, joueur.y+5);
+    ctx.fillStyle = "rgba(6,8,13,.8)"; ctx.fillRect(18,14,230,22);
+    ctx.fillStyle = alerte > 65 ? "#ef4444" : alerte > 30 ? "#f97316" : "#e9c979";
+    ctx.fillRect(20,16,226*alerte/100,18);
+    ctx.strokeStyle = "rgba(233,201,121,.8)"; ctx.strokeRect(18,14,230,22);
+    ctx.fillStyle = "#fff"; ctx.font = "bold 12px Montserrat"; ctx.textAlign = "left";
+    ctx.fillText("ALERTE " + Math.round(alerte) + "%", 26, 29);
   }
-  const correspondance = {ArrowUp:"haut",KeyW:"haut",ArrowDown:"bas",KeyS:"bas",ArrowLeft:"gauche",KeyA:"gauche",ArrowRight:"droite",KeyD:"droite"}; // clavier AZERTY : ZQSD
+  const correspondance = {ArrowUp:"haut",KeyW:"haut",ArrowDown:"bas",KeyS:"bas",ArrowLeft:"gauche",KeyA:"gauche",ArrowRight:"droite",KeyD:"droite",ShiftLeft:"sprint",ShiftRight:"sprint"}; // clavier AZERTY : ZQSD
   window.addEventListener("keydown", function (e) {
     const dir = correspondance[e.code] || correspondance[e.key];
     if (dir) { touches[dir] = true; e.preventDefault(); }
