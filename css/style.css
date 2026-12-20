@@ -3094,3 +3094,6 @@ p { line-height: 1.75; }
 input.champ-recherche, input[type="search"] {
   border-radius: 14px !important;
 }
+
+/* Le menu du haut ne suit pas la lecture, ordinateur et telephone */
+.topbar, header.topbar { position: static !important; }
