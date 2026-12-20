@@ -27,7 +27,7 @@
       {x:720,y:360,dx:0,dy:2,min:180,max:500},{x:260,y:480,dx:2,dy:0,min:120,max:520},
       {x:470,y:120,dx:0,dy:1.9,min:70,max:230}] }
   ];
-  let niveau = 0, joueur, cible, sortie, gardes, murs, ciblePrise, fini, debutChrono, ombres, difficulte = 1, fragments, alerte, particules;
+  let niveau = 0, joueur, cible, sortie, gardes, murs, ciblePrise, fini, debutChrono, ombres, difficulte = 1, fragments, alerte, particules, animationFin = null;
   const touches = {};
   function demarrer(n) {
     niveau = n % niveaux.length;
@@ -37,7 +37,7 @@
     joueur = {x:55,y:H-55,r:14,angle:-Math.PI/2,pas:0};
     cible = {x:L-70,y:70,r:16};
     sortie = {x:L-70,y:H-60,w:56,h:56};
-    ciblePrise = false; fini = false; debutChrono = Date.now(); alerte = 0; particules = [];
+    ciblePrise = false; fini = false; debutChrono = Date.now(); alerte = 0; particules = []; animationFin = null;
     fragments = [{x:120,y:120,pris:false},{x:L/2,y:90,pris:false},{x:L-140,y:H/2,pris:false}]; ombres = [{x:90,y:90,w:150,h:110},{x:L-260,y:H-190,w:150,h:110},{x:L/2-80,y:H/2-55,w:160,h:110}];
     niveauTexte.textContent = "Niveau " + (niveau + 1) + " / " + niveaux.length;
     etat.textContent = "Ramasse les 3 fragments dorés, puis atteins la cible rouge. Maj pour courir.";
@@ -89,6 +89,7 @@
       }
       if (alerte >= 100) {
         fini = true;
+        animationFin = { type: "echec", debut: Date.now(), eclats: Array.from({length:60}, function(){ return {x:joueur.x,y:joueur.y,vx:(Math.random()-.5)*9,vy:(Math.random()-.5)*9}; }) };
         etat.textContent = "Repéré ! Appuie sur Recommencer.";
       } else if (!ciblePrise && fragments.every(f => f.pris) && Math.hypot(joueur.x-cible.x, joueur.y-cible.y) < joueur.r+cible.r) {
         ciblePrise = true;
@@ -96,6 +97,8 @@
       } else if (ciblePrise && joueur.x > sortie.x-sortie.w/2 && joueur.x < sortie.x+sortie.w/2
           && joueur.y > sortie.y-sortie.h/2 && joueur.y < sortie.y+sortie.h/2) {
         fini = true;
+        animationFin = { type: niveau === niveaux.length-1 ? "victoire-finale" : "victoire", debut: Date.now(),
+          eclats: Array.from({length: niveau === niveaux.length-1 ? 220 : 110}, function(){ return {x:Math.random()*L,y:-20-Math.random()*180,vx:(Math.random()-.5)*2.4,vy:2+Math.random()*3.4,couleur:["#e9c979","#c8102e","#38bdf8","#22c55e","#f3ead2"][Math.floor(Math.random()*5)]}; }) };
         const secondes = Math.round((Date.now()-debutChrono)/1000);
         etat.textContent = (niveau === niveaux.length-1 ? "Synchronisation complète. Tu es un vrai Assassin." : "Niveau réussi.") + " Temps : " + secondes + " secondes." + (niveau === niveaux.length-1 ? "" : " Niveau suivant dans 2 secondes.");
         setTimeout(function () { demarrer(niveau+1); }, 2000);
@@ -171,6 +174,42 @@
     ctx.fillStyle = "#111827"; ctx.beginPath(); ctx.arc(6,0,7,0,7); ctx.fill();
     ctx.fillStyle = "#e9c979"; ctx.beginPath(); ctx.moveTo(16,0); ctx.lineTo(7,-5); ctx.lineTo(7,5); ctx.closePath(); ctx.fill();
     ctx.restore();
+    if (animationFin) {
+      const ecoule = (Date.now() - animationFin.debut) / 1000;
+      if (animationFin.type === "echec") {
+        ctx.fillStyle = "rgba(153,27,27," + Math.min(.55, ecoule*.8) + ")";
+        ctx.fillRect(0,0,L,H);
+        animationFin.eclats.forEach(function (e) {
+          e.x += e.vx; e.y += e.vy; e.vy += .22;
+          ctx.fillStyle = "rgba(239,68,68,.9)"; ctx.beginPath(); ctx.arc(e.x,e.y,4,0,7); ctx.fill();
+        });
+        ctx.save(); ctx.translate(L/2,H/2); ctx.scale(1+Math.min(.25,ecoule*.3),1+Math.min(.25,ecoule*.3));
+        ctx.fillStyle = "#fff"; ctx.font = "800 54px Cinzel, serif"; ctx.textAlign = "center";
+        ctx.shadowColor = "#ef4444"; ctx.shadowBlur = 34;
+        ctx.fillText("REPÉRÉ", 0, 0); ctx.restore();
+      } else {
+        const finale = animationFin.type === "victoire-finale";
+        ctx.fillStyle = finale ? "rgba(20,16,4,.45)" : "rgba(4,20,10,.35)";
+        ctx.fillRect(0,0,L,H);
+        animationFin.eclats.forEach(function (e) {
+          e.x += e.vx + Math.sin(Date.now()/240 + e.y)*1.1; e.y += e.vy;
+          if (e.y > H+16) { e.y = -16; e.x = Math.random()*L; }
+          ctx.save(); ctx.translate(e.x,e.y); ctx.rotate(Date.now()/300 + e.x);
+          ctx.fillStyle = e.couleur; ctx.fillRect(-5,-3,10,6); ctx.restore();
+        });
+        const rayon = 60 + Math.sin(Date.now()/260)*14;
+        const halo = ctx.createRadialGradient(L/2,H/2,4,L/2,H/2,rayon*3.2);
+        halo.addColorStop(0,"rgba(233,201,121,.65)"); halo.addColorStop(1,"rgba(233,201,121,0)");
+        ctx.fillStyle = halo; ctx.beginPath(); ctx.arc(L/2,H/2,rayon*3.2,0,7); ctx.fill();
+        ctx.save(); ctx.translate(L/2,H/2); ctx.scale(1+Math.min(.3,ecoule*.35),1+Math.min(.3,ecoule*.35));
+        ctx.fillStyle = "#fff"; ctx.font = "800 " + (finale ? 46 : 52) + "px Cinzel, serif"; ctx.textAlign = "center";
+        ctx.shadowColor = "#e9c979"; ctx.shadowBlur = 36;
+        ctx.fillText(finale ? "SYNCHRONISATION COMPLÈTE" : "NIVEAU RÉUSSI", 0, 0);
+        ctx.font = "700 22px Montserrat"; ctx.shadowBlur = 16;
+        ctx.fillText(finale ? "Tu es un vrai Assassin" : "La Confrérie est fière de toi", 0, 42);
+        ctx.restore();
+      }
+    }
     ctx.strokeStyle = "rgba(148,197,255,.28)"; ctx.lineWidth = 1;
     for (let i=0;i<55;i++){ const rx=(i*173 + Date.now()/7)%L, ry=(i*97 + Date.now()/3.2)%H; ctx.beginPath(); ctx.moveTo(rx,ry); ctx.lineTo(rx-4,ry+11); ctx.stroke(); }
     ctx.fillStyle = "rgba(6,8,13,.8)"; ctx.fillRect(18,14,230,22);
