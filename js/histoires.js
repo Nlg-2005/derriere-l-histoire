@@ -1492,6 +1492,7 @@ const compteurJeux = document.getElementById("compteur-jeux");
 
 let filtreActif = "tous";
 let triActif = "sortie";
+let typeActif = "tous";
 // Année de début de l'histoire de chaque jeu, pour le tri historique.
 const ANNEES_HISTORIQUES = { "odyssey": -431, "origins": -49, "mirage": 861, "valhalla": 873,
   "ac1": 1191, "ac2": 1476, "brotherhood": 1499, "revelations": 1511,
@@ -1509,9 +1510,10 @@ function mettreAJourAffichageJeux() {
 
     const listeFiltree = histoires.filter((jeu) => {
         const correspondCategorie = filtreActif === "tous" || jeu.categorie === filtreActif;
+        const correspondType = typeActif === "tous" || jeu.type === typeActif;
         const texteComplet = sansAccents(`${jeu.titre} ${jeu.heros} ${jeu.epoque} ${jeu.factionEnnemie} ${jeu.relique} ${jeu.anneeSortie} ${jeu.citation} ${jeu.antagonistes} ${jeu.personnagesEtLieux.map(x => x.nom).join(" ")}`);
         const correspondRecherche = !rechercheNettoyee || texteComplet.includes(rechercheNettoyee);
-        return correspondCategorie && correspondRecherche;
+        return correspondCategorie && correspondType && correspondRecherche;
     });
 
     if (triActif === "historique") {
@@ -1564,11 +1566,20 @@ if (grilleJeux) {
         });
     });
 
-    document.querySelectorAll(".tri-btn").forEach((btn) => {
+    document.querySelectorAll(".tri-btn[data-tri]").forEach((btn) => {
         btn.addEventListener("click", () => {
-            document.querySelectorAll(".tri-btn").forEach(b => b.classList.remove("actif"));
+            document.querySelectorAll(".tri-btn[data-tri]").forEach(b => b.classList.remove("actif"));
             btn.classList.add("actif");
             triActif = btn.dataset.tri;
+            mettreAJourAffichageJeux();
+        });
+    });
+
+    document.querySelectorAll(".type-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+            document.querySelectorAll(".type-btn").forEach(b => b.classList.remove("actif"));
+            btn.classList.add("actif");
+            typeActif = btn.dataset.type;
             mettreAJourAffichageJeux();
         });
     });
