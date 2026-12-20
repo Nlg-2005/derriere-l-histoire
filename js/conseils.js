@@ -31,10 +31,10 @@ zone.innerHTML = html;
 (function () {
   const gauche = document.createElement("div");
   gauche.className = "cote-anime cote-gauche";
-  gauche.innerHTML = "<span>◆</span><span>◆</span><span>◆</span><span>◆</span><span>◆</span>";
+  gauche.innerHTML = "<img src=\"../images/favicon.svg?v=3\" alt=\"\">".repeat(5);
   const droite = document.createElement("div");
   droite.className = "cote-anime cote-droite";
-  droite.innerHTML = "<span>◆</span><span>◆</span><span>◆</span><span>◆</span><span>◆</span>";
+  droite.innerHTML = "<img src=\"../images/favicon.svg?v=3\" alt=\"\">".repeat(5);
   document.body.appendChild(gauche);
   document.body.appendChild(droite);
   const blocs = document.querySelectorAll(".bloc-conseil");

@@ -3211,3 +3211,16 @@ img { max-width: 100%; }
   .cote-anime span { animation: none; }
   .bloc-cache { opacity: 1; transform: none; }
 }
+
+/* Logos Assassin's Creed flottants sur les cotes */
+.cote-anime img {
+  width: 34px; height: 34px; opacity: .8;
+  filter: drop-shadow(0 0 10px rgba(233,201,121,.75)) drop-shadow(0 0 18px rgba(200,16,46,.5));
+  animation: cote-flotte 4.5s ease-in-out infinite;
+}
+.cote-anime img:nth-child(2) { animation-delay: .7s; }
+.cote-anime img:nth-child(3) { animation-delay: 1.4s; }
+.cote-anime img:nth-child(4) { animation-delay: 2.1s; }
+.cote-anime img:nth-child(5) { animation-delay: 2.8s; }
+@media (max-width: 860px) { .cote-anime img { width: 24px; height: 24px; } }
+@media (prefers-reduced-motion: reduce) { .cote-anime img { animation: none; } }
