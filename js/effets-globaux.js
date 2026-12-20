@@ -70,6 +70,8 @@
     barreHaut.appendChild(boutonMenu);
     boutonMenu.addEventListener("click", function () {
       const ouvert = menu.classList.toggle("menu-ouvert");
+      menu.style.display = ouvert ? "flex" : "";
+      menu.style.flexDirection = ouvert ? "column" : "";
       boutonMenu.classList.toggle("croix", ouvert);
       boutonMenu.setAttribute("aria-label", ouvert ? "Fermer le menu" : "Ouvrir le menu");
     });
