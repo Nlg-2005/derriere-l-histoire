@@ -68,10 +68,14 @@
     boutonMenu.setAttribute("aria-label", "Ouvrir le menu");
     boutonMenu.innerHTML = "<span></span><span></span><span></span>";
     barreHaut.appendChild(boutonMenu);
+    const panneau = document.createElement("nav");
+    panneau.className = "panneau-menu-tel";
+    panneau.innerHTML = menu.innerHTML;
+    panneau.style.display = "none";
+    barreHaut.after(panneau);
     boutonMenu.addEventListener("click", function () {
-      const ouvert = menu.classList.toggle("menu-ouvert");
-      menu.style.display = ouvert ? "flex" : "";
-      menu.style.flexDirection = ouvert ? "column" : "";
+      const ouvert = panneau.style.display !== "flex";
+      panneau.style.display = ouvert ? "flex" : "none";
       boutonMenu.classList.toggle("croix", ouvert);
       boutonMenu.setAttribute("aria-label", ouvert ? "Fermer le menu" : "Ouvrir le menu");
     });

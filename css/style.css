@@ -3125,3 +3125,16 @@ img { max-width: 100%; }
   .hero-inner, .conteneur { max-width: 100%; box-sizing: border-box; }
   .embleme-hero { max-width: 72vw; height: auto; }
 }
+
+/* Panneau menu telephone, sous la barre du haut */
+.panneau-menu-tel {
+  flex-direction: column; gap: .3rem;
+  padding: .8rem 1rem 1rem; background: rgba(6,8,13,.98);
+  border-bottom: 2px solid rgba(199,158,78,.55);
+}
+.panneau-menu-tel a {
+  display: block; padding: .9rem 1rem; font-size: 1.1rem;
+  font-family: Cinzel, serif; font-weight: 700; color: #f3ead2;
+  text-decoration: none; border-radius: 10px; background: rgba(255,255,255,.04);
+}
+@media (min-width: 861px) { .panneau-menu-tel { display: none !important; } }
