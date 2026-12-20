@@ -3007,3 +3007,71 @@ input.champ-recherche {
 }
 .tri-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(0,0,0,.5), 0 0 18px rgba(199,158,78,.35); }
 .tri-btn.actif { background: linear-gradient(135deg, #c8102e, #7f1d1d); color: #fff; border-color: #ff5b74; }
+
+/* ===== Passe accroche : boutons et couleurs qui attirent sans repousser ===== */
+:root {
+  --rouge-confrerie: #d61c3c;
+  --or-ancien: #d9b45b;
+  --encre: #e8e4d8;
+}
+body { color: var(--encre); }
+.btn-rouge, .fiche-perso-nav button, .btn-retour-carte {
+  background: linear-gradient(135deg, #e01e3c, #8f1226);
+  border: 1px solid rgba(255, 120, 140, .65);
+  box-shadow: 0 10px 28px rgba(200, 16, 46, .38), inset 0 1px 0 rgba(255,255,255,.22);
+  transition: transform .25s ease, box-shadow .25s ease, filter .25s ease;
+}
+.btn-rouge:hover, .fiche-perso-nav button:hover, .btn-retour-carte:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.08);
+  box-shadow: 0 14px 36px rgba(200, 16, 46, .52), 0 0 24px rgba(224, 30, 60, .35);
+}
+.btn-contour {
+  border: 1.5px solid rgba(217, 180, 91, .75);
+  color: #f0d48a;
+  background: rgba(217, 180, 91, .06);
+  transition: transform .25s ease, box-shadow .25s ease, background .25s ease;
+}
+.btn-contour:hover {
+  transform: translateY(-2px);
+  background: rgba(217, 180, 91, .14);
+  box-shadow: 0 12px 30px rgba(0,0,0,.5), 0 0 22px rgba(217,180,91,.35);
+}
+.filtre-btn, .filtre-camp, .tri-btn, .filtre-ere {
+  transition: transform .22s ease, box-shadow .22s ease, background .22s ease, color .22s ease, border-color .22s ease;
+}
+.filtre-btn:hover, .filtre-ere:hover {
+  transform: translateY(-2px);
+  border-color: rgba(240, 212, 138, .9);
+  box-shadow: 0 10px 26px rgba(0,0,0,.5), 0 0 18px rgba(217,180,91,.3);
+}
+.filtre-btn.actif, .filtre-ere.actif {
+  background: linear-gradient(135deg, #e01e3c, #8f1226);
+  color: #fff; border-color: rgba(255,120,140,.7);
+  box-shadow: 0 10px 26px rgba(200,16,46,.42);
+}
+.nav-links a {
+  position: relative; color: #d8d2c2; text-decoration: none;
+  font-family: Cinzel, serif; font-weight: 700; letter-spacing: .04em;
+  padding: .45rem .2rem; transition: color .25s ease, text-shadow .25s ease;
+}
+.nav-links a::after {
+  content: ""; position: absolute; left: 0; right: 100%; bottom: 0; height: 2px;
+  background: linear-gradient(90deg, #e01e3c, #d9b45b);
+  transition: right .32s ease;
+}
+.nav-links a:hover, .nav-links a[aria-current="page"] {
+  color: #fff; text-shadow: 0 0 16px rgba(217,180,91,.55);
+}
+.nav-links a:hover::after, .nav-links a[aria-current="page"]::after { right: 0; }
+.bouton-jeu {
+  transition: transform .35s ease, box-shadow .35s ease;
+}
+.bouton-jeu:hover {
+  box-shadow: 0 22px 48px rgba(0,0,0,.62), 0 0 30px var(--btn-accent, rgba(217,180,91,.4));
+}
+h1, h2 { text-wrap: balance; }
+p { line-height: 1.75; }
+@media (prefers-reduced-motion: reduce) {
+  .btn-rouge, .btn-contour, .filtre-btn, .tri-btn, .nav-links a::after { transition: none; }
+}
