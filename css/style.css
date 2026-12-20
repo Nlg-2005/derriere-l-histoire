@@ -2991,3 +2991,19 @@ input.champ-recherche {
   .barre-outils input[type="search"], .barre-recherche-frise input[type="search"],
   input.champ-recherche { height: 54px !important; min-height: 54px !important; max-height: 54px !important; }
 }
+
+/* Barre de tri des jeux */
+.tri-jeux {
+  display: flex; flex-wrap: wrap; gap: .6rem; align-items: center;
+  justify-content: center; margin: 1.1rem auto 0;
+}
+.tri-label { font-family: Cinzel, serif; font-weight: 700; color: #e9c979; letter-spacing: .08em; }
+.tri-btn {
+  font-family: Cinzel, serif; font-weight: 700; letter-spacing: .03em;
+  color: #e9c979; background: rgba(10,12,18,.72);
+  border: 1px solid rgba(199,158,78,.45); border-radius: 999px;
+  padding: .55rem 1.1rem; cursor: pointer;
+  transition: transform .25s ease, box-shadow .25s ease, background .25s ease, color .25s ease;
+}
+.tri-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(0,0,0,.5), 0 0 18px rgba(199,158,78,.35); }
+.tri-btn.actif { background: linear-gradient(135deg, #c8102e, #7f1d1d); color: #fff; border-color: #ff5b74; }

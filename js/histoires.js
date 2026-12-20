@@ -1491,6 +1491,13 @@ const champRecherche = document.getElementById("recherche-jeu");
 const compteurJeux = document.getElementById("compteur-jeux");
 
 let filtreActif = "tous";
+let triActif = "sortie";
+// Année de début de l'histoire de chaque jeu, pour le tri historique.
+const ANNEES_HISTORIQUES = { "odyssey": -431, "origins": -49, "mirage": 861, "valhalla": 873,
+  "ac1": 1191, "ac2": 1476, "brotherhood": 1499, "revelations": 1511,
+  "chronicles-china": 1526, "shadows": 1579, "black-flag": 1715, "freedom-cry": 1735,
+  "rogue": 1752, "ac3": 1754, "liberation": 1765, "unity": 1789, "syndicate": 1868,
+  "chronicles-india": 1841, "chronicles-russia": 1918 };
 let termeRecherche = "";
 
 function mettreAJourAffichageJeux() {
@@ -1506,6 +1513,14 @@ function mettreAJourAffichageJeux() {
         const correspondRecherche = !rechercheNettoyee || texteComplet.includes(rechercheNettoyee);
         return correspondCategorie && correspondRecherche;
     });
+
+    if (triActif === "historique") {
+        listeFiltree.sort((a, b) => (ANNEES_HISTORIQUES[a.id] || 0) - (ANNEES_HISTORIQUES[b.id] || 0));
+    } else if (triActif === "titre") {
+        listeFiltree.sort((a, b) => a.titre.localeCompare(b.titre, "fr"));
+    } else {
+        listeFiltree.sort((a, b) => a.anneeSortie - b.anneeSortie);
+    }
 
     if (compteurJeux) {
         compteurJeux.textContent = `${listeFiltree.length} / ${histoires.length} opus affichés`;
@@ -1545,6 +1560,15 @@ if (grilleJeux) {
             boutonsFiltres.forEach(b => b.classList.remove("actif"));
             btn.classList.add("actif");
             filtreActif = btn.dataset.filtre;
+            mettreAJourAffichageJeux();
+        });
+    });
+
+    document.querySelectorAll(".tri-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+            document.querySelectorAll(".tri-btn").forEach(b => b.classList.remove("actif"));
+            btn.classList.add("actif");
+            triActif = btn.dataset.tri;
             mettreAJourAffichageJeux();
         });
     });
