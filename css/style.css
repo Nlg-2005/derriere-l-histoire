@@ -3088,3 +3088,9 @@ p { line-height: 1.75; }
 .ligne-choix .filtres-rapides, .ligne-choix .tri-jeux {
   display: flex; flex-wrap: wrap; gap: .6rem; justify-content: center; margin: 0;
 }
+
+/* Barre de recherche normale : rectangle aux coins doux, pas ovale */
+.barre-outils input[type="search"], .barre-recherche-frise input[type="search"],
+input.champ-recherche, input[type="search"] {
+  border-radius: 14px !important;
+}
