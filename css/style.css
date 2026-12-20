@@ -3224,3 +3224,15 @@ img { max-width: 100%; }
 .cote-anime img:nth-child(5) { animation-delay: 2.8s; }
 @media (max-width: 860px) { .cote-anime img { width: 24px; height: 24px; } }
 @media (prefers-reduced-motion: reduce) { .cote-anime img { animation: none; } }
+
+/* Logos AC colores : vert, bleu, jaune, orange, rouge */
+.cote-anime img:nth-child(1) { filter: hue-rotate(95deg) saturate(2.2) drop-shadow(0 0 12px rgba(34,197,94,.85)); }
+.cote-anime img:nth-child(2) { filter: hue-rotate(195deg) saturate(2.2) drop-shadow(0 0 12px rgba(56,189,248,.85)); }
+.cote-anime img:nth-child(3) { filter: hue-rotate(48deg) saturate(2.4) brightness(1.15) drop-shadow(0 0 12px rgba(250,204,21,.85)); }
+.cote-anime img:nth-child(4) { filter: hue-rotate(24deg) saturate(2.6) drop-shadow(0 0 12px rgba(249,115,22,.85)); }
+.cote-anime img:nth-child(5) { filter: hue-rotate(-18deg) saturate(2.8) drop-shadow(0 0 12px rgba(239,68,68,.9)); }
+.cote-droite img:nth-child(1) { filter: hue-rotate(-18deg) saturate(2.8) drop-shadow(0 0 12px rgba(239,68,68,.9)); }
+.cote-droite img:nth-child(2) { filter: hue-rotate(24deg) saturate(2.6) drop-shadow(0 0 12px rgba(249,115,22,.85)); }
+.cote-droite img:nth-child(3) { filter: hue-rotate(48deg) saturate(2.4) brightness(1.15) drop-shadow(0 0 12px rgba(250,204,21,.85)); }
+.cote-droite img:nth-child(4) { filter: hue-rotate(195deg) saturate(2.2) drop-shadow(0 0 12px rgba(56,189,248,.85)); }
+.cote-droite img:nth-child(5) { filter: hue-rotate(95deg) saturate(2.2) drop-shadow(0 0 12px rgba(34,197,94,.85)); }
