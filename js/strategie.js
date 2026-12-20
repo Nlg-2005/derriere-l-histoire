@@ -135,7 +135,7 @@
       + '<div class="carte-strategie"><svg viewBox="0 0 1000 500" role="img" aria-label="Carte du monde">'
       + '<rect width="1000" height="500" fill="#0a1424"/>'
       + (typeof CONTINENTS !== "undefined" ? CONTINENTS.map(function (poly) {
-          return '<polygon points="' + poly + '" fill="#1e3a2f" stroke="rgba(233,201,121,.45)" stroke-width="1"/>';
+          return '<path d="' + poly + '" fill="#1e3a2f" stroke="rgba(233,201,121,.55)" stroke-width="1"/>';
         }).join("") : "")
       + villesMonde.map(function (l) {
           const alerte = etat.missions.find(m => m.ville[0] === l[0]);
