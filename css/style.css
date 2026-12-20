@@ -3075,3 +3075,16 @@ p { line-height: 1.75; }
 @media (prefers-reduced-motion: reduce) {
   .btn-rouge, .btn-contour, .filtre-btn, .tri-btn, .nav-links a::after { transition: none; }
 }
+
+/* Panneau de choix unique : époque + tri */
+.panneau-choix {
+  max-width: 980px; margin: 1.2rem auto 0; padding: 1rem 1.2rem;
+  background: rgba(13, 17, 26, .72); backdrop-filter: blur(12px);
+  border: 1px solid rgba(199, 158, 78, .3); border-radius: 18px;
+  box-shadow: 0 18px 44px rgba(0,0,0,.5);
+  display: flex; flex-direction: column; gap: .9rem;
+}
+.ligne-choix { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; justify-content: center; }
+.ligne-choix .filtres-rapides, .ligne-choix .tri-jeux {
+  display: flex; flex-wrap: wrap; gap: .6rem; justify-content: center; margin: 0;
+}

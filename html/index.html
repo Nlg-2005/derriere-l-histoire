@@ -6,7 +6,7 @@
     <title>Derrière l'Histoire — Les 19 Jeux d'Assassin's Creed</title>
     <link rel="icon" type="image/svg+xml" href="../images/favicon.svg?v=3">
     <meta name="theme-color" content="#050608">
-    <link rel="stylesheet" href="../css/style.css?v=46">
+    <link rel="stylesheet" href="../css/style.css?v=47">
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
@@ -94,22 +94,28 @@
                     <span id="compteur-jeux" class="compteur-jeux">19 / 19 opus affichés</span>
                 </div>
 
-                <div class="filtres-rapides" id="filtres-epoques">
-                    <button class="filtre-btn actif" data-filtre="tous">Tous (19)</button>
-                    <button class="filtre-btn" data-filtre="antiquite">Antiquité & Vikings</button>
-                    <button class="filtre-btn" data-filtre="croisades-renaissance">Croisades & Renaissance</button>
-                    <button class="filtre-btn" data-filtre="ameriques-europe">Amériques & Europe</button>
-                    <button class="filtre-btn" data-filtre="japon">Japon Féodal</button>
-                    <button class="filtre-btn" data-filtre="chronicles">Chronicles</button>
+                <div class="panneau-choix">
+                    <div class="ligne-choix">
+                        <span class="tri-label">Époque :</span>
+                        <div class="filtres-rapides" id="filtres-epoques">
+                            <button class="filtre-btn actif" data-filtre="tous">Tous (19)</button>
+                            <button class="filtre-btn" data-filtre="antiquite">Antiquité & Vikings</button>
+                            <button class="filtre-btn" data-filtre="croisades-renaissance">Croisades & Renaissance</button>
+                            <button class="filtre-btn" data-filtre="ameriques-europe">Amériques & Europe</button>
+                            <button class="filtre-btn" data-filtre="japon">Japon Féodal</button>
+                            <button class="filtre-btn" data-filtre="chronicles">Chronicles</button>
+                        </div>
+                    </div>
+                    <div class="ligne-choix">
+                        <span class="tri-label">Trier :</span>
+                        <div class="tri-jeux" role="group" aria-label="Trier les jeux">
+                            <button type="button" class="tri-btn actif" data-tri="sortie">Année de sortie</button>
+                            <button type="button" class="tri-btn" data-tri="historique">Chronologie historique</button>
+                            <button type="button" class="tri-btn" data-tri="titre">Titre A → Z</button>
+                        </div>
+                    </div>
                 </div>
             </div>
-
-            <div class="tri-jeux" role="group" aria-label="Trier les jeux">
-                    <span class="tri-label">Trier :</span>
-                    <button type="button" class="tri-btn actif" data-tri="sortie">Année de sortie</button>
-                    <button type="button" class="tri-btn" data-tri="historique">Chronologie historique</button>
-                    <button type="button" class="tri-btn" data-tri="titre">Titre A → Z</button>
-                </div>
 
             <div id="grille-14-jeux" class="grille-14"></div>
         </section>
