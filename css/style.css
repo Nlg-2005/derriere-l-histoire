@@ -3150,3 +3150,31 @@ img { max-width: 100%; }
 .ordre-parcours a { color: #f3ead2; text-decoration: none; }
 .ordre-parcours a:hover { color: #e9c979; }
 .a-savoir { border-left: 3px solid #c8102e; padding-left: .8rem; }
+
+/* Page Conseils : CSS pousse et animations */
+.bloc-conseil {
+  position: relative; overflow: hidden;
+  background: linear-gradient(160deg, rgba(255,255,255,.05), rgba(10,12,18,.65));
+  box-shadow: 0 18px 44px rgba(0,0,0,.5);
+  transition: transform .35s ease, box-shadow .35s ease, border-color .35s ease;
+  animation: conseil-apparition .8s ease both;
+}
+.bloc-conseil:nth-of-type(2n) { animation-delay: .08s; }
+.bloc-conseil:nth-of-type(3n) { animation-delay: .16s; }
+.bloc-conseil::before {
+  content: ""; position: absolute; top: 0; left: -60%; width: 45%; height: 100%;
+  background: linear-gradient(105deg, transparent, rgba(233,201,121,.16), transparent);
+  transform: skewX(-18deg); transition: left .8s ease; pointer-events: none;
+}
+.bloc-conseil:hover { transform: translateY(-5px); border-color: rgba(233,201,121,.8); box-shadow: 0 26px 56px rgba(0,0,0,.65), 0 0 34px rgba(200,16,46,.22); }
+.bloc-conseil:hover::before { left: 120%; }
+.bloc-conseil h3 { transition: text-shadow .3s ease, letter-spacing .3s ease; }
+.bloc-conseil:hover h3 { text-shadow: 0 0 18px rgba(233,201,121,.75); letter-spacing: .02em; }
+.bloc-conseil h4::after { content: ""; display: block; width: 54px; height: 2px; margin-top: 4px; background: linear-gradient(90deg, #c8102e, #e9c979, transparent); transition: width .45s ease; }
+.bloc-conseil:hover h4::after { width: 130px; }
+.ordre-parcours a { display: inline-block; padding: .28rem .6rem; margin: .18rem .1rem; border: 1px solid rgba(199,158,78,.45); border-radius: 999px; background: rgba(6,8,13,.7); transition: transform .25s ease, background .25s ease, color .25s ease; }
+.ordre-parcours a:hover { transform: translateY(-2px) scale(1.04); background: linear-gradient(120deg, #c8102e, #7f1d1d); color: #fff; }
+.meta-conseil { display: inline-block; padding: .3rem .8rem; border-radius: 999px; background: rgba(200,16,46,.16); border: 1px solid rgba(200,16,46,.5); }
+.a-savoir { background: rgba(200,16,46,.08); border-radius: 0 10px 10px 0; padding: .6rem .9rem; }
+@keyframes conseil-apparition { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .bloc-conseil { animation: none; transition: none; } .bloc-conseil::before { display: none; } }
