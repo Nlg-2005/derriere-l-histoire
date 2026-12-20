@@ -50,10 +50,30 @@
 
   ];
   const villesMonde = [
-    ["Jérusalem",66,48],["Damas",70,42],["Constantinople",59,38],["Florence",50,36],["Venise",53,32],["Rome",50,42],
-    ["Paris",47,30],["Londres",46,26],["Bagdad",68,40],["Le Caire",60,44],["Alexandrie",60,38],["Athènes",56,40],
-    ["Kyoto",86,42],["Osaka",85,44],["Moscou",62,20],["Boston",28,28],["New York",27,31],["La Havane",22,38],
-    ["Nassau",24,36],["Kingston",23,42],["Amritsar",73,42],["Macao",82,46],["Jorvik",45,21],["Ravensthorpe",45,24]
+    ["Jérusalem",598,162],
+    ["Damas",601,157],
+    ["Constantinople",581,136],
+    ["Florence",531,128],
+    ["Venise",534,124],
+    ["Rome",535,134],
+    ["Paris",507,114],
+    ["Londres",500,107],
+    ["Bagdad",623,157],
+    ["Le Caire",587,167],
+    ["Alexandrie",583,163],
+    ["Athènes",566,145],
+    ["Kyoto",877,153],
+    ["Osaka",876,154],
+    ["Moscou",605,95],
+    ["Boston",303,132],
+    ["New York",294,137],
+    ["La Havane",271,186],
+    ["Nassau",285,180],
+    ["Kingston",287,200],
+    ["Amritsar",708,162],
+    ["Macao",815,188],
+    ["Jorvik",497,100],
+    ["Ravensthorpe",497,104]
   ];
   const typesAlerte = [
     ["Complot templier", "Un complot templier se prépare"],
@@ -112,19 +132,19 @@
     let html = "<div class='barre-jeu'><span id='niveau-jeu'>" + esc(e.nom) + " — " + esc(e.ville) + " " + esc(e.annee) + "</span>"
       + "<span>Tour " + etat.tour + " · Or " + etat.or + " · Renseignement " + etat.renseignement + " · Notoriété " + etat.notoriete + "%</span></div>";
     html += "<h2>Carte du monde — alertes de complots templiers</h2>"
-      + "<div class='carte-strategie'><svg viewBox='0 0 100 62' role='img' aria-label='Carte du monde'>"
-      + "<rect width='100' height='62' fill='#0a1424'/>"
-      + "<path d='M8 18 Q22 8 34 16 Q40 26 32 38 Q26 50 18 44 Q8 34 8 18Z' fill='#1e3a2f'/>"
-      + "<path d='M42 14 Q58 6 74 14 Q88 20 86 34 Q80 50 64 52 Q48 48 44 34 Q40 22 42 14Z' fill='#243b2e'/>"
-      + "<path d='M78 44 Q90 42 94 50 Q88 58 80 54Z' fill='#1e3a2f'/>"
+      + '<div class="carte-strategie"><svg viewBox="0 0 1000 500" role="img" aria-label="Carte du monde">'
+      + '<rect width="1000" height="500" fill="#0a1424"/>'
+      + (typeof CONTINENTS !== "undefined" ? CONTINENTS.map(function (poly) {
+          return '<polygon points="' + poly + '" fill="#1e3a2f" stroke="rgba(233,201,121,.45)" stroke-width="1"/>';
+        }).join("") : "")
       + villesMonde.map(function (l) {
           const alerte = etat.missions.find(m => m.ville[0] === l[0]);
           const enMission = etat.assassins.some(a => a.mission && a.mission.ville[0] === l[0]);
-          return "<circle cx='"+l[1]+"' cy='"+l[2]+"' r='"+(alerte ? 2.4 : 1.1)+"' fill='"+(alerte ? "#c8102e" : enMission ? "#e9c979" : "rgba(243,234,210,.55)")+"' stroke='#e9c979' stroke-width='.45'>"
-            + (alerte ? "<animate attributeName='r' values='1.8;3.1;1.8' dur='1.4s' repeatCount='indefinite'/>" : "") + "</circle>"
-            + (alerte ? "<text x='"+l[1]+"' y='"+(l[2]-3.8)+"' fill='#fff' font-size='3.2' text-anchor='middle' font-weight='800'>"+esc(l[0])+" !</text>" : "");
+          return "<circle cx='"+l[1]+"' cy='"+l[2]+"' r='"+(alerte ? 11 : 5)+"' fill='"+(alerte ? "#c8102e" : enMission ? "#e9c979" : "rgba(243,234,210,.6)")+"' stroke='#e9c979' stroke-width='2'>"
+            + (alerte ? "<animate attributeName='r' values='8;14;8' dur='1.4s' repeatCount='indefinite'/>" : "") + "</circle>"
+            + (alerte ? "<text x='"+l[1]+"' y='"+(l[2]-18)+"' fill='#fff' font-size='21' text-anchor='middle' font-weight='800' stroke='#000' stroke-width='4' paint-order='stroke'>"+esc(l[0])+" !</text>" : "");
         }).join("")
-      + "</svg><p>Point rouge qui pulse : alerte de complot templier. Point doré : un de tes Assassins est en mission là-bas. Les alertes apparaissent partout dans le monde, pas forcément dans ton pays.</p></div>";
+      + '</svg><p>Point rouge qui pulse : alerte de complot templier. Point doré : un de tes Assassins est en mission là-bas. Les alertes apparaissent partout dans le monde, pas forcément dans ton pays.</p></div>';
     html += "<h2>Alertes et missions dans le monde</h2><div class='grille-strategie'>";
     if (!etat.missions.length) html += "<article class='bloc-conseil'><p>Aucune alerte pour le moment. Termine le tour, les Templiers ne dorment jamais.</p></article>";
     etat.missions.forEach(function (m) {
