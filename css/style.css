@@ -3113,3 +3113,15 @@ input.champ-recherche, input[type="search"] {
     border-radius: 10px; background: rgba(255,255,255,.03);
   }
 }
+
+/* Telephone : aucun debordement horizontal, menu toujours visible */
+html, body { overflow-x: hidden; max-width: 100%; }
+img { max-width: 100%; }
+@media (max-width: 860px) {
+  .topbar { width: 100%; box-sizing: border-box; }
+  .nav-links.menu-ouvert {
+    left: 0 !important; right: 0 !important; width: 100%; box-sizing: border-box;
+  }
+  .hero-inner, .conteneur { max-width: 100%; box-sizing: border-box; }
+  .embleme-hero { max-width: 72vw; height: auto; }
+}
