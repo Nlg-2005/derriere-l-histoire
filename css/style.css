@@ -3298,3 +3298,11 @@ img { max-width: 100%; }
 .carte-jeu-bientot span { color: #e9c979; }
 .histoire-bientot { text-align: center; padding: 2.4rem 1.6rem; }
 .histoire-bientot h2 { font-family: Cinzel, serif; font-size: clamp(2rem,6vw,3.2rem); color: #e9c979; text-shadow: 0 0 26px rgba(233,201,121,.65); margin: 0 0 1rem; }
+
+/* Strategie de la Confrerie */
+.grille-strategie { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
+.actions-strategie { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: .8rem; }
+.grille-strategie select { width: 100%; margin-top: .35rem; padding: .6rem; border-radius: 10px; background: #0a0c12; color: #f3ead2; border: 1px solid rgba(233,201,121,.55); }
+.journal-strategie { max-height: 320px; overflow-y: auto; }
+.journal-strategie p { border-bottom: 1px solid rgba(233,201,121,.16); padding-bottom: .45rem; }
+button:disabled { opacity: .45; cursor: not-allowed; }
