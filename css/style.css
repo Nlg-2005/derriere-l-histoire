@@ -3236,3 +3236,13 @@ img { max-width: 100%; }
 .cote-droite img:nth-child(3) { filter: hue-rotate(48deg) saturate(2.4) brightness(1.15) drop-shadow(0 0 12px rgba(250,204,21,.85)); }
 .cote-droite img:nth-child(4) { filter: hue-rotate(195deg) saturate(2.2) drop-shadow(0 0 12px rgba(56,189,248,.85)); }
 .cote-droite img:nth-child(5) { filter: hue-rotate(95deg) saturate(2.2) drop-shadow(0 0 12px rgba(34,197,94,.85)); }
+
+/* Onglet Jeu d'infiltration */
+.barre-jeu { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; justify-content: space-between; margin: 1rem 0; }
+#niveau-jeu { font-family: Cinzel, serif; font-weight: 800; color: #e9c979; }
+#etat-jeu { color: #f3ead2; }
+#toile-jeu { width: 100%; max-width: 900px; height: auto; display: block; margin: 0 auto; border: 2px solid rgba(199,158,78,.65); border-radius: 16px; box-shadow: 0 24px 60px rgba(0,0,0,.65), 0 0 34px rgba(200,16,46,.22); background: #070a12; touch-action: none; }
+.pad-jeu { display: none; grid-template-columns: repeat(3, 64px); gap: .5rem; justify-content: center; margin: 1rem auto 0; }
+.pad-jeu button { height: 56px; font-size: 1.5rem; color: #f3ead2; background: linear-gradient(160deg, rgba(200,16,46,.55), rgba(10,12,18,.9)); border: 1px solid rgba(233,201,121,.65); border-radius: 14px; touch-action: none; }
+.pad-jeu button:active { background: #c8102e; transform: scale(.96); }
+@media (max-width: 860px) { .pad-jeu { display: grid; } }
