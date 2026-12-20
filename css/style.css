@@ -3263,3 +3263,10 @@ img { max-width: 100%; }
 .fin-histoire { font-family: Cinzel, serif; color: #e9c979; text-shadow: 0 0 22px rgba(233,201,121,.65); }
 .score-histoire { font-weight: 700; color: #e9c979; }
 .histoire-apparition { animation: conseil-apparition .7s ease both; }
+
+/* Infiltration : CSS pousse */
+#toile-jeu { border-image: linear-gradient(135deg, #c8102e, #e9c979, #38bdf8) 1; animation: toile-respire 5s ease-in-out infinite; }
+@keyframes toile-respire { 0%,100% { box-shadow: 0 24px 60px rgba(0,0,0,.65), 0 0 26px rgba(200,16,46,.22); } 50% { box-shadow: 0 24px 60px rgba(0,0,0,.65), 0 0 52px rgba(233,201,121,.4); } }
+.barre-jeu { padding: 1rem 1.2rem; border-radius: 14px; background: linear-gradient(120deg, rgba(200,16,46,.2), rgba(10,12,18,.85)); border: 1px solid rgba(233,201,121,.55); }
+#etat-jeu { font-weight: 700; text-shadow: 0 0 14px rgba(233,201,121,.55); }
+@media (prefers-reduced-motion: reduce) { #toile-jeu { animation: none; } }

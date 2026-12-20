@@ -15,8 +15,19 @@
     { murs: [[130,150,300,26],[130,150,26,280],[470,80,26,300],[620,300,240,26],[620,300,26,200]], gardes: [
       {x:300,y:330,dx:1.7,dy:0,min:190,max:440},{x:560,y:180,dx:0,dy:1.7,min:90,max:430},
       {x:760,y:140,dx:-1.8,dy:0,min:560,max:830},{x:720,y:470,dx:0,dy:-1.6,min:360,max:510}] }
+,
+    { murs: [[160,60,26,220],[160,380,320,26],[560,140,26,300],[740,60,26,200]], gardes: [
+      {x:360,y:180,dx:1.8,dy:0,min:220,max:520},{x:660,y:470,dx:-1.9,dy:0,min:500,max:830},
+      {x:800,y:330,dx:0,dy:1.8,min:270,max:500},{x:280,y:470,dx:0,dy:-1.7,min:430,max:520}] },
+    { murs: [[120,200,280,26],[120,200,26,260],[500,60,26,260],[500,420,320,26],[700,180,26,240]], gardes: [
+      {x:300,y:120,dx:1.9,dy:0,min:150,max:460},{x:610,y:300,dx:0,dy:1.9,min:120,max:470},
+      {x:790,y:120,dx:-2,dy:0,min:580,max:840},{x:350,y:480,dx:1.8,dy:0,min:180,max:620}] },
+    { murs: [[150,100,26,320],[150,100,300,26],[560,140,26,320],[560,434,300,26],[380,260,26,200]], gardes: [
+      {x:300,y:220,dx:2,dy:0,min:200,max:520},{x:680,y:90,dx:-2.1,dy:0,min:500,max:840},
+      {x:720,y:360,dx:0,dy:2,min:180,max:500},{x:260,y:480,dx:2,dy:0,min:120,max:520},
+      {x:470,y:120,dx:0,dy:1.9,min:70,max:230}] }
   ];
-  let niveau = 0, joueur, cible, sortie, gardes, murs, ciblePrise, fini;
+  let niveau = 0, joueur, cible, sortie, gardes, murs, ciblePrise, fini, debutChrono, ombres;
   const touches = {};
   function demarrer(n) {
     niveau = n % niveaux.length;
@@ -26,7 +37,7 @@
     joueur = {x:55,y:H-55,r:14};
     cible = {x:L-70,y:70,r:16};
     sortie = {x:L-70,y:H-60,w:56,h:56};
-    ciblePrise = false; fini = false;
+    ciblePrise = false; fini = false; debutChrono = Date.now(); ombres = [{x:90,y:90,w:150,h:110},{x:L-260,y:H-190,w:150,h:110},{x:L/2-80,y:H/2-55,w:160,h:110}];
     niveauTexte.textContent = "Niveau " + (niveau + 1) + " / " + niveaux.length;
     etat.textContent = "Atteins la cible rouge.";
   }
@@ -34,7 +45,9 @@
     if (x < r || y < r || x > L-r || y > H-r) return true;
     return murs.some(m => x+r > m.x && x-r < m.x+m.w && y+r > m.y && y-r < m.y+m.h);
   }
+  function dansOmbre() { return ombres.some(o => joueur.x > o.x && joueur.x < o.x+o.w && joueur.y > o.y && joueur.y < o.y+o.h); }
   function vu(g) {
+    if (dansOmbre()) return false;
     const dx = joueur.x-g.x, dy = joueur.y-g.y;
     const dist = Math.hypot(dx,dy);
     if (dist > 150) return false;
@@ -67,9 +80,8 @@
       } else if (ciblePrise && joueur.x > sortie.x-sortie.w/2 && joueur.x < sortie.x+sortie.w/2
           && joueur.y > sortie.y-sortie.h/2 && joueur.y < sortie.y+sortie.h/2) {
         fini = true;
-        etat.textContent = niveau === niveaux.length-1
-          ? "Synchronisation complète. Tu es un vrai Assassin."
-          : "Niveau réussi. Niveau suivant dans 2 secondes.";
+        const secondes = Math.round((Date.now()-debutChrono)/1000);
+        etat.textContent = (niveau === niveaux.length-1 ? "Synchronisation complète. Tu es un vrai Assassin." : "Niveau réussi.") + " Temps : " + secondes + " secondes." + (niveau === niveaux.length-1 ? "" : " Niveau suivant dans 2 secondes.");
         setTimeout(function () { demarrer(niveau+1); }, 2000);
       }
     }
@@ -81,6 +93,7 @@
     ctx.strokeStyle = "rgba(199,158,78,.16)";
     for (let x=0;x<L;x+=45){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke();}
     for (let y=0;y<H;y+=45){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(L,y);ctx.stroke();}
+    ctx.fillStyle = "rgba(2,4,10,.82)"; ombres.forEach(o => ctx.fillRect(o.x,o.y,o.w,o.h)); ctx.strokeStyle = "rgba(56,189,248,.5)"; ombres.forEach(o => ctx.strokeRect(o.x,o.y,o.w,o.h)); ctx.fillStyle = "rgba(56,189,248,.75)"; ctx.font = "bold 13px Montserrat"; ctx.textAlign = "left"; ctx.fillText("OMBRE", ombres[0].x+8, ombres[0].y+20);
     ctx.fillStyle = "#1c2436";
     murs.forEach(m => { ctx.fillRect(m.x,m.y,m.w,m.h); ctx.strokeStyle="#c79e4e"; ctx.strokeRect(m.x,m.y,m.w,m.h); });
     ctx.fillStyle = ciblePrise ? "rgba(34,197,94,.35)" : "rgba(34,197,94,.12)";
@@ -98,7 +111,7 @@
       ctx.fillStyle = "#e9c979"; ctx.beginPath(); ctx.arc(g.x,g.y,14,0,7); ctx.fill();
       ctx.fillStyle = "#111"; ctx.font = "bold 14px Montserrat"; ctx.textAlign="center"; ctx.fillText("G", g.x, g.y+5);
     });
-    ctx.fillStyle = "#f3ead2"; ctx.beginPath(); ctx.arc(joueur.x,joueur.y,joueur.r,0,7); ctx.fill();
+    ctx.fillStyle = dansOmbre() ? "#64748b" : "#f3ead2"; ctx.beginPath(); ctx.arc(joueur.x,joueur.y,joueur.r,0,7); ctx.fill();
     ctx.strokeStyle = "#c8102e"; ctx.lineWidth = 3; ctx.stroke();
     ctx.fillStyle = "#c8102e"; ctx.font = "bold 15px Montserrat"; ctx.textAlign="center"; ctx.fillText("A", joueur.x, joueur.y+5);
   }
