@@ -3097,3 +3097,19 @@ input.champ-recherche, input[type="search"] {
 
 /* Le menu du haut ne suit pas la lecture, ordinateur et telephone */
 .topbar, header.topbar { position: static !important; }
+
+/* Menu telephone : les liens s'affichent sous la barre du haut */
+.topbar { position: relative !important; }
+@media (max-width: 860px) {
+  .nav-links.menu-ouvert {
+    display: flex !important; flex-direction: column; gap: .2rem;
+    position: absolute; top: 100%; left: 0; right: 0; z-index: 90;
+    padding: .8rem 1rem 1rem; background: rgba(6,8,13,.98);
+    border-bottom: 2px solid rgba(199,158,78,.55);
+    box-shadow: 0 24px 44px rgba(0,0,0,.65);
+  }
+  .nav-links.menu-ouvert a {
+    display: block; padding: .85rem 1rem; font-size: 1.08rem;
+    border-radius: 10px; background: rgba(255,255,255,.03);
+  }
+}
