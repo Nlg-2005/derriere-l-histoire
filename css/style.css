@@ -3246,3 +3246,20 @@ img { max-width: 100%; }
 .pad-jeu button { height: 56px; font-size: 1.5rem; color: #f3ead2; background: linear-gradient(160deg, rgba(200,16,46,.55), rgba(10,12,18,.9)); border: 1px solid rgba(233,201,121,.65); border-radius: 14px; touch-action: none; }
 .pad-jeu button:active { background: #c8102e; transform: scale(.96); }
 @media (max-width: 860px) { .pad-jeu { display: grid; } }
+
+/* Espace jeux et histoire interactive */
+.grille-jeux-hub { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.2rem; margin-top: 1.4rem; }
+.carte-jeu-hub { display: block; padding: 1.6rem; border-radius: 16px; text-decoration: none; color: #f3ead2; background: linear-gradient(160deg, rgba(200,16,46,.22), rgba(10,12,18,.85)); border: 1px solid rgba(233,201,121,.55); box-shadow: 0 20px 48px rgba(0,0,0,.55); transition: transform .3s ease, box-shadow .3s ease; }
+.carte-jeu-hub:hover { transform: translateY(-6px) scale(1.02); box-shadow: 0 28px 60px rgba(0,0,0,.7), 0 0 36px rgba(200,16,46,.35); }
+.carte-jeu-hub h2 { font-family: Cinzel, serif; color: #e9c979; margin-top: 0; }
+.carte-jeu-hub span { font-weight: 800; color: #ff5b74; }
+#jauges-histoire { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; margin: 1.2rem 0; }
+.jauge span { font-family: Cinzel, serif; font-weight: 700; color: #e9c979; }
+.jauge-barre { height: 12px; border-radius: 999px; background: rgba(255,255,255,.08); border: 1px solid rgba(233,201,121,.45); overflow: hidden; margin-top: .35rem; }
+.jauge-barre div { height: 100%; background: linear-gradient(90deg, #c8102e, #e9c979); transition: width .6s ease; }
+.choix-histoire { display: flex; flex-direction: column; gap: .8rem; margin-top: 1.4rem; }
+.choix-btn { text-align: left; padding: 1rem 1.2rem; font-size: 1.02rem; color: #f3ead2; background: linear-gradient(120deg, rgba(200,16,46,.28), rgba(10,12,18,.9)); border: 1px solid rgba(233,201,121,.6); border-radius: 12px; cursor: pointer; transition: transform .25s ease, background .25s ease; }
+.choix-btn:hover { transform: translateX(8px); background: linear-gradient(120deg, #c8102e, #7f1d1d); }
+.fin-histoire { font-family: Cinzel, serif; color: #e9c979; text-shadow: 0 0 22px rgba(233,201,121,.65); }
+.score-histoire { font-weight: 700; color: #e9c979; }
+.histoire-apparition { animation: conseil-apparition .7s ease both; }
