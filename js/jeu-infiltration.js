@@ -34,7 +34,7 @@
     const conf = niveaux[niveau];
     murs = conf.murs.map(m => ({x:m[0],y:m[1],w:m[2],h:m[3]}));
     gardes = conf.gardes.map(g => { const c = Object.assign({}, g); c.dx *= difficulte; c.dy *= difficulte; return c; });
-    joueur = {x:55,y:H-55,r:14};
+    joueur = {x:55,y:H-55,r:14,angle:-Math.PI/2,pas:0};
     cible = {x:L-70,y:70,r:16};
     sortie = {x:L-70,y:H-60,w:56,h:56};
     ciblePrise = false; fini = false; debutChrono = Date.now(); alerte = 0; particules = [];
@@ -67,6 +67,7 @@
       if (touches.haut) vy -= vitesse;
       if (touches.bas) vy += vitesse;
       if ((vx || vy) && Math.random() < 0.5) particules.push({x:joueur.x,y:joueur.y,vie:22});
+      if (vx || vy) { joueur.angle = Math.atan2(vy, vx); joueur.pas += touches.sprint ? 0.55 : 0.32; }
       if (!collision(joueur.x+vx, joueur.y, joueur.r)) joueur.x += vx;
       if (!collision(joueur.x, joueur.y+vy, joueur.r)) joueur.y += vy;
       gardes.forEach(function (g) {
@@ -105,12 +106,30 @@
   }
   function dessiner() {
     ctx.fillStyle = "#070a12"; ctx.fillRect(0,0,L,H);
+    ctx.fillStyle = "rgba(255,255,255,.025)";
+    for (let i=0;i<70;i++){ const px=(i*137)%L, py=(i*89)%H; ctx.fillRect(px,py,26,10); }
+    [[70,70],[L-70,70],[70,H-70],[L-70,H-70],[L/2,60]].forEach(function (pos, i) {
+      const flamme = 26 + Math.sin(Date.now()/90 + i*1.7)*7;
+      const halo = ctx.createRadialGradient(pos[0],pos[1],2,pos[0],pos[1],flamme*2.6);
+      halo.addColorStop(0,"rgba(249,115,22,.5)"); halo.addColorStop(1,"rgba(249,115,22,0)");
+      ctx.fillStyle = halo; ctx.beginPath(); ctx.arc(pos[0],pos[1],flamme*2.6,0,7); ctx.fill();
+      ctx.fillStyle = "#f97316"; ctx.beginPath(); ctx.arc(pos[0],pos[1],5,0,7); ctx.fill();
+    });
     ctx.strokeStyle = "rgba(199,158,78,.16)";
     for (let x=0;x<L;x+=45){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke();}
     for (let y=0;y<H;y+=45){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(L,y);ctx.stroke();}
     ctx.fillStyle = "rgba(2,4,10,.82)"; ombres.forEach(o => ctx.fillRect(o.x,o.y,o.w,o.h)); ctx.strokeStyle = "rgba(56,189,248,.5)"; ombres.forEach(o => ctx.strokeRect(o.x,o.y,o.w,o.h)); ctx.fillStyle = "rgba(56,189,248,.75)"; ctx.font = "bold 13px Montserrat"; ctx.textAlign = "left"; ctx.fillText("OMBRE", ombres[0].x+8, ombres[0].y+20);
-    ctx.fillStyle = "#1c2436";
-    murs.forEach(m => { ctx.fillRect(m.x,m.y,m.w,m.h); ctx.strokeStyle="#c79e4e"; ctx.strokeRect(m.x,m.y,m.w,m.h); });
+    murs.forEach(function (m) {
+      ctx.fillStyle = "rgba(0,0,0,.55)"; ctx.fillRect(m.x+7,m.y+9,m.w,m.h);
+      const toit = ctx.createLinearGradient(m.x,m.y,m.x+m.w,m.y+m.h);
+      toit.addColorStop(0,"#3b2f4a"); toit.addColorStop(.5,"#24304a"); toit.addColorStop(1,"#171f33");
+      ctx.fillStyle = toit; ctx.fillRect(m.x,m.y,m.w,m.h);
+      ctx.strokeStyle = "rgba(233,201,121,.75)"; ctx.lineWidth = 2; ctx.strokeRect(m.x,m.y,m.w,m.h);
+      ctx.strokeStyle = "rgba(255,255,255,.13)"; ctx.lineWidth = 1;
+      for (let y=m.y+16;y<m.y+m.h-6;y+=18){ctx.beginPath();ctx.moveTo(m.x+4,y);ctx.lineTo(m.x+m.w-4,y);ctx.stroke();}
+      ctx.fillStyle = "rgba(250,204,21,.85)";
+      for (let y=m.y+12;y<m.y+m.h-10;y+=34){ if ((y*7+m.x)%3) ctx.fillRect(m.x+m.w/2-4,y,8,10); }
+    });
     particules = particules.filter(pt => --pt.vie > 0);
     particules.forEach(function (pt) { ctx.fillStyle = "rgba(233,201,121,"+(pt.vie/28)+")"; ctx.beginPath(); ctx.arc(pt.x,pt.y,4,0,7); ctx.fill(); });
     fragments.forEach(function (f) {
@@ -129,15 +148,31 @@
     }
     gardes.forEach(function (g) {
       const a = Math.atan2(g.dy,g.dx);
-      ctx.fillStyle = "rgba(250,204,21,.20)";
+      const degrade = ctx.createRadialGradient(g.x,g.y,8,g.x,g.y,150*difficulte);
+      degrade.addColorStop(0,"rgba(250,204,21,.42)"); degrade.addColorStop(1,"rgba(250,204,21,.03)");
+      ctx.fillStyle = degrade;
       ctx.beginPath(); ctx.moveTo(g.x,g.y);
       ctx.arc(g.x,g.y,150*difficulte,a-0.55,a+0.55); ctx.closePath(); ctx.fill();
-      ctx.fillStyle = "#e9c979"; ctx.beginPath(); ctx.arc(g.x,g.y,14,0,7); ctx.fill();
+      const bobG = Math.sin(Date.now()/130 + g.x)*2;
+      ctx.fillStyle = "rgba(0,0,0,.5)"; ctx.beginPath(); ctx.ellipse(g.x,g.y+15,15,5,0,0,7); ctx.fill();
+      ctx.fillStyle = "#991b1b"; ctx.beginPath(); ctx.arc(g.x,g.y+bobG,15,0,7); ctx.fill();
+      ctx.strokeStyle = "#e9c979"; ctx.lineWidth = 2; ctx.stroke();
+      ctx.fillStyle = "#e9c979"; ctx.beginPath(); ctx.arc(g.x+Math.cos(a)*9,g.y+bobG+Math.sin(a)*9,6,0,7); ctx.fill();
       ctx.fillStyle = "#111"; ctx.font = "bold 14px Montserrat"; ctx.textAlign="center"; ctx.fillText("G", g.x, g.y+5);
     });
-    ctx.fillStyle = dansOmbre() ? "#64748b" : "#f3ead2"; ctx.beginPath(); ctx.arc(joueur.x,joueur.y,joueur.r,0,7); ctx.fill();
+    const bobJ = Math.sin(joueur.pas)*2.2;
+    ctx.fillStyle = "rgba(0,0,0,.55)"; ctx.beginPath(); ctx.ellipse(joueur.x,joueur.y+16,16,5,0,0,7); ctx.fill();
+    ctx.save(); ctx.translate(joueur.x, joueur.y+bobJ); ctx.rotate(joueur.angle);
+    ctx.fillStyle = dansOmbre() ? "#334155" : "#7f1d1d";
+    ctx.beginPath(); ctx.moveTo(-6,0); ctx.lineTo(-26,-11+Math.sin(joueur.pas)*3); ctx.lineTo(-30,0); ctx.lineTo(-26,11-Math.sin(joueur.pas)*3); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = dansOmbre() ? "#64748b" : "#f3ead2";
+    ctx.beginPath(); ctx.arc(0,0,joueur.r,0,7); ctx.fill();
     ctx.strokeStyle = "#c8102e"; ctx.lineWidth = 3; ctx.stroke();
-    ctx.fillStyle = "#c8102e"; ctx.font = "bold 15px Montserrat"; ctx.textAlign="center"; ctx.fillText("A", joueur.x, joueur.y+5);
+    ctx.fillStyle = "#111827"; ctx.beginPath(); ctx.arc(6,0,7,0,7); ctx.fill();
+    ctx.fillStyle = "#e9c979"; ctx.beginPath(); ctx.moveTo(16,0); ctx.lineTo(7,-5); ctx.lineTo(7,5); ctx.closePath(); ctx.fill();
+    ctx.restore();
+    ctx.strokeStyle = "rgba(148,197,255,.28)"; ctx.lineWidth = 1;
+    for (let i=0;i<55;i++){ const rx=(i*173 + Date.now()/7)%L, ry=(i*97 + Date.now()/3.2)%H; ctx.beginPath(); ctx.moveTo(rx,ry); ctx.lineTo(rx-4,ry+11); ctx.stroke(); }
     ctx.fillStyle = "rgba(6,8,13,.8)"; ctx.fillRect(18,14,230,22);
     ctx.fillStyle = alerte > 65 ? "#ef4444" : alerte > 30 ? "#f97316" : "#e9c979";
     ctx.fillRect(20,16,226*alerte/100,18);
