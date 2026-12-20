@@ -102,13 +102,13 @@
     ctx.strokeStyle = "#c8102e"; ctx.lineWidth = 3; ctx.stroke();
     ctx.fillStyle = "#c8102e"; ctx.font = "bold 15px Montserrat"; ctx.textAlign="center"; ctx.fillText("A", joueur.x, joueur.y+5);
   }
-  const correspondance = {ArrowUp:"haut",z:"haut",ArrowDown:"bas",s:"bas",ArrowLeft:"gauche",q:"gauche",ArrowRight:"droite",d:"droite"};
+  const correspondance = {ArrowUp:"haut",KeyW:"haut",ArrowDown:"bas",KeyS:"bas",ArrowLeft:"gauche",KeyA:"gauche",ArrowRight:"droite",KeyD:"droite"}; // clavier AZERTY : ZQSD
   window.addEventListener("keydown", function (e) {
-    const dir = correspondance[e.key] || correspondance[e.key.toLowerCase()];
+    const dir = correspondance[e.code] || correspondance[e.key];
     if (dir) { touches[dir] = true; e.preventDefault(); }
   });
   window.addEventListener("keyup", function (e) {
-    const dir = correspondance[e.key] || correspondance[e.key.toLowerCase()];
+    const dir = correspondance[e.code] || correspondance[e.key];
     if (dir) touches[dir] = false;
   });
   document.querySelectorAll(".pad-jeu button").forEach(function (b) {
