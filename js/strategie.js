@@ -49,6 +49,20 @@
       lieux:[["Moscou",62,20],["Saint-Pétersbourg",58,16],["Kiev",58,26],["Ekaterinbourg",72,20]] }
 
   ];
+  const villesMonde = [
+    ["Jérusalem",66,48],["Damas",70,42],["Constantinople",59,38],["Florence",50,36],["Venise",53,32],["Rome",50,42],
+    ["Paris",47,30],["Londres",46,26],["Bagdad",68,40],["Le Caire",60,44],["Alexandrie",60,38],["Athènes",56,40],
+    ["Kyoto",86,42],["Osaka",85,44],["Moscou",62,20],["Boston",28,28],["New York",27,31],["La Havane",22,38],
+    ["Nassau",24,36],["Kingston",23,42],["Amritsar",73,42],["Macao",82,46],["Jorvik",45,21],["Ravensthorpe",45,24]
+  ];
+  const typesAlerte = [
+    ["Complot templier", "Un complot templier se prépare"],
+    ["Assassinat à empêcher", "Un allié de la Confrérie va être assassiné"],
+    ["Convoi d'armes", "Un convoi d'armes templier traverse la ville"],
+    ["Espion à éliminer", "Un espion templier vend nos refuges"],
+    ["Trésor à récupérer", "Un trésor de l'Ordre dort dans un coffre"],
+    ["Prisonnier à libérer", "Un Assassin capturé attend son exécution"]
+  ];
   let etat = null;
   function esc(t){return t.replace(/&/g,"&amp;").replace(/</g,"&lt;");}
   function ecranChoix() {
@@ -65,12 +79,23 @@
   function demarrer(epoque) {
     etat = {
       epoque: epoque, tour: 1, or: 60, renseignement: 30, notoriete: 10,
-      assassins: epoque.assassins.map(function (a,i) { return {nom:a[0], combat:a[1], discretion:a[2], etat:"prêt", fatigue:0, niveau:1, xp:0, lieu:i % epoque.lieux.length}; }),
+      assassins: epoque.assassins.concat([["Ombre inventée du bureau",6,7],["Lame silencieuse",7,6]]).map(function (a,i) { return {nom:a[0], combat:a[1], discretion:a[2], etat:"prêt", fatigue:0, niveau:1, xp:0, lieu:i % epoque.lieux.length, mission:null, retour:0}; }),
       cibles: epoque.cibles.map(function (c,i) { return {nom:c[0], puissance:c[1], traque:0, eliminee:false, complot: 20 + i*15}; }),
-      recrues: 0, journal: ["Tu prends le commandement du bureau de " + epoque.ville + ", " + epoque.annee + ". Traque les complots, élimine les cibles, garde la Confrérie dans l'ombre."],
+      recrues: 0, missions: [], compteurMission: 0, journal: ["Tu prends le commandement du bureau de " + epoque.ville + ", " + epoque.annee + ". Traque les complots, élimine les cibles, garde la Confrérie dans l'ombre."],
       fini: false
     };
+    nouvelleAlerte(); nouvelleAlerte();
     afficher();
+  }
+  function nouvelleAlerte() {
+    const ville = villesMonde[Math.floor(Math.random()*villesMonde.length)];
+    const type = typesAlerte[Math.floor(Math.random()*typesAlerte.length)];
+    const niveauRequis = 1 + Math.floor(Math.random()*4);
+    etat.compteurMission += 1;
+    etat.missions.push({ id: etat.compteurMission, ville: ville, type: type[0], texte: type[1],
+      niveauRequis: niveauRequis, duree: 1 + Math.floor(Math.random()*3), recompense: 25 + niveauRequis*20,
+      xp: 25 + niveauRequis*18, expire: etat.tour + 3 + Math.floor(Math.random()*3), assassin: null });
+    etat.journal.push('ALERTE à ' + ville[0] + ' : ' + type[1].toLowerCase() + '. Niveau ' + niveauRequis + ' conseillé, mission de ' + etat.missions[etat.missions.length-1].duree + ' tour(s).');
   }
   function chance(a, c, action) {
     const surPlace = etat.cibles.indexOf(c) % etat.epoque.lieux.length === a.lieu;
@@ -86,20 +111,32 @@
     const e = etat.epoque;
     let html = "<div class='barre-jeu'><span id='niveau-jeu'>" + esc(e.nom) + " — " + esc(e.ville) + " " + esc(e.annee) + "</span>"
       + "<span>Tour " + etat.tour + " · Or " + etat.or + " · Renseignement " + etat.renseignement + " · Notoriété " + etat.notoriete + "%</span></div>";
-    html += "<h2>Carte du monde — envoie tes Assassins sur les lieux</h2>"
+    html += "<h2>Carte du monde — alertes de complots templiers</h2>"
       + "<div class='carte-strategie'><svg viewBox='0 0 100 62' role='img' aria-label='Carte du monde'>"
       + "<rect width='100' height='62' fill='#0a1424'/>"
       + "<path d='M8 18 Q22 8 34 16 Q40 26 32 38 Q26 50 18 44 Q8 34 8 18Z' fill='#1e3a2f'/>"
       + "<path d='M42 14 Q58 6 74 14 Q88 20 86 34 Q80 50 64 52 Q48 48 44 34 Q40 22 42 14Z' fill='#243b2e'/>"
       + "<path d='M78 44 Q90 42 94 50 Q88 58 80 54Z' fill='#1e3a2f'/>"
-      + e.lieux.map(function (l,i) {
-          const presents = etat.assassins.filter(a => a.lieu === i).length;
-          const cibleIci = etat.cibles[i] && !etat.cibles[i].eliminee;
-          return "<circle cx='"+l[1]+"' cy='"+l[2]+"' r='2.6' fill='"+(cibleIci ? "#c8102e" : "#22c55e")+"' stroke='#e9c979' stroke-width='.5'/>"
-            + "<text x='"+l[1]+"' y='"+(l[2]-3.6)+"' fill='#f3ead2' font-size='3.1' text-anchor='middle' font-weight='700'>"+esc(l[0])+"</text>"
-            + "<text x='"+l[1]+"' y='"+(l[2]+6)+"' fill='#e9c979' font-size='2.7' text-anchor='middle'>"+presents+" Assassin"+(presents>1?"s":"")+"</text>";
+      + villesMonde.map(function (l) {
+          const alerte = etat.missions.find(m => m.ville[0] === l[0]);
+          const enMission = etat.assassins.some(a => a.mission && a.mission.ville[0] === l[0]);
+          return "<circle cx='"+l[1]+"' cy='"+l[2]+"' r='"+(alerte ? 2.4 : 1.1)+"' fill='"+(alerte ? "#c8102e" : enMission ? "#e9c979" : "rgba(243,234,210,.55)")+"' stroke='#e9c979' stroke-width='.45'>"
+            + (alerte ? "<animate attributeName='r' values='1.8;3.1;1.8' dur='1.4s' repeatCount='indefinite'/>" : "") + "</circle>"
+            + (alerte ? "<text x='"+l[1]+"' y='"+(l[2]-3.8)+"' fill='#fff' font-size='3.2' text-anchor='middle' font-weight='800'>"+esc(l[0])+" !</text>" : "");
         }).join("")
-      + "</svg><p>Point rouge : une cible templière y prépare son complot. Envoie un Assassin sur le lieu de sa cible pour un bonus de traque et d'assassinat.</p></div>";
+      + "</svg><p>Point rouge qui pulse : alerte de complot templier. Point doré : un de tes Assassins est en mission là-bas. Les alertes apparaissent partout dans le monde, pas forcément dans ton pays.</p></div>";
+    html += "<h2>Alertes et missions dans le monde</h2><div class='grille-strategie'>";
+    if (!etat.missions.length) html += "<article class='bloc-conseil'><p>Aucune alerte pour le moment. Termine le tour, les Templiers ne dorment jamais.</p></article>";
+    etat.missions.forEach(function (m) {
+      html += "<article class='bloc-conseil' style='border-left:4px solid #c8102e'><h3>" + esc(m.type) + " — " + esc(m.ville[0]) + "</h3>"
+        + "<p>" + esc(m.texte) + ".<br>Niveau conseillé : " + m.niveauRequis + " · Durée : " + m.duree + " tour(s)<br>"
+        + "Récompense : " + m.recompense + " pièces d'or · " + m.xp + " XP<br>Expire au tour " + m.expire + "</p>"
+        + "<label>Assassin <select id='mission-assassin-" + m.id + "'>"
+        + etat.assassins.map(function (a,i) { return a.etat === "prêt" ? "<option value='" + i + "'>" + esc(a.nom) + " (niveau " + a.niveau + ")</option>" : ""; }).join("")
+        + "</select></label><div class='actions-strategie'>"
+        + "<button type='button' class='filtre-btn envoyer-mission' data-id='" + m.id + "'" + (etat.fini ? " disabled" : "") + ">Envoyer en mission</button></div></article>";
+    });
+    html += "</div>";
     html += "<p><button type='button' class='btn-rouge' id='recruter-assassin'" + (etat.or < 40 || etat.fini ? " disabled" : "") + ">Recruter un Assassin — 40 pièces d'or</button></p>";
     html += "<h2>Tes Assassins</h2><div class='grille-strategie'>";
     etat.assassins.forEach(function (a,i) {
@@ -139,6 +176,18 @@
         const j = Number(select.value);
         etat.assassins[i].lieu = j % etat.epoque.lieux.length;
         etat.journal.push(etat.assassins[i].nom + " part pour " + etat.epoque.lieux[etat.assassins[i].lieu][0] + ", sur les traces de " + etat.cibles[j].nom + ".");
+        afficher();
+      });
+    });
+    zone.querySelectorAll(".envoyer-mission").forEach(function (b) {
+      b.addEventListener("click", function () {
+        const m = etat.missions.find(x => x.id === Number(b.dataset.id));
+        const select = document.getElementById("mission-assassin-" + m.id);
+        if (!m || !select || select.value === "") return;
+        const a = etat.assassins[Number(select.value)];
+        a.etat = "en mission"; a.mission = m; a.retour = etat.tour + m.duree;
+        etat.missions = etat.missions.filter(x => x.id !== m.id);
+        etat.journal.push(a.nom + " part pour " + m.ville[0] + " : " + m.type.toLowerCase() + ". Retour prévu au tour " + a.retour + ".");
         afficher();
       });
     });
@@ -211,10 +260,36 @@
     etat.or += 10;
     etat.notoriete = Math.max(0, etat.notoriete - 4);
     etat.assassins.forEach(function (a) {
-      if (a.etat === "blessé" && Math.random() < 0.6) { a.etat = "prêt"; etat.journal.push(a.nom + " est guéri et prêt."); }
+      if (a.mission && etat.tour >= a.retour) {
+        const m = a.mission;
+        const chanceMission = 45 + a.niveau*12 + a.combat*2 + a.discretion*2 - m.niveauRequis*16;
+        if (Math.random()*100 < Math.max(10, Math.min(96, chanceMission))) {
+          etat.or += m.recompense;
+          etat.journal.push(a.nom + " réussit la mission à " + m.ville[0] + " et rapporte " + m.recompense + " pièces d'or.");
+          gagnerXp(a, m.xp);
+        } else {
+          a.etat = "blessé"; etat.notoriete += 8;
+          etat.journal.push(a.nom + " échoue à " + m.ville[0] + " et revient blessé. Le complot avance.");
+        }
+        a.mission = null;
+        if (a.etat !== "blessé") a.etat = "prêt";
+      } else if (a.mission) {
+        etat.journal.push(a.nom + " est toujours en mission à " + a.mission.ville[0] + ", retour au tour " + a.retour + ".");
+      } else if (a.etat === "blessé" && Math.random() < 0.6) { a.etat = "prêt"; etat.journal.push(a.nom + " est guéri et prêt."); }
       else if (a.etat !== "blessé") a.etat = "prêt";
       a.fatigue = Math.max(0, a.fatigue - 1);
     });
+    etat.missions = etat.missions.filter(function (m) {
+      if (etat.tour > m.expire) {
+        etat.notoriete += 7;
+        etat.cibles.forEach(c => { if (!c.eliminee) c.complot += 6; });
+        etat.journal.push("Trop tard à " + m.ville[0] + " : le complot templier a réussi, la notoriété monte.");
+        return false;
+      }
+      return true;
+    });
+    nouvelleAlerte();
+    if (Math.random() < 0.55) nouvelleAlerte();
     etat.cibles.forEach(function (c) {
       if (!c.eliminee) c.complot += 7 + c.puissance;
     });
