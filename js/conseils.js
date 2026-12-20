@@ -26,3 +26,24 @@ CONSEILS.parJeu.forEach(function(j){
     + '<p class="a-savoir">À savoir : '+esc(j.aSavoir)+"</p></article>";
 });
 zone.innerHTML = html;
+
+// Animations sur les cotes, adaptees au telephone.
+(function () {
+  const gauche = document.createElement("div");
+  gauche.className = "cote-anime cote-gauche";
+  gauche.innerHTML = "<span>◆</span><span>◆</span><span>◆</span><span>◆</span><span>◆</span>";
+  const droite = document.createElement("div");
+  droite.className = "cote-anime cote-droite";
+  droite.innerHTML = "<span>◆</span><span>◆</span><span>◆</span><span>◆</span><span>◆</span>";
+  document.body.appendChild(gauche);
+  document.body.appendChild(droite);
+  const blocs = document.querySelectorAll(".bloc-conseil");
+  if ("IntersectionObserver" in window) {
+    const obs = new IntersectionObserver(function (entrees) {
+      entrees.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add("bloc-visible"); obs.unobserve(e.target); }
+      });
+    }, { threshold: 0.12 });
+    blocs.forEach(function (b) { b.classList.add("bloc-cache"); obs.observe(b); });
+  }
+})();

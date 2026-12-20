@@ -3178,3 +3178,36 @@ img { max-width: 100%; }
 .a-savoir { background: rgba(200,16,46,.08); border-radius: 0 10px 10px 0; padding: .6rem .9rem; }
 @keyframes conseil-apparition { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .bloc-conseil { animation: none; transition: none; } .bloc-conseil::before { display: none; } }
+
+/* Animations laterales Conseils, adaptees telephone */
+.cote-anime {
+  position: fixed; top: 50%; transform: translateY(-50%); z-index: 5;
+  display: flex; flex-direction: column; gap: 2.2rem; pointer-events: none;
+}
+.cote-gauche { left: 14px; }
+.cote-droite { right: 14px; }
+.cote-anime span {
+  color: #e9c979; font-size: 1.05rem; opacity: .55;
+  text-shadow: 0 0 14px rgba(233,201,121,.8), 0 0 26px rgba(200,16,46,.55);
+  animation: cote-flotte 4.5s ease-in-out infinite;
+}
+.cote-anime span:nth-child(2) { animation-delay: .7s; color: #ff5b74; }
+.cote-anime span:nth-child(3) { animation-delay: 1.4s; }
+.cote-anime span:nth-child(4) { animation-delay: 2.1s; color: #ff5b74; }
+.cote-anime span:nth-child(5) { animation-delay: 2.8s; }
+@keyframes cote-flotte {
+  0%, 100% { transform: translateY(0) rotate(0deg) scale(1); opacity: .45; }
+  50% { transform: translateY(-16px) rotate(45deg) scale(1.25); opacity: 1; }
+}
+.bloc-cache { opacity: 0; transform: translateY(34px); }
+.bloc-visible { opacity: 1; transform: none; transition: opacity .75s ease, transform .75s cubic-bezier(.2,.7,.2,1); }
+@media (max-width: 860px) {
+  .cote-anime { top: auto; bottom: 12px; transform: none; flex-direction: row; gap: 1.4rem; }
+  .cote-gauche { left: 12px; }
+  .cote-droite { right: 12px; }
+  .cote-anime span { font-size: .8rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cote-anime span { animation: none; }
+  .bloc-cache { opacity: 1; transform: none; }
+}
