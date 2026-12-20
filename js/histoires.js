@@ -1152,7 +1152,7 @@ const histoires = [
     {
         "id": "valhalla",
         "num": "12",
-        "categorie": "antiquite",
+        "categorie": "vikings-bagdad",
         "titre": "Assassin's Creed Valhalla (2020)",
         "anneeSortie": "2020",
         "heros": "Eivor Varinsdottir",
@@ -1226,7 +1226,7 @@ const histoires = [
     {
         "id": "mirage",
         "num": "13",
-        "categorie": "antiquite",
+        "categorie": "vikings-bagdad",
         "titre": "Assassin's Creed Mirage (2023)",
         "anneeSortie": "2023",
         "heros": "Basim Ibn Ishaq",
