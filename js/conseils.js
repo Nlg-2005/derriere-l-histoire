@@ -1,26 +1,6 @@
 /*
   Ce fichier contient les parcours, les conseils generaux et les conseils par jeu de la page Conseils.
 */
-/*
-  GUIDE DE LECTURE POUR NICOLAS
-  const  = une boite dont le contenu ne change pas apres sa creation.
-  let    = une boite dont le contenu peut changer pendant que la page vit.
-  function = un bloc d'ordres reutilisable : on l'ecrit une fois, on l'appelle quand on veut.
-  return = la fonction rend un resultat a celui qui l'a appelee.
-  if / else = si la condition est vraie fais ceci, sinon fais cela.
-  forEach = repete la meme action pour chaque element d'une liste.
-  map = transforme chaque element d'une liste en autre chose, souvent en morceau de page.
-  filter = garde seulement les elements qui passent le test.
-  document.getElementById = va chercher dans la page l'element qui porte cet identifiant.
-  addEventListener = ecoute un evenement, par exemple un clic, puis lance une fonction.
-  innerHTML = le contenu HTML a l'interieur d'un element ; le changer redessine cette partie.
-  textContent = le texte simple a l'interieur d'un element.
-  classList = la liste des classes CSS d'un element, pour l'afficher, le cacher ou le colorer.
-  => = une fonction courte, meme role que function mais ecrite en une ligne.
-  === = compare deux valeurs pour savoir si elles sont exactement egales.
-  ! = le contraire : !vrai vaut faux.
-  && = et : les deux conditions doivent etre vraies.  || = ou : une seule suffit.
-*/
 // const = boîte qui ne change pas. JEUX_CONSEILS est un objet {} : pour chaque code de jeu (ex. ac2),
 // il donne le titre affiché et la couleur, utilisés dans les parcours et les conseils par jeu.
 const JEUX_CONSEILS = {"ac1": {"titre": "Assassin's Creed (2007)", "couleur": "#38bdf8"}, "ac2": {"titre": "Assassin's Creed II (2009)", "couleur": "#e5a93c"}, "brotherhood": {"titre": "Assassin's Creed: Brotherhood (2010)", "couleur": "#e11d48"}, "revelations": {"titre": "Assassin's Creed: Revelations (2011)", "couleur": "#f97316"}, "ac3": {"titre": "Assassin's Creed III (2012)", "couleur": "#3b82f6"}, "liberation": {"titre": "Assassin's Creed III: Liberation (2012)", "couleur": "#2f7d4f"}, "black-flag": {"titre": "Assassin's Creed IV: Black Flag (2013)", "couleur": "#14b8a6"}, "freedom-cry": {"titre": "Assassin's Creed IV: Black Flag — Freedom Cry (2013)", "couleur": "#0f766e"}, "rogue": {"titre": "Assassin's Creed Rogue (2014)", "couleur": "#ef4444"}, "unity": {"titre": "Assassin's Creed Unity (2014)", "couleur": "#38bdf8"}, "syndicate": {"titre": "Assassin's Creed Syndicate (2015)", "couleur": "#10b981"}, "chronicles-china": {"titre": "Assassin's Creed Chronicles: China (2015)", "couleur": "#b91c1c"}, "chronicles-india": {"titre": "Assassin's Creed Chronicles: India (2016)", "couleur": "#ea580c"}, "chronicles-russia": {"titre": "Assassin's Creed Chronicles: Russia (2016)", "couleur": "#dc2626"}, "origins": {"titre": "Assassin's Creed Origins (2017)", "couleur": "#f59e0b"}, "odyssey": {"titre": "Assassin's Creed Odyssey (2018)", "couleur": "#0ea5e9"}, "valhalla": {"titre": "Assassin's Creed Valhalla (2020)", "couleur": "#34d399"}, "mirage": {"titre": "Assassin's Creed Mirage (2023)", "couleur": "#fbbf24"}, "shadows": {"titre": "Assassin's Creed Shadows (2025)", "couleur": "#e11d48"}};

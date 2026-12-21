@@ -1,26 +1,6 @@
 /*
   Ce fichier contient les 60 navires, vehicules et montures, avec recherche et filtres.
 */
-/*
-  GUIDE DE LECTURE POUR NICOLAS
-  const  = une boite dont le contenu ne change pas apres sa creation.
-  let    = une boite dont le contenu peut changer pendant que la page vit.
-  function = un bloc d'ordres reutilisable : on l'ecrit une fois, on l'appelle quand on veut.
-  return = la fonction rend un resultat a celui qui l'a appelee.
-  if / else = si la condition est vraie fais ceci, sinon fais cela.
-  forEach = repete la meme action pour chaque element d'une liste.
-  map = transforme chaque element d'une liste en autre chose, souvent en morceau de page.
-  filter = garde seulement les elements qui passent le test.
-  document.getElementById = va chercher dans la page l'element qui porte cet identifiant.
-  addEventListener = ecoute un evenement, par exemple un clic, puis lance une fonction.
-  innerHTML = le contenu HTML a l'interieur d'un element ; le changer redessine cette partie.
-  textContent = le texte simple a l'interieur d'un element.
-  classList = la liste des classes CSS d'un element, pour l'afficher, le cacher ou le colorer.
-  => = une fonction courte, meme role que function mais ecrite en une ligne.
-  === = compare deux valeurs pour savoir si elles sont exactement egales.
-  ! = le contraire : !vrai vaut faux.
-  && = et : les deux conditions doivent etre vraies.  || = ou : une seule suffit.
-*/
 // Page catalogue : recherche sans accents, filtres, fiche au clic.
 // const = boîte qui ne change pas. NOMS_JEUX_CAT est un objet {} : il traduit le code court d'un jeu
 // (ex. black-flag) en vrai nom affiché dans les pastilles de la fiche.
