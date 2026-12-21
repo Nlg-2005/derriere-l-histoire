@@ -4,14 +4,20 @@
   HTML = le squelette de la page : ce qui existe et dans quel ordre.
   <head> = les reglages invisibles : titre de l'onglet, icone, fichier CSS.
   <body> = tout ce que le visiteur voit.
+  <!-- Bloc en-tete : barre du haut avec le nom du site et le menu de navigation. -->
   <header> = le haut de page, ici la barre avec le menu de navigation.
+  <!-- Bloc menu : chaque lien mene a une page du site, la Frise reste en dernier. -->
   <nav> = le menu, chaque <a href="..."> est un lien vers une autre page.
+  <!-- Bloc principal : tout le contenu visible de cette page. -->
   <main> = le contenu principal de la page.
+  <!-- Bloc section : un grand morceau de contenu de la page. -->
   <section> = un grand bloc de contenu. <h1> a <h3> = les titres, du plus grand au plus petit.
   <p> = un paragraphe. <button> = un bouton cliquable. <input> = un champ a remplir, par exemple la recherche.
   class="..." = un nom donne a un element pour que le CSS l'habille.
   id="..." = un nom unique pour que le JavaScript retrouve cet element.
+  <!-- Bloc script : branche le JavaScript qui rend cette page vivante. -->
   <script src="..."> = branche un fichier JavaScript qui rend la page vivante.
+  <!-- Bloc pied de page : mention projet de fan, non affilie a Ubisoft. -->
   <footer> = le bas de page, avec la mention projet de fan.
 -->
 
@@ -61,8 +67,10 @@
          Tout ce menu est du texte fixe écrit ici dans le HTML, aucun JavaScript ne le remplit.
          Sur téléphone, effets-globaux.js transforme ce menu en bouton trois barres, voir les scripts en bas.
     -->
+    <!-- Bloc en-tete : barre du haut avec le nom du site et le menu de navigation. -->
     <header class="topbar">
         <div class="brand">ANIMUS <span>// CONFRÉRIE</span></div>
+        <!-- Bloc menu : chaque lien mene a une page du site, la Frise reste en dernier. -->
         <nav class="nav-links">
             <a href="#devise">La Devise</a>
             <a href="#lore">L'Ombre</a>
@@ -93,6 +101,7 @@
          par le CSS, class btn-rouge et btn-contour, et ils descendent vers les ancres #jeux-14 et #lore.
          Tout ce bloc hero est du texte fixe écrit dans le HTML.
     -->
+    <!-- Bloc section : un grand morceau de contenu de la page. -->
     <section id="devise" class="hero-animus">
         <div class="hero-inner">
             <img class="embleme-hero" src="../images/embleme-hero.svg?v=1" alt="Emblème de la Confrérie des Assassins">
@@ -111,6 +120,7 @@
     <!-- BLOC CONTENU PRINCIPAL
          main class conteneur = tout le contenu principal sous le hero, centré et limité en largeur par le CSS.
     -->
+    <!-- Bloc principal : tout le contenu visible de cette page. -->
     <main class="conteneur">
         <!-- BLOC LORE : DANS L'OMBRE DE L'HISTOIRE
              section id lore = le bloc de texte sur la guerre secrète. id lore est l'ancre du lien L'Ombre du menu.
@@ -122,6 +132,7 @@
              et déplie le texte caché juste au-dessus, sans recharger la page.
              Même principe pour la deuxième carte, Assassins contre Templiers, juste en dessous.
         -->
+        <!-- Bloc section : un grand morceau de contenu de la page. -->
         <section id="lore" class="section-bloc">
             <h2>Dans l'Ombre de l'Histoire</h2>
             <div class="grille-deux">
@@ -136,6 +147,7 @@
                         <p>Leurs symboles racontent cette histoire. L&#x27;aigle, d&#x27;abord, dont ils empruntent les yeux grâce à la vision d&#x27;aigle, ce sens hérité d&#x27;un sang ancien qui distingue l&#x27;ennemi de l&#x27;allié au milieu de la foule. La lame secrète, ensuite, lame cachée dans la manche, qui jaillit au dernier instant : autrefois, elle exigeait le sacrifice d&#x27;un doigt, preuve que l&#x27;Assassin donnait une part de lui-même à la cause. La plume blanche, trempée dans le sang de la cible, prouvait que le contrat était accompli. Et puis le saut de la foi : l&#x27;Assassin s&#x27;élance du haut d&#x27;une tour, bras écartés comme des ailes, et tombe vers un tas de foin en contrebas, confiant sa vie au vide.</p>
                         <p>À travers les siècles, la Confrérie a changé de visage sans changer d&#x27;âme. Née dans l&#x27;Égypte antique sous le nom des Occultes, elle a essaimé en Perse, en Italie, dans les Caraïbes, en Amérique, au Japon, partout où règne la tyrannie. Elle a connu des mentors légendaires, des traîtres, des chutes et des renaissances, car chaque fois qu&#x27;on la croit éteinte, une lame se rallume quelque part. Ses membres ne cherchent ni trône ni fortune : ils protègent le libre arbitre des hommes, même mal utilisé. C&#x27;est leur force et leur malédiction. Tant que quelqu&#x27;un voudra décider à la place des autres, il faudra quelqu&#x27;un, dans l&#x27;ombre, pour l&#x27;en empêcher.</p>
                     </div>
+                    <!-- Bouton cliquable : le JavaScript ecoute le clic et lance une action. -->
                     <button class="btn-lire-suite" type="button">Lire la suite ↓</button>
                 </article>
                 <article class="carte-lore">
@@ -149,6 +161,7 @@
                         <p>À l&#x27;époque moderne, les Templiers ont changé de costume. Ils sont devenus Abstergo Industries, multinationale tentaculaire présente dans la pharmacie, les jeux vidéo et la surveillance, qui influence les gouvernements sans jamais se montrer. Leur arme la plus redoutable s&#x27;appelle l&#x27;Animus : une machine qui lit la mémoire génétique, car le sang des descendants conserve les souvenirs de leurs ancêtres. Grâce à elle, Abstergo fouille le passé pour retrouver les Fragments perdus, revivant la vie d&#x27;Assassins morts depuis des siècles. Les Assassins modernes, traqués et affaiblis, utilisent la même technologie pour les devancer. C&#x27;est ainsi que des hommes ordinaires, comme Desmond Miles ou Layla Hassan, se retrouvent projetés dans la peau de leurs aïeux, au cœur de la guerre.</p>
                         <p>Pourquoi cette guerre ne finit-elle jamais ? Parce qu&#x27;elle ne parle ni de territoire ni d&#x27;or, mais d&#x27;une question que chaque génération repose : faut-il protéger les hommes d&#x27;eux-mêmes, ou les laisser libres de se tromper ? Les Isu eux-mêmes, avant de disparaître dans une catastrophe solaire, ont laissé des messages et des machines qui continuent de manipuler leurs héritiers. Certains, comme Junon ou Loki, ont même trouvé le moyen de traverser le temps pour hanter le présent. Alors les Assassins tombent, les Templiers tombent, les empires s&#x27;effondrent, et pourtant, quelque part, un jeune homme enfile une capuche, une multinationale ouvre un laboratoire, et la partie recommence.</p>
                     </div>
+                    <!-- Bouton cliquable : le JavaScript ecoute le clic et lance une action. -->
                     <button class="btn-lire-suite" type="button">Lire la suite ↓</button>
                 </article>
             </div>
@@ -161,6 +174,7 @@
              h2 = le titre Les 19 Jeux. p class texte-secondaire = la petite phrase d'aide sous le titre.
              Tout cet en-tête est du texte fixe, sauf le compteur et la grille remplis par histoires.js.
         -->
+        <!-- Bloc section : un grand morceau de contenu de la page. -->
         <section id="jeux-14" class="section-bloc">
             <div class="entete-jeux">
                 <div>
@@ -180,6 +194,7 @@
                      la valeur de départ, histoires.js le met à jour à chaque recherche, filtre ou tri.
                 -->
                 <div class="barre-outils">
+                    <!-- Champ de saisie : le visiteur tape ici, par exemple sa recherche. -->
                     <input
                         type="search"
                         id="recherche-jeu"
@@ -205,28 +220,41 @@
                     <div class="ligne-choix">
                         <span class="tri-label">Époque :</span>
                         <div class="filtres-rapides" id="filtres-epoques">
+                            <!-- Bouton cliquable : le JavaScript ecoute le clic et lance une action. -->
                             <button class="filtre-btn actif" data-filtre="tous">Tous (19)</button>
+                            <!-- Bouton cliquable : le JavaScript ecoute le clic et lance une action. -->
                             <button class="filtre-btn" data-filtre="antiquite">Antiquité</button>
+                            <!-- Bouton cliquable : le JavaScript ecoute le clic et lance une action. -->
                             <button class="filtre-btn" data-filtre="vikings-bagdad">Vikings &amp; Bagdad</button>
+                            <!-- Bouton cliquable : le JavaScript ecoute le clic et lance une action. -->
                             <button class="filtre-btn" data-filtre="croisades-renaissance">Croisades & Renaissance</button>
+                            <!-- Bouton cliquable : le JavaScript ecoute le clic et lance une action. -->
                             <button class="filtre-btn" data-filtre="ameriques-europe">Amériques & Europe</button>
+                            <!-- Bouton cliquable : le JavaScript ecoute le clic et lance une action. -->
                             <button class="filtre-btn" data-filtre="japon">Japon Féodal</button>
+                            <!-- Bouton cliquable : le JavaScript ecoute le clic et lance une action. -->
                             <button class="filtre-btn" data-filtre="chronicles">Chronicles</button>
                         </div>
                     </div>
                     <div class="ligne-choix">
                         <span class="tri-label">Type :</span>
                         <div class="tri-jeux" role="group" aria-label="Filtrer par type de jeu">
+                            <!-- Bouton cliquable : le JavaScript ecoute le clic et lance une action. -->
                             <button type="button" class="tri-btn type-btn actif" data-type="tous">Tous les jeux</button>
+                            <!-- Bouton cliquable : le JavaScript ecoute le clic et lance une action. -->
                             <button type="button" class="tri-btn type-btn" data-type="principal">Jeux principaux</button>
+                            <!-- Bouton cliquable : le JavaScript ecoute le clic et lance une action. -->
                             <button type="button" class="tri-btn type-btn" data-type="spin-off">Spin-offs</button>
                         </div>
                     </div>
                     <div class="ligne-choix">
                         <span class="tri-label">Trier :</span>
                         <div class="tri-jeux" role="group" aria-label="Trier les jeux">
+                            <!-- Bouton cliquable : le JavaScript ecoute le clic et lance une action. -->
                             <button type="button" class="tri-btn actif" data-tri="sortie">Année de sortie</button>
+                            <!-- Bouton cliquable : le JavaScript ecoute le clic et lance une action. -->
                             <button type="button" class="tri-btn" data-tri="historique">Chronologie historique</button>
+                            <!-- Bouton cliquable : le JavaScript ecoute le clic et lance une action. -->
                             <button type="button" class="tri-btn" data-tri="titre">Titre A → Z</button>
                         </div>
                     </div>
@@ -248,6 +276,7 @@
              ul = une liste à puces, chaque li = un élément de la liste, ici les trois futurs sites de jeux.
              strong dans chaque li = le nom du jeu en gras, au début de sa ligne.
         -->
+        <!-- Bloc section : un grand morceau de contenu de la page. -->
         <section class="section-bloc">
             <div class="bloc-conseil histoire-bientot">
                 <h2>Les jeux déménagent</h2>
@@ -269,6 +298,7 @@
          Ici le pied de page a deux paragraphes : les citations des deux camps, puis la mention projet de fan.
          span class camp-citation et citation-vivante = des bouts de texte colorés par le CSS dans la ligne.
     -->
+    <!-- Bloc pied de page : mention projet de fan, non affilie a Ubisoft. -->
     <footer class="pied-page">
         <p><span class="camp-citation camp-assassins">Les Assassins :</span> <span class="citation-vivante">« Nous agissons dans l'ombre pour servir la lumière. »</span> — <span class="camp-citation camp-templiers">Les Templiers :</span> <span class="citation-vivante">« Que le Père de la Compréhension nous guide. »</span></p>
         <p>Derrière l'Histoire — Projet de fan, non affilié à Ubisoft. Assassin's Creed est une marque d'Ubisoft.</p>
@@ -285,8 +315,11 @@
             apparition douce au défilement. Il passe après le reste pour travailler sur une page déjà remplie.
          C'est aussi effets-globaux.js qui fait marcher les boutons Lire la suite du bloc lore.
     -->
+    <!-- Bloc script : branche le JavaScript qui rend cette page vivante. -->
     <script src="../js/images-data.js?v=2"></script>
+    <!-- Bloc script : branche le JavaScript qui rend cette page vivante. -->
     <script src="../js/histoires.js?v=15"></script>
+  <!-- Bloc script : branche le JavaScript qui rend cette page vivante. -->
   <script src="../js/effets-globaux.js?v=7"></script>
 </body>
 </html>

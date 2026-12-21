@@ -4,14 +4,20 @@
   HTML = le squelette de la page : ce qui existe et dans quel ordre.
   <head> = les reglages invisibles : titre de l'onglet, icone, fichier CSS.
   <body> = tout ce que le visiteur voit.
+  <!-- Bloc en-tete : barre du haut avec le nom du site et le menu de navigation. -->
   <header> = le haut de page, ici la barre avec le menu de navigation.
+  <!-- Bloc menu : chaque lien mene a une page du site, la Frise reste en dernier. -->
   <nav> = le menu, chaque <a href="..."> est un lien vers une autre page.
+  <!-- Bloc principal : tout le contenu visible de cette page. -->
   <main> = le contenu principal de la page.
+  <!-- Bloc section : un grand morceau de contenu de la page. -->
   <section> = un grand bloc de contenu. <h1> a <h3> = les titres, du plus grand au plus petit.
   <p> = un paragraphe. <button> = un bouton cliquable. <input> = un champ a remplir, par exemple la recherche.
   class="..." = un nom donne a un element pour que le CSS l'habille.
   id="..." = un nom unique pour que le JavaScript retrouve cet element.
+  <!-- Bloc script : branche le JavaScript qui rend cette page vivante. -->
   <script src="..."> = branche un fichier JavaScript qui rend la page vivante.
+  <!-- Bloc pied de page : mention projet de fan, non affilie a Ubisoft. -->
   <footer> = le bas de page, avec la mention projet de fan.
 -->
 
@@ -54,8 +60,10 @@
        Tout ce menu est du texte fixe écrit ici dans le HTML, aucun JavaScript ne le remplit.
        Sur téléphone, effets-globaux.js transforme ce menu en bouton trois barres, voir les scripts en bas.
   -->
+  <!-- Bloc en-tete : barre du haut avec le nom du site et le menu de navigation. -->
   <header class="topbar">
     <a class="brand" href="index.html">ANIMUS // CONFRÉRIE</a>
+<!-- Bloc menu : chaque lien mene a une page du site, la Frise reste en dernier. -->
 <nav class="nav-links">
             <a href="index.html">Accueil</a>
             <a href="index.html#jeux-14">Les 19 Jeux</a>
@@ -77,6 +85,7 @@
        p class intro-factions = le paragraphe d'introduction sous le titre.
        Ces trois lignes sont du texte fixe écrit dans le HTML : pour changer un mot, on le change ici.
   -->
+  <!-- Bloc principal : tout le contenu visible de cette page. -->
   <main class="conteneur">
     <p class="tag-animus">ARCHIVES GÉNÉTIQUES // 240 PERSONNAGES</p>
     <h1 class="titre-factions">Les Visages de la Guerre Secrète</h1>
@@ -92,6 +101,7 @@
          et le met à jour à chaque recherche ou filtre.
     -->
     <div class="barre-recherche-frise">
+      <!-- Champ de saisie : le visiteur tape ici, par exemple sa recherche. -->
       <input type="search" id="recherche-persos" placeholder="Rechercher un personnage, une affiliation, une époque…" aria-label="Rechercher un personnage">
       <p id="compteur-persos" class="compteur-frise"></p>
     </div>
@@ -103,11 +113,17 @@
          class actif sur le bouton Tous = ce filtre est sélectionné au départ, le CSS le colore différemment.
     -->
     <div class="filtres-frise">
+      <!-- Bouton cliquable : le JavaScript ecoute le clic et lance une action. -->
       <button type="button" class="filtre-camp actif" data-camp="tous">Tous</button>
+      <!-- Bouton cliquable : le JavaScript ecoute le clic et lance une action. -->
       <button type="button" class="filtre-camp" data-camp="assassins">Assassins</button>
+      <!-- Bouton cliquable : le JavaScript ecoute le clic et lance une action. -->
       <button type="button" class="filtre-camp" data-camp="templiers">Templiers</button>
+      <!-- Bouton cliquable : le JavaScript ecoute le clic et lance une action. -->
       <button type="button" class="filtre-camp" data-camp="allies">Alliés</button>
+      <!-- Bouton cliquable : le JavaScript ecoute le clic et lance une action. -->
       <button type="button" class="filtre-camp" data-camp="antagonistes">Antagonistes</button>
+      <!-- Bouton cliquable : le JavaScript ecoute le clic et lance une action. -->
       <button type="button" class="filtre-camp" data-camp="isu-present">Isu et présent</button>
     </div>
 
@@ -118,7 +134,9 @@
          au chargement avec les 240 cartes, puis la refiltre selon la recherche et les boutons.
          Si le JavaScript ne charge pas, ces deux zones restent vides : tout vient de personnages.js.
     -->
+    <!-- Bloc section : un grand morceau de contenu de la page. -->
     <section id="fiche-perso" hidden></section>
+    <!-- Bloc section : un grand morceau de contenu de la page. -->
     <section id="grille-persos" class="grille-persos"></section>
   </main>
 
@@ -126,6 +144,7 @@
        footer class pied-page = le pied de page, le petit texte tout en bas de l'écran.
        p = un paragraphe de texte. Ici c'est la mention projet de fan, en texte fixe dans le HTML.
   -->
+  <!-- Bloc pied de page : mention projet de fan, non affilie a Ubisoft. -->
   <footer class="pied-page">
     <p>Projet de fan, non affilié à Ubisoft.</p>
   </footer>
@@ -139,7 +158,9 @@
        2. effets-globaux.js en dernier : les effets de tout le site, menu téléphone, flèche retour en haut,
           apparition douce au défilement. Il passe après le reste pour travailler sur une page déjà remplie.
   -->
+  <!-- Bloc script : branche le JavaScript qui rend cette page vivante. -->
   <script src="../js/personnages.js?v=4"></script>
+  <!-- Bloc script : branche le JavaScript qui rend cette page vivante. -->
   <script src="../js/effets-globaux.js?v=7"></script>
 </body>
 </html>
