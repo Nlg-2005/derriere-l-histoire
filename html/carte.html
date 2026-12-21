@@ -15,7 +15,25 @@
   <footer> = le bas de page, avec la mention projet de fan.
 -->
 
+<!-- CETTE PAGE : LA CARTE DU MONDE
+     Page de la carte du monde interactive : 46 lieux des 19 jeux, zoom, déplacement, clic sur une ville.
+     Le titre, l'introduction et les boutons de zoom sont ici en HTML, mais le dessin de la carte
+     et les points des villes sont créés au chargement par carte.js, branché en bas de page.
+-->
 <html lang="fr">
+    <!-- BLOC HEAD : LES RÉGLAGES INVISIBLES
+         head = les réglages invisibles de la page, rien de ce bloc ne s'affiche dans la page.
+         meta charset UTF-8 = les accents français s'affichent correctement.
+         meta viewport = la page s'adapte à la largeur du téléphone, sans zoom forcé.
+         title = le titre écrit dans l'onglet du navigateur.
+         meta theme-color = la couleur sombre donnée à la barre du navigateur sur téléphone.
+         link rel icon = la petite icône de l'onglet, ici ../images/favicon.svg.
+         link rel stylesheet = branche le fichier CSS qui habille toute la page : couleurs, tailles, positions.
+         Le ../ au début d'un chemin veut dire : remonter d'un dossier, car cette page est dans le dossier html.
+         Le ?v=68 à la fin d'un chemin est un numéro de version : quand il change, le navigateur recharge
+         le fichier au lieu de garder une vieille copie en mémoire. Même principe pour ?v=3, ?v=1, etc.
+         Le dernier link charge les polices d'écriture Cinzel et Montserrat depuis Google Fonts.
+    -->
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -27,6 +45,21 @@
 </head>
 <body>
 
+    <!-- BLOC MENU : LA BARRE DU HAUT
+         header class topbar = la barre du haut, visible sur toutes les pages du site.
+         class = un nom partagé : plusieurs éléments peuvent porter la même class, le CSS les habille pareil.
+         id, qu'on verra plus bas, = un nom unique, pour que le JavaScript retrouve un seul élément précis.
+         div class brand = le nom du site ANIMUS // CONFRÉRIE, en texte fixe. div = une boîte neutre qui regroupe.
+         span = un petit bout de texte dans une ligne, ici pour colorer // CONFRÉRIE autrement.
+         nav class nav-links = le menu. Chaque a href est un lien cliquable vers une autre page du site.
+         href = l'adresse de destination du lien. Exemple : personnages.html ouvre la page Personnages.
+         Un href avec un # comme index.html#jeux-14 ouvre la page d'accueil puis descend jusqu'à
+         la section qui porte id jeux-14. Le # tout seul vise donc un endroit précis, une ancre.
+         aria-current page sur le lien Carte = ce lien est la page où on se trouve déjà.
+         aria sert aux lecteurs d'écran des personnes malvoyantes : ça décrit la page à voix haute.
+         Tout ce menu est du texte fixe écrit ici dans le HTML, aucun JavaScript ne le remplit.
+         Sur téléphone, effets-globaux.js transforme ce menu en bouton trois barres, voir les scripts en bas.
+    -->
     <header class="topbar">
         <div class="brand">ANIMUS <span>// CONFRÉRIE</span></div>
         <nav class="nav-links">
@@ -43,11 +76,27 @@
         </nav>
     </header>
 
+    <!-- BLOC CONTENU PRINCIPAL : TITRE ET INTRODUCTION
+         main class conteneur conteneur-carte = le contenu principal, avec une variante plus large pour la carte.
+         Deux class sur le même élément, séparées par un espace : le CSS applique les deux habillages.
+         section class section-bloc = le grand bloc qui contient toute la carte.
+         p class tag-animus = la petite étiquette au-dessus du titre.
+         h2 = le titre de la section, plus petit qu'un h1. Ici La Carte du Monde.
+         p class intro-factions = le paragraphe qui explique les gestes : zoomer, glisser, cliquer une ville.
+         Ce titre et cette introduction sont du texte fixe écrit dans le HTML.
+    -->
     <main class="conteneur conteneur-carte">
         <section class="section-bloc">
             <p class="tag-animus">SYNCHRONISATION MONDIALE // 46 LIEUX</p>
             <h2 class="titre-factions">La Carte du Monde</h2>
             <p class="intro-factions">Les lieux des 19 jeux, de Jérusalem à Kyoto. Zoome avec les boutons, le pincement, le double-clic ou Ctrl + molette, glisse pour te déplacer, et clique une ville pour la présenter. Les noms apparaissent en zoomant.</p>
+            <!-- BLOC BOUTONS DE ZOOM
+                 div class barre-carte puis controles-carte = les boîtes qui alignent les boutons au-dessus de la carte.
+                 button type button = un bouton cliquable qui ne recharge pas la page.
+                 id zoom-plus, zoom-moins, zoom-centrer, plein-ecran = les noms uniques que carte.js écoute
+                 pour savoir quel bouton a été cliqué et zoomer, dézoomer, recentrer ou passer en plein écran.
+                 aria-label Zoomer sur le bouton + = son nom lu à voix haute, car un simple + ne dit rien à un lecteur d'écran.
+            -->
             <div class="barre-carte">
                 <div class="controles-carte">
                     <button type="button" id="zoom-plus" aria-label="Zoomer">+</button>
@@ -56,6 +105,21 @@
                     <button type="button" id="plein-ecran">Plein écran</button>
                 </div>
             </div>
+            <!-- BLOC CARTE : LE DESSIN SVG ET LE DÉTAIL DU LIEU
+                 div class grille-carte = met côte à côte la carte à gauche et le panneau de détail à droite.
+                 div class cadre-carte = le cadre qui contient le dessin et ses légendes.
+                 svg = un dessin vectoriel dessiné par le code, pas une image. viewBox 0 0 1000 500 = la taille
+                 interne du dessin, 1000 de large sur 500 de haut, qui s'étire ensuite à la taille de l'écran.
+                 role img et aria-label = décrivent ce dessin aux lecteurs d'écran, comme le texte alt d'une image.
+                 g = un groupe dans le dessin. id monde regroupe tout ce qui zoome et se déplace ensemble,
+                 et dedans trois groupes vides ici : continents, trajets et lieux. carte.js les remplit au chargement :
+                 les contours des continents, les lignes de trajet et un point lumineux par lieu.
+                 p id legende-evenement est vide ici : carte.js y écrit la légende de l'événement en cours.
+                 p class legende-fixe = la légende fixe, texte écrit dans le HTML, toujours affichée sous la carte.
+                 aside id detail-lieu = le panneau à côté de la carte, vide au départ. aside = un contenu à part,
+                 à côté du principal. carte.js y écrit la présentation de la ville cliquée.
+                 aria-live polite = quand ce panneau change, le lecteur d'écran le lit à voix haute poliment, sans couper.
+            -->
             <div class="grille-carte">
             <div class="cadre-carte">
                 <svg id="carte-svg" viewBox="0 0 1000 500" role="img" aria-label="Carte du monde des lieux d'Assassin's Creed">
@@ -73,10 +137,25 @@
         </section>
     </main>
 
+    <!-- BLOC PIED DE PAGE
+         footer class pied-page = le pied de page, le petit texte tout en bas de l'écran.
+         p = un paragraphe de texte. Ici c'est la mention projet de fan, en texte fixe dans le HTML.
+    -->
     <footer class="pied-page">
         <p>Projet de fan, non affilié à Ubisoft. Assassin's Creed est une marque d'Ubisoft.</p>
     </footer>
 
+    <!-- BLOC SCRIPTS : LE JAVASCRIPT BRANCHÉ EN BAS DE PAGE
+         script src = branche un fichier JavaScript : src est le chemin du fichier à charger.
+         Les scripts sont en bas de page exprès : le navigateur affiche d'abord le HTML visible,
+         puis charge le JavaScript qui rend la page vivante. L'ordre de chargement compte :
+         1. continents-data.js : seulement les contours des continents, les données du dessin.
+         2. lieux-data.js : seulement les données des 46 lieux, noms, coordonnées, présentations.
+         3. carte.js : la logique, il dessine la carte avec ces données, gère zoom, glisser et clics.
+            Il doit passer après les deux fichiers de données, sinon il ne trouve pas les lieux à dessiner.
+         4. effets-globaux.js en dernier : les effets de tout le site, menu téléphone, flèche retour en haut,
+            apparition douce au défilement. Il passe après le reste pour travailler sur une page déjà remplie.
+    -->
     <script src="../js/continents-data.js?v=1"></script>
     <script src="../js/lieux-data.js?v=3"></script>
     <script src="../js/carte.js?v=9"></script>

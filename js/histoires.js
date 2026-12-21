@@ -21,6 +21,34 @@
   ! = le contraire : !vrai vaut faux.
   && = et : les deux conditions doivent etre vraies.  || = ou : une seule suffit.
 */
+// ============================================================
+// COMMENT LIRE CE FICHIER (en complement du guide ci-dessus)
+// Il sert a DEUX pages, chargees dans cet ordre dans le HTML :
+//   1) js/images-data.js (les illustrations), 2) CE fichier, 3) js/effets-globaux.js.
+//   - html/index.html : l'accueil, avec la grille des 19 cartes de jeux.
+//   - html/jeu.html : la fiche complete d'UN jeu (adresse du type jeu.html?id=ac2).
+// Le fichier a deux grandes parties :
+//   - D'ABORD LES DONNEES : la liste "histoires" (19 fiches) puis "RECITS".
+//   - ENSUITE LA LOGIQUE qui affiche (recherche, filtres, tri, fiche, effets).
+//   La frontiere entre les deux est marquee plus bas par un gros commentaire.
+// [ ] = un tableau (une liste). { } = un objet (une fiche avec des champs nommes).
+// Une fiche de jeu ressemble a ceci (une par jeu, 19 en tout) :
+//   id = identifiant technique, sans accents ni espaces (ex. "ac1", "black-flag").
+//        Il sert dans l'adresse jeu.html?id=... et pour retrouver l'image et le recit.
+//   num = numero affiche ("01", "02"...). categorie = famille pour le filtre de l'accueil.
+//   type = "principal" ou "spin-off" (pour le filtre et le badge SPIN-OFF).
+//   titre, anneeSortie, heros, factionEnnemie, relique, citation, epoque,
+//   antagonistes = les textes affiches sur la carte et dans la fiche.
+//   image = la cle de l'illustration dans IMAGES_JEUX (fichier images-data.js).
+//   couleurPrincipale / couleurSecondaire / couleurGlow = les couleurs du jeu
+//        (codes couleur CSS, ex. "#38bdf8") : bordures, titres, halo lumineux.
+//   presentation, contexte, intrigue, histoirePasse, histoirePresent, enjeux =
+//        des listes [ ] de paragraphes : chaque texte entre guillemets = un paragraphe
+//        d'une section numerotee de la fiche.
+//   personnagesEtLieux = liste de petites fiches { nom, role } (cartes de la section 8).
+//   jeuxLies = liste d'id d'autres jeux, pour les liens "Jeux Lies" en bas de fiche.
+// Pas besoin d'un commentaire par fiche : elles ont toutes exactement la meme forme.
+// ============================================================
 // Les 19 jeux : 14 principaux + 5 spin-offs (Liberation, Freedom Cry, Chronicles).
 const histoires = [
     {
@@ -1385,6 +1413,9 @@ const histoires = [
     }
 ];
 
+// RECITS : un objet { } dont chaque cle est l'id d'un jeu ("ac1", "ac2"...)
+// et dont la valeur est une liste de paragraphes : le recit raconte du jeu,
+// affiche dans la section "4. Le Recit" de la fiche.
 /* Récits racontés des 19 jeux : comme si on revivait chaque jeu, du début à la fin */
 const RECITS = {
     "ac1": [
@@ -1503,34 +1534,61 @@ const RECITS = {
     ]
 };
 
+// ===== A partir d'ici, ce n'est plus des donnees : c'est la logique qui affiche =====
+// forEach = repete pour chaque jeu : on range son recit DANS sa fiche (jeu.recit),
+// pour pouvoir l'afficher facilement plus bas. || [] veut dire : si un jeu n'avait
+// pas de recit, on met une liste vide au lieu de planter.
 histoires.forEach(function (jeu) { jeu.recit = RECITS[jeu.id] || []; });
 
 // ==================================================
 // 1. RECHERCHE, FILTRES, COMPTEUR & 19 CARTES (index.html)
 // ==================================================
+// On va chercher dans la page les elements de l'accueil, par leur id ou leur classe :
+// #grille-14-jeux (la grille des cartes), .filtre-btn (boutons de categorie),
+// #recherche-jeu (le champ de recherche), #compteur-jeux (le texte "X / 19 opus").
+// getElementById cherche par id unique ; querySelectorAll cherche par classe CSS
+// et rend une liste. Sur jeu.html ces elements n'existent pas : les boites vaudront
+// null (rien), et le code plus bas verifie toujours avant de s'en servir.
 const grilleJeux = document.getElementById("grille-14-jeux");
 const boutonsFiltres = document.querySelectorAll(".filtre-btn");
 const champRecherche = document.getElementById("recherche-jeu");
 const compteurJeux = document.getElementById("compteur-jeux");
 
+// L'etat actuel des filtres de l'accueil. let = ces boites CHANGENT quand on clique :
+// filtreActif = categorie choisie, triActif = ordre de tri, typeActif = principal/spin-off.
 let filtreActif = "tous";
 let triActif = "sortie";
 let typeActif = "tous";
+// Petit dictionnaire id du jeu -> annee ou commence son histoire (negatif = avant J.-C.),
+// utilise uniquement pour le tri "historique" (du plus ancien au plus recent).
 // Année de début de l'histoire de chaque jeu, pour le tri historique.
 const ANNEES_HISTORIQUES = { "odyssey": -431, "origins": -49, "mirage": 861, "valhalla": 873,
   "ac1": 1191, "ac2": 1476, "brotherhood": 1499, "revelations": 1511,
   "chronicles-china": 1526, "shadows": 1579, "black-flag": 1715, "freedom-cry": 1735,
   "rogue": 1752, "ac3": 1754, "liberation": 1765, "unity": 1789, "syndicate": 1868,
   "chronicles-india": 1841, "chronicles-russia": 1918 };
+// Le texte tape dans la recherche, mis a jour a chaque lettre (voir plus bas).
 let termeRecherche = "";
 
+// LA fonction centrale de l'accueil : elle recalcule quelles cartes montrer
+// (filtres + recherche + tri) puis redessine la grille #grille-14-jeux.
+// Elle est appelee au chargement, puis a chaque clic de filtre et chaque lettre tapee.
 function mettreAJourAffichageJeux() {
+//    Si on n'est pas sur l'accueil (pas de grille), on s'arrete tout de suite :
+//    return = sortir de la fonction. !grilleJeux veut dire "grilleJeux est vide".
     if (!grilleJeux) return;
     grilleJeux.innerHTML = "";
 
+//    Petite fonction courte (=>) qui enleve les accents et passe en minuscules,
+//    pour que taper "ezio" ou "Ézio" trouve la meme chose.
     const sansAccents = (texte) => texte.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
     const rechercheNettoyee = sansAccents(termeRecherche.trim());
 
+//    filter = garde seulement les jeux qui passent les trois tests :
+//    bonne categorie, bon type, et le texte cherche present quelque part
+//    (titre, heros, epoque, relique, citation, personnages...).
+//    === compare exactement ; || veut dire "ou" ; && veut dire "et".
+//    Les `...${...}` sont des gabarits de texte : on insere des valeurs dans du texte.
     const listeFiltree = histoires.filter((jeu) => {
         const correspondCategorie = filtreActif === "tous" || jeu.categorie === filtreActif;
         const correspondType = typeActif === "tous" || jeu.type === typeActif;
@@ -1539,6 +1597,8 @@ function mettreAJourAffichageJeux() {
         return correspondCategorie && correspondType && correspondRecherche;
     });
 
+//    Le tri de la liste gardee : par annee historique, par titre (A-Z),
+//    ou par annee de sortie (le cas par defaut, else).
     if (triActif === "historique") {
         listeFiltree.sort((a, b) => (ANNEES_HISTORIQUES[a.id] || 0) - (ANNEES_HISTORIQUES[b.id] || 0));
     } else if (triActif === "titre") {
@@ -1547,15 +1607,23 @@ function mettreAJourAffichageJeux() {
         listeFiltree.sort((a, b) => a.anneeSortie - b.anneeSortie);
     }
 
+//    On met a jour le compteur affiche, par exemple "7 / 19 opus affiches".
+//    textContent = on remplace juste le texte de l'element.
     if (compteurJeux) {
         compteurJeux.textContent = `${listeFiltree.length} / ${histoires.length} opus affichés`;
     }
 
+//    Si aucun jeu ne passe les filtres, on affiche un message vide a la place
+//    des cartes, et on s'arrete (return). innerHTML = on remplace le HTML interieur.
     if (listeFiltree.length === 0) {
         grilleJeux.innerHTML = `<div class="message-vide">Aucun jeu ne correspond à votre recherche ou au filtre sélectionné.</div>`;
         return;
     }
 
+//    Pour chaque jeu garde, on fabrique sa carte cliquable : un lien <a> vers
+//    jeu.html?id=..., avec l'illustration en fond (IMAGES_JEUX, charge avant ce fichier),
+//    sa couleur, son numero, son titre et son epoque. appendChild = on ajoute
+//    la carte dans la grille. Le ? : dans le gabarit veut dire "si... alors... sinon".
     listeFiltree.forEach((jeu) => {
         const carteBtn = document.createElement("a");
         carteBtn.href = `jeu.html?id=${jeu.id}`;
@@ -1577,9 +1645,14 @@ function mettreAJourAffichageJeux() {
     });
 }
 
+// Demarrage de l'accueil (seulement si la grille existe, donc sur index.html) :
+// premier affichage, puis on branche les clics.
 if (grilleJeux) {
     mettreAJourAffichageJeux();
 
+//    Clic sur un bouton de categorie (.filtre-btn) : on enleve la classe "actif"
+//    de tous les boutons (classList.remove), on la met sur celui clique (classList.add),
+//    on retient son choix lu dans data-filtre (dataset.filtre), puis on reaffiche.
     boutonsFiltres.forEach((btn) => {
         btn.addEventListener("click", () => {
             boutonsFiltres.forEach(b => b.classList.remove("actif"));
@@ -1589,6 +1662,7 @@ if (grilleJeux) {
         });
     });
 
+//    Meme principe pour les boutons de tri (.tri-btn, choix lu dans data-tri).
     document.querySelectorAll(".tri-btn[data-tri]").forEach((btn) => {
         btn.addEventListener("click", () => {
             document.querySelectorAll(".tri-btn[data-tri]").forEach(b => b.classList.remove("actif"));
@@ -1598,6 +1672,7 @@ if (grilleJeux) {
         });
     });
 
+//    Meme principe pour les boutons principal / spin-off (.type-btn, data-type).
     document.querySelectorAll(".type-btn").forEach((btn) => {
         btn.addEventListener("click", () => {
             document.querySelectorAll(".type-btn").forEach(b => b.classList.remove("actif"));
@@ -1607,6 +1682,8 @@ if (grilleJeux) {
         });
     });
 
+//    A chaque lettre tapee dans #recherche-jeu (evenement "input"), on retient
+//    le texte et on reaffiche la grille. addEventListener = ecouter un evenement.
     if (champRecherche) {
         champRecherche.addEventListener("input", (e) => {
             termeRecherche = e.target.value;
@@ -1618,13 +1695,20 @@ if (grilleJeux) {
 // ==================================================
 // 2. PAGE DÉTAILLÉE + COULEURS DA + DONNÉES D'ARCHIVE (jeu.html)
 // ==================================================
+// On cherche #detail-jeu : il n'existe que sur jeu.html. S'il est absent,
+// tout le bloc suivant est saute (on est sur l'accueil).
 const zoneDetail = document.getElementById("detail-jeu");
 
+// ===== Fiche d'un jeu (jeu.html) : on construit toute la page du jeu demande =====
 if (zoneDetail) {
+//    On lit l'adresse de la page : dans jeu.html?id=ac2, params.get("id") donne "ac2".
     const params = new URLSearchParams(window.location.search);
     const idDemande = params.get("id");
 
+//    On cherche la place du jeu demande dans la liste (findIndex = numero de la
+//    premiere fiche qui correspond). -1 veut dire "pas trouve".
     const indexJeu = histoires.findIndex(j => j.id === idDemande);
+//    Id inconnu : on affiche "Archive introuvable" et un lien de retour.
     if (indexJeu === -1) {
         document.title = "Archive introuvable — Derrière l'Histoire";
         zoneDetail.innerHTML =
@@ -1634,24 +1718,42 @@ if (zoneDetail) {
             '<p>Cette mémoire génétique n\'existe pas dans les archives. Le lien est peut-être mal copié.</p>' +
             '<a class="btn-rouge" href="index.html#jeux-14">Retour aux 19 jeux</a></div>';
     }
+//    Le jeu a afficher : celui demande, ou le premier de la liste par securite.
+//    !== veut dire "different de". La forme "condition ? A : B" = si vrai A, sinon B.
     const jeu = indexJeu !== -1 ? histoires[indexJeu] : histoires[0];
 
+//    On donne a toute la page les couleurs du jeu (variables CSS --accent...) :
+//    bordures, titres et halos prennent la couleur de l'opus.
     document.documentElement.style.setProperty("--accent", jeu.couleurPrincipale);
     document.documentElement.style.setProperty("--accent-secondaire", jeu.couleurSecondaire);
     document.documentElement.style.setProperty("--accent-glow", jeu.couleurGlow);
 
+//    Le titre de l'onglet du navigateur devient le titre du jeu.
     document.title = `${jeu.titre} — Archives de l'Animus`;
 
+//    On compte les mots des sections pour estimer le temps de lecture
+//    (environ 180 mots par minute), affiche dans le badge "Lecture : environ X min".
     const motsFiche = [jeu.presentation, jeu.contexte, jeu.intrigue, jeu.histoirePasse, jeu.histoirePresent, jeu.enjeux]
         .flat().join(" ").split(/\s+/).length;
     const minutesLecture = Math.max(1, Math.round(motsFiche / 180));
+//    On transforme les id de jeuxLies en vraies fiches (map + find), en enlevant
+//    les id introuvables (filter(Boolean) = garde seulement ce qui existe).
     const jeuxLies = jeu.jeuxLies.map(id => histoires.find(j => j.id === id)).filter(Boolean);
 
+//    Le jeu precedent et le jeu suivant dans la liste, pour les boutons
+//    "← jeu precedent / jeu suivant →" en bas de fiche (null = aucun, aux extremites).
     const precedent = indexJeu > 0 ? histoires[indexJeu - 1] : null;
     const suivant = indexJeu < histoires.length - 1 ? histoires[indexJeu + 1] : null;
 
+//    Les couleurs du jeu sont aussi posees sur la zone de la fiche elle-meme.
     zoneDetail.style.setProperty("--accent-jeu", jeu.couleurPrincipale);
     zoneDetail.style.setProperty("--accent-jeu-2", jeu.couleurSecondaire);
+//    LE gros morceau : on ecrit tout le HTML de la fiche d'un coup dans #detail-jeu.
+//    C'est un gabarit `...` : les ${...} inserent les valeurs de la fiche
+//    (titre, heros, image de fond, sections 1 a 8...). Chaque liste de paragraphes
+//    est transformee en <p>...</p> par map(...).join("") : map fabrique un morceau
+//    par paragraphe, join les colle en un seul texte.
+//    Ne pas inserer de commentaire au milieu de ce gabarit : c'est du texte affiche.
     if (indexJeu !== -1) zoneDetail.innerHTML = `
         <header class="entete-dossier" style="background-image: url('${IMAGES_JEUX[jeu.image]}');">
             <div class="entete-dossier-contenu">
@@ -1759,11 +1861,18 @@ if (zoneDetail) {
         </div>
     `;
 }
+// ===== Effets visuels (accueil et fiches) =====
+// (function effetsVisuels() { ... })(); = une fonction qui se lance toute seule
+// tout de suite ; son contenu reste prive, il ne melange pas les autres fichiers.
 /* Effets visuels : inclinaison 3D des cartes + apparition des sections */
 (function effetsVisuels() {
+//    On respecte le reglage "reduire les animations" du systeme du visiteur.
     const reduit = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     /* Les sections apparaissent en montant quand on descend la page */
+//    Apparition douce : les blocs .section-bloc et .carte-lore recoivent la classe
+//    "reveler", puis "visible" quand ils entrent dans l'ecran (IntersectionObserver
+//    = un guetteur qui previent quand un element devient visible au defilement).
     const sections = document.querySelectorAll(".section-bloc, .carte-lore");
     if ("IntersectionObserver" in window && !reduit) {
         const observateur = new IntersectionObserver(function (entrees) {
@@ -1781,7 +1890,11 @@ if (zoneDetail) {
     }
 
     /* Inclinaison 3D : la carte suit légèrement la souris (ordinateur seulement) */
+//    Inclinaison 3D des cartes .bouton-jeu : seulement si la souris peut survoler
+//    (pas sur telephone) et si les animations sont autorisees, sinon on sort (return).
     if (reduit || !window.matchMedia("(hover: hover)").matches) return;
+//    A chaque mouvement de souris, la carte sous le curseur penche legerement
+//    vers lui (rotateX / rotateY), et les autres reviennent a plat.
     document.addEventListener("pointermove", function (evenement) {
         const carte = evenement.target.closest(".bouton-jeu");
         document.querySelectorAll(".bouton-jeu").forEach(function (autre) {
@@ -1796,6 +1909,8 @@ if (zoneDetail) {
     });
 })();
 
+// Boutons "Lire la suite / Reduire" des cartes lore de l'accueil (.btn-lire-suite) :
+// un clic montre ou cache le texte .lore-suite de la meme carte, et change le libelle.
 /* Cartes lore de l'accueil : bouton Lire la suite / Réduire */
 document.querySelectorAll(".btn-lire-suite").forEach(function (bouton) {
     bouton.addEventListener("click", function () {
@@ -1806,13 +1921,19 @@ document.querySelectorAll(".btn-lire-suite").forEach(function (bouton) {
     });
 });
 
+// ===== Couleurs vivantes : les accents changent tout seuls, en douceur =====
+// Meme principe de fonction auto-lancee. Si les animations sont reduites, on sort.
 /* Couleurs vivantes des cartes : toutes les 5 secondes, chaque carte
    prend au hasard la couleur d'un des 19 jeux (vert, jaune, rouge,
    orange, bleu...), en fondu doux, sans jamais s'arrêter. */
 (function couleursVivantes() {
     /* marche sur l'accueil (cartes + lore) et dans les fiches */
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+//    La palette = la couleur principale de chacun des 19 jeux (map).
     const palette = histoires.map(function (jeu) { return jeu.couleurPrincipale; });
+//    Un tour de changement : chaque carte de jeu, carte lore, citation et fiche
+//    recoit une couleur tiree au hasard dans la palette, avec un petit decalage
+//    dans le temps (setTimeout) pour que tout ne change pas d'un coup.
     function changerCouleurs() {
         document.querySelectorAll(".bouton-jeu").forEach(function (carte, index) {
             setTimeout(function () {
@@ -1845,6 +1966,8 @@ document.querySelectorAll(".btn-lire-suite").forEach(function (bouton) {
     }
     /* Rythme : 5 secondes de couleur stable, puis 2,5 secondes de passage
        progressif vers la suivante (le passage ne compte pas dans les 5) */
+//    Le rythme : on attend 5 secondes, on change les couleurs, on attend 2,5 secondes
+//    (le fondu), puis on recommence. setTimeout = "fais ceci apres X millisecondes".
     function cycleCouleurs() {
         setTimeout(function () {
             changerCouleurs();
@@ -1852,6 +1975,7 @@ document.querySelectorAll(".btn-lire-suite").forEach(function (bouton) {
         }, 5000);
     }
     /* Couleurs de départ tirées au hasard dès l'ouverture de la page */
+//    Couleurs de depart posees tout de suite a l'ouverture, puis le cycle demarre.
     document.querySelectorAll(".carte-lore").forEach(function (carte) {
         carte.style.setProperty("--lore-accent", palette[Math.floor(Math.random() * palette.length)]);
     });

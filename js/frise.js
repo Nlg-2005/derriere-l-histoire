@@ -21,7 +21,19 @@
   ! = le contraire : !vrai vaut faux.
   && = et : les deux conditions doivent etre vraies.  || = ou : une seule suffit.
 */
+// ============================================================
+// COMMENT LIRE CE FICHIER (en complement du guide ci-dessus)
+// Il sert a html/frise.html, charge dans cet ordre dans le HTML :
+//   1) js/images-frise-data.js (les illustrations), 2) CE fichier,
+//   3) js/effets-globaux.js.
+// Le fichier a deux parties : d'abord les DONNEES (jeux, eres, 146 evenements),
+// ensuite la LOGIQUE qui affiche (recherche, filtres par ere, defilement, images).
+// La frontiere est marquee plus bas par un gros commentaire.
+// [ ] = un tableau (une liste). { } = un objet (une fiche avec des champs nommes).
+// ============================================================
 // Frise chronologique vivante : tous les événements de la saga, des Isu a aujourd'hui.
+// JEUX_FRISE : dictionnaire id de jeu -> { titre, couleur }.
+// Il sert a colorer chaque evenement selon son jeu et a ecrire le lien vers sa fiche.
 const JEUX_FRISE = {
  "ac1": {
   "titre": "Assassin's Creed (2007)",
@@ -100,6 +112,8 @@ const JEUX_FRISE = {
   "couleur": "#e11d48"
  }
 };
+// ERES : les 7 grandes eres (origines, antiquite, moyen-age...) avec leur nom
+// affiche et leur couleur. La cle ("pirates") est l'id technique sans accents.
 const ERES = {
     "origines": { nom: "Origines Isu", couleur: "#e2e8f0" },
     "antiquite": { nom: "Antiquité", couleur: "#d97706" },
@@ -109,6 +123,16 @@ const ERES = {
     "revolutions": { nom: "Révolutions", couleur: "#e11d48" },
     "moderne": { nom: "Ère moderne", couleur: "#94a3b8" }
 };
+// EVENEMENTS : la liste des 146 evenements de la frise, deja ranges du plus ancien
+// au plus recent. Une fiche d'evenement ressemble a ceci :
+//   id = identifiant technique sans accents. titre = titre affiche sur la carte.
+//   annee = l'annee affichee en texte (ex. "avant 75 000 av. J.-C.").
+//   tri = le nombre qui sert a ranger (negatif = avant J.-C.) ; les decimales
+//         (ex. 2026.2) permettent de placer plusieurs evenements la meme annee.
+//   ere = l'id de l'ere (voir ERES ci-dessus), pour le filtre et la couleur.
+//   jeu = l'id du jeu concerne, ou null (rien) pour les evenements du present/Isu.
+//   lieu = ou ca se passe. texte = le paragraphe raconte sur la carte.
+// Pas besoin d'un commentaire par evenement : ils ont tous la meme forme.
 const EVENEMENTS = [
  {
   "annee": "avant 75 000 av. J.-C.",
@@ -1572,32 +1596,63 @@ const EVENEMENTS = [
  }
 ];
 
+// ===== A partir d'ici, ce n'est plus des donnees : c'est la logique qui affiche =====
+// On va chercher les elements de la page par leur id : #frise-evenements
+// (la zone des cartes), #compteur-frise (le texte "X / 146 evenements"),
+// #recherche-frise (le champ de recherche).
+// let ereActive = l'ere choisie par les boutons de filtre ; elle change au clic.
 const zoneFrise = document.getElementById("frise-evenements");
 const compteurFrise = document.getElementById("compteur-frise");
 const rechercheFrise = document.getElementById("recherche-frise");
 let ereActive = "toutes";
 
+// Petite fonction outil : enleve les accents et passe en minuscules,
+// pour que la recherche trouve "Égypte" quand on tape "egypte".
+// return = elle rend le texte nettoye a celui qui l'a appelee.
 function sansAccents(texte) {
     return texte.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 }
 
+// La couleur d'un evenement : celle de son jeu s'il en a un, sinon celle de son ere.
+// if = si la condition est vraie ; && = les deux conditions doivent etre vraies.
 function couleurEvenement(evt) {
     if (evt.jeu && JEUX_FRISE[evt.jeu]) return JEUX_FRISE[evt.jeu].couleur;
     return ERES[evt.ere].couleur;
 }
 
+// LA fonction centrale : elle recalcule les evenements visibles (filtre par ere
+// + recherche), puis redessine toute la frise dans #frise-evenements.
+// Appelee au chargement, a chaque clic de filtre et a chaque lettre tapee.
 function afficherFrise() {
+//    Le mot cherche, nettoye (sans accents, sans espaces autour : trim).
     const mot = sansAccents(rechercheFrise.value.trim());
+//    filter = garde seulement les evenements qui passent les tests :
+//    bonne ere (ou "toutes"), et mot present dans le titre, le texte, le lieu,
+//    l'annee ou le nom du jeu. !== = different de ; !mot = aucun mot tape.
     const visibles = EVENEMENTS.filter(evt => {
         if (ereActive !== "toutes" && evt.ere !== ereActive) return false;
         if (!mot) return true;
         const jeuNom = evt.jeu ? JEUX_FRISE[evt.jeu].titre : "";
         return sansAccents(evt.titre + " " + evt.texte + " " + evt.lieu + " " + evt.annee + " " + jeuNom).includes(mot);
     });
+//    On met a jour le compteur affiche. textContent = on remplace juste le texte.
     compteurFrise.textContent = visibles.length + " / " + EVENEMENTS.length + " événements";
+//    On prepare le HTML a afficher dans une boite let qui grossit morceau par
+//    morceau (html += ... veut dire "ajoute a la suite"). ereCourante retient
+//    l'ere en cours pour savoir quand inserer un titre d'ere ; compteurImages
+//    compte les images deja placees.
     let html = "";
     let ereCourante = "";
     let compteurImages = 0;
+//    Pour chaque evenement visible (forEach, avec son numero index) :
+//    - tous les 4 evenements, une illustration de son ere (IMAGES_FRISE, charge
+//      avant ce fichier), alternee gauche/droite ;
+//    - quand l'ere change, un bandeau avec le nom de l'ere (.frise-ere) ;
+//    - la carte de l'evenement (.frise-carte), alternee gauche/droite,
+//      avec annee, titre, lieu, texte et lien vers le jeu (ou "Memoire du present").
+//    Le ? : veut dire "si... alors... sinon..." ; % donne le reste d'une division
+//    (index % 2 === 0 = index pair). data-ere / data-rang rangent des infos
+//    dans le HTML pour la rotation des images plus bas (lus avec dataset).
     visibles.forEach((evt, index) => {
         // Une image generee tous les 4 evenements, alternee gauche / droite,
         // dans le flux de la frise : on la decouvre en descendant.
@@ -1629,11 +1684,18 @@ function afficherFrise() {
             + lienJeu
             + '</article>';
     });
+//    On pose tout le HTML fabrique dans la page d'un coup (innerHTML),
+//    ou un message si aucun evenement ne correspond (|| = ou bien).
+//    Puis on relance l'observation des cartes et la rotation des images.
     zoneFrise.innerHTML = html || '<p class="frise-vide">Aucun événement trouvé dans les archives.</p>';
     observerCartes();
     if (typeof lancerRotationImages === 'function') lancerRotationImages();
 }
 
+// Apparition douce au defilement : chaque carte recoit la classe "visible"
+// quand elle entre dans l'ecran (IntersectionObserver = guetteur de visibilite).
+// Si le navigateur ne connait pas cet outil, on montre tout d'un coup.
+// querySelectorAll cherche par classe CSS ; classList.add ajoute une classe.
 function observerCartes() {
     const cartes = zoneFrise.querySelectorAll(".frise-carte, .frise-ere, .frise-image");
     if (!("IntersectionObserver" in window)) {
@@ -1651,6 +1713,9 @@ function observerCartes() {
     cartes.forEach(c => observateur.observe(c));
 }
 
+// Clic sur un bouton d'ere (.filtre-ere) : on enleve "actif" de tous les boutons,
+// on le met sur celui clique, on retient son ere (data-ere, lu avec dataset.ere),
+// puis on reaffiche la frise. addEventListener = ecouter le clic.
 document.querySelectorAll(".filtre-ere").forEach(bouton => {
     bouton.addEventListener("click", () => {
         document.querySelectorAll(".filtre-ere").forEach(b => b.classList.remove("actif"));
@@ -1659,8 +1724,13 @@ document.querySelectorAll(".filtre-ere").forEach(bouton => {
         afficherFrise();
     });
 });
+// A chaque lettre tapee dans la recherche (evenement "input"), on reaffiche.
 rechercheFrise.addEventListener("input", afficherFrise);
 
+// La ligne centrale de la frise (#frise-remplissage) se remplit en rouge et or
+// au fur et a mesure qu'on descend dans #frise-zone : on calcule la part
+// deja defilee (entre 0 et 1) et on regle la hauteur en pourcentage.
+// On ecoute le defilement (scroll) et le redimensionnement (resize) de la fenetre.
 // La ligne centrale se remplit en rouge et or au fil du defilement.
 const remplissage = document.getElementById("frise-remplissage");
 function majRemplissage() {
@@ -1674,6 +1744,12 @@ window.addEventListener("scroll", majRemplissage, { passive: true });
 window.addEventListener("resize", majRemplissage);
 
 
+// Rotation des illustrations : chaque image .frise-image change toutes les
+// 20 secondes environ, en fondu (classe "fondu"), decalee selon sa place
+// pour ne pas tout changer en meme temps. setInterval = repeter toutes les
+// X millisecondes ; setTimeout = faire une fois apres X millisecondes.
+// Les anciens minuteurs sont arretes (clearInterval) avant d'en relancer,
+// car la frise est redessinee a chaque recherche/filtre.
 // Chaque image de la frise change toutes les 20 secondes, en fondu,
 // decalee selon sa place pour ne pas tout changer en meme temps.
 const minuteursImages = [];
@@ -1700,6 +1776,8 @@ function lancerRotationImages() {
     });
 }
 
+// Demarrage de la page : premier affichage de la frise, lancement de la
+// rotation des images, et premier calcul du remplissage de la ligne.
 afficherFrise();
 lancerRotationImages();
 majRemplissage();

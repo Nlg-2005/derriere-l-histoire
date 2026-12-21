@@ -15,7 +15,26 @@
   <footer> = le bas de page, avec la mention projet de fan.
 -->
 
+<!-- CETTE PAGE : LA PAGE D'ACCUEIL
+     La vraie page d'accueil du site : la devise en grand, le texte sur la guerre secrète,
+     puis la grille des 19 jeux avec recherche, filtres et tri, et l'annonce du déménagement des jeux.
+     La devise et les textes sont fixes dans le HTML. La grille des 19 jeux est remplie au chargement
+     par histoires.js, branché en bas de page.
+-->
 <html lang="fr">
+    <!-- BLOC HEAD : LES RÉGLAGES INVISIBLES
+         head = les réglages invisibles de la page, rien de ce bloc ne s'affiche dans la page.
+         meta charset UTF-8 = les accents français s'affichent correctement.
+         meta viewport = la page s'adapte à la largeur du téléphone, sans zoom forcé.
+         title = le titre écrit dans l'onglet du navigateur.
+         meta theme-color = la couleur sombre donnée à la barre du navigateur sur téléphone.
+         link rel icon = la petite icône de l'onglet, ici ../images/favicon.svg.
+         link rel stylesheet = branche le fichier CSS qui habille toute la page : couleurs, tailles, positions.
+         Le ../ au début d'un chemin veut dire : remonter d'un dossier, car cette page est dans le dossier html.
+         Le ?v=68 à la fin d'un chemin est un numéro de version : quand il change, le navigateur recharge
+         le fichier au lieu de garder une vieille copie en mémoire. Même principe pour ?v=3, ?v=1, etc.
+         Le dernier link charge les polices d'écriture Cinzel et Montserrat depuis Google Fonts.
+    -->
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -27,6 +46,21 @@
 </head>
 <body>
 
+    <!-- BLOC MENU : LA BARRE DU HAUT
+         header class topbar = la barre du haut, visible sur toutes les pages du site.
+         class = un nom partagé : plusieurs éléments peuvent porter la même class, le CSS les habille pareil.
+         id, qu'on verra plus bas, = un nom unique, pour que le JavaScript retrouve un seul élément précis.
+         div class brand = le nom du site ANIMUS // CONFRÉRIE, en texte fixe. div = une boîte neutre qui regroupe.
+         span = un petit bout de texte dans une ligne, ici pour colorer // CONFRÉRIE autrement.
+         nav class nav-links = le menu. Chaque a href est un lien cliquable vers une autre page du site.
+         href = l'adresse de destination du lien. Exemple : personnages.html ouvre la page Personnages.
+         Un href avec un # comme index.html#jeux-14 ouvre la page d'accueil puis descend jusqu'à
+         la section qui porte id jeux-14. Le # tout seul vise donc un endroit précis, une ancre.
+         Ici les trois premiers liens commencent par # : ils restent sur cette même page et descendent
+         jusqu'à la section visée, par exemple #devise ou #lore.
+         Tout ce menu est du texte fixe écrit ici dans le HTML, aucun JavaScript ne le remplit.
+         Sur téléphone, effets-globaux.js transforme ce menu en bouton trois barres, voir les scripts en bas.
+    -->
     <header class="topbar">
         <div class="brand">ANIMUS <span>// CONFRÉRIE</span></div>
         <nav class="nav-links">
@@ -44,6 +78,21 @@
         </nav>
     </header>
 
+    <!-- BLOC HERO : LA GRANDE ACCROCHE EN HAUT DE PAGE
+         section id devise class hero-animus = le grand écran d'accueil. id devise est l'ancre visée
+         par le lien La Devise du menu : cliquer dessus descend jusqu'ici, sur la même page.
+         div class hero-inner = la boîte centrée qui contient l'emblème, la devise et les boutons.
+         img = une image. src = le chemin du fichier image, ici ../images/embleme-hero.svg.
+         alt = le texte qui décrit l'image si elle ne charge pas, et lu à voix haute par les lecteurs d'écran.
+         p class tag-animus = la petite étiquette au-dessus du titre.
+         h1 = le grand titre de la page, la devise. br = un retour à la ligne forcé dans le titre.
+         span = un bout de texte dans la ligne, ici la deuxième moitié de la devise colorée autrement.
+         p class hero-texte = le paragraphe de présentation. strong = texte important, en gras.
+         em = texte accentué, en italique, ici le nom Assassin's Creed.
+         div class hero-actions = la rangée des deux boutons. Ce sont des liens a href déguisés en boutons
+         par le CSS, class btn-rouge et btn-contour, et ils descendent vers les ancres #jeux-14 et #lore.
+         Tout ce bloc hero est du texte fixe écrit dans le HTML.
+    -->
     <section id="devise" class="hero-animus">
         <div class="hero-inner">
             <img class="embleme-hero" src="../images/embleme-hero.svg?v=1" alt="Emblème de la Confrérie des Assassins">
@@ -59,7 +108,20 @@
         </div>
     </section>
 
+    <!-- BLOC CONTENU PRINCIPAL
+         main class conteneur = tout le contenu principal sous le hero, centré et limité en largeur par le CSS.
+    -->
     <main class="conteneur">
+        <!-- BLOC LORE : DANS L'OMBRE DE L'HISTOIRE
+             section id lore = le bloc de texte sur la guerre secrète. id lore est l'ancre du lien L'Ombre du menu.
+             h2 = le titre de la section. div class grille-deux = met les deux cartes de texte côte à côte.
+             article class carte-lore = une carte de texte autonome. h3 = son titre, plus petit que le h2.
+             p = les paragraphes, texte fixe écrit ici dans le HTML.
+             div class lore-suite hidden = la suite du texte, cachée au départ. hidden veut dire invisible.
+             button class btn-lire-suite type button = le bouton Lire la suite : effets-globaux.js écoute le clic
+             et déplie le texte caché juste au-dessus, sans recharger la page.
+             Même principe pour la deuxième carte, Assassins contre Templiers, juste en dessous.
+        -->
         <section id="lore" class="section-bloc">
             <h2>Dans l'Ombre de l'Histoire</h2>
             <div class="grille-deux">
@@ -92,6 +154,13 @@
             </div>
         </section>
 
+        <!-- BLOC LES 19 JEUX : TITRE, RECHERCHE, FILTRES, TRI, GRILLE
+             section id jeux-14 = le bloc des 19 jeux. id jeux-14 est l'ancre visée par le menu de toutes
+             les pages du site : Les 19 Jeux ramène toujours ici.
+             div class entete-jeux = l'en-tête du bloc : titre, explication, recherche et panneau de choix.
+             h2 = le titre Les 19 Jeux. p class texte-secondaire = la petite phrase d'aide sous le titre.
+             Tout cet en-tête est du texte fixe, sauf le compteur et la grille remplis par histoires.js.
+        -->
         <section id="jeux-14" class="section-bloc">
             <div class="entete-jeux">
                 <div>
@@ -101,6 +170,15 @@
                     </p>
                 </div>
 
+                <!-- BLOC RECHERCHE DES JEUX
+                     div class barre-outils = la boîte qui aligne le champ de recherche et le compteur.
+                     input type search = un champ de recherche, écrit ici sur plusieurs lignes pour la lisibilité,
+                     mais c'est un seul champ. id recherche-jeu = le nom unique que histoires.js écoute pendant la frappe.
+                     placeholder = le texte grisé d'exemple dans le champ vide, avec des exemples Ezio, Rome, Bagdad.
+                     aria-label Rechercher un jeu = le nom du champ lu à voix haute par les lecteurs d'écran.
+                     span id compteur-jeux = le compteur, par exemple 19 / 19 opus affichés. Le texte écrit ici est
+                     la valeur de départ, histoires.js le met à jour à chaque recherche, filtre ou tri.
+                -->
                 <div class="barre-outils">
                     <input
                         type="search"
@@ -112,6 +190,17 @@
                     <span id="compteur-jeux" class="compteur-jeux">19 / 19 opus affichés</span>
                 </div>
 
+                <!-- BLOC PANNEAU DE CHOIX : FILTRES ET TRI
+                     div class panneau-choix = le panneau qui regroupe les trois rangées de boutons ci-dessous.
+                     Chaque div class ligne-choix = une rangée : un libellé span class tri-label, puis ses boutons.
+                     Rangée Époque : button class filtre-btn, data-filtre = étiquette cachée lue par histoires.js,
+                     par exemple data-filtre antiquite ne garde que les jeux de l'Antiquité.
+                     Rangée Type : button data-type, principal ou spin-off, pour filtrer par type de jeu.
+                     Rangée Trier : button data-tri, sortie, historique ou titre, pour changer l'ordre des cartes.
+                     class actif = le bouton sélectionné dans chaque rangée, coloré différemment par le CSS.
+                     role group et aria-label sur les rangées Type et Trier = leur nom lu par les lecteurs d'écran.
+                     type button quand il est écrit = le bouton ne recharge pas la page, histoires.js écoute le clic.
+                -->
                 <div class="panneau-choix">
                     <div class="ligne-choix">
                         <span class="tri-label">Époque :</span>
@@ -144,9 +233,21 @@
                 </div>
             </div>
 
+            <!-- BLOC GRILLE DES 19 JEUX, REMPLI PAR LE JAVASCRIPT
+                 div id grille-14-jeux est vide ici exprès : histoires.js y crée au chargement les 19 cartes de jeux,
+                 une par jeu, avec illustration, titre et époque. Cliquer une carte ouvre sa fiche complète.
+                 Recherche, filtres et tri ci-dessus ne font que réafficher cette grille autrement, sans recharger la page.
+            -->
             <div id="grille-14-jeux" class="grille-14"></div>
         </section>
     
+        <!-- BLOC ANNONCE : LES JEUX DÉMÉNAGENT
+             section class section-bloc = le dernier bloc de la page, l'annonce du déménagement des jeux.
+             div class bloc-conseil histoire-bientot = la boîte du message, habillée par le CSS.
+             h2 = le titre de l'annonce, p = les paragraphes, texte fixe dans le HTML.
+             ul = une liste à puces, chaque li = un élément de la liste, ici les trois futurs sites de jeux.
+             strong dans chaque li = le nom du jeu en gras, au début de sa ligne.
+        -->
         <section class="section-bloc">
             <div class="bloc-conseil histoire-bientot">
                 <h2>Les jeux déménagent</h2>
@@ -162,11 +263,28 @@
         </section>
     </main>
 
+    <!-- BLOC PIED DE PAGE
+         footer class pied-page = le pied de page, le petit texte tout en bas de l'écran.
+         p = un paragraphe de texte. Ici c'est la mention projet de fan, en texte fixe dans le HTML.
+         Ici le pied de page a deux paragraphes : les citations des deux camps, puis la mention projet de fan.
+         span class camp-citation et citation-vivante = des bouts de texte colorés par le CSS dans la ligne.
+    -->
     <footer class="pied-page">
         <p><span class="camp-citation camp-assassins">Les Assassins :</span> <span class="citation-vivante">« Nous agissons dans l'ombre pour servir la lumière. »</span> — <span class="camp-citation camp-templiers">Les Templiers :</span> <span class="citation-vivante">« Que le Père de la Compréhension nous guide. »</span></p>
         <p>Derrière l'Histoire — Projet de fan, non affilié à Ubisoft. Assassin's Creed est une marque d'Ubisoft.</p>
     </footer>
 
+    <!-- BLOC SCRIPTS : LE JAVASCRIPT BRANCHÉ EN BAS DE PAGE
+         script src = branche un fichier JavaScript : src est le chemin du fichier à charger.
+         Les scripts sont en bas de page exprès : le navigateur affiche d'abord le HTML visible,
+         puis charge le JavaScript qui rend la page vivante. L'ordre de chargement compte :
+         1. images-data.js : seulement les illustrations des 19 jeux, les données d'images.
+         2. histoires.js : les 19 jeux, leurs fiches, recherche, filtres, tri et affichage de la grille.
+            Il passe après les images car il en a besoin pour dessiner chaque carte.
+         3. effets-globaux.js en dernier : les effets de tout le site, menu téléphone, flèche retour en haut,
+            apparition douce au défilement. Il passe après le reste pour travailler sur une page déjà remplie.
+         C'est aussi effets-globaux.js qui fait marcher les boutons Lire la suite du bloc lore.
+    -->
     <script src="../js/images-data.js?v=2"></script>
     <script src="../js/histoires.js?v=15"></script>
   <script src="../js/effets-globaux.js?v=7"></script>

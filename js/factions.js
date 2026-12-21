@@ -21,6 +21,29 @@
   ! = le contraire : !vrai vaut faux.
   && = et : les deux conditions doivent etre vraies.  || = ou : une seule suffit.
 */
+// ============================================================
+// COMMENT LIRE CE FICHIER (en complement du guide ci-dessus)
+// Il sert a html/factions.html, charge dans cet ordre dans le HTML :
+//   1) js/images-factions-data.js (les illustrations), 2) CE fichier,
+//   3) js/effets-globaux.js.
+// Le fichier a deux parties : d'abord les DONNEES (les 31 factions),
+// ensuite la LOGIQUE qui affiche (boutons + fiche d'une faction).
+// La frontiere est marquee plus bas par un gros commentaire.
+// [ ] = un tableau (une liste). { } = un objet (une fiche avec des champs nommes).
+// Une fiche de faction ressemble a ceci (une par faction, 31 en tout) :
+//   id = identifiant technique sans accents (ex. "confrerie-assassins") :
+//        il sert a retrouver l'illustration dans IMAGES_FACTIONS.
+//   nom = le nom affiche. devise = la phrase de la faction, affichee sur l'image.
+//   deviseFormulee = true/false (vrai/faux) : la devise est-elle une vraie citation
+//        formulee dans les jeux ? (information rangee dans la fiche).
+//   couleur / couleurSecondaire = les couleurs de la faction (codes CSS "#...").
+//   presentation / histoire = listes [ ] de paragraphes (un texte = un paragraphe).
+//   organisation = un texte decrivant comment la faction est organisee.
+//   jeux = liste d'id de jeux ou on croise cette faction (liens vers jeu.html?id=...).
+//   soldats = liste des combattants/membres : chacun est une petite fiche
+//        { nom, role, description } affichee en carte dans "Combattants et membres".
+// Pas besoin d'un commentaire par faction : elles ont toutes la meme forme.
+// ============================================================
 /* Page Factions — Derrière l'Histoire */
 const FACTIONS = [
  {
@@ -1564,6 +1587,9 @@ const FACTIONS = [
  }
 ];
 
+// ===== A partir d'ici, ce n'est plus des donnees : c'est la logique qui affiche =====
+// Petit dictionnaire id de jeu -> nom court affiche sur les pastilles de jeux
+// (ex. "ac1" devient "Assassin's Creed"). { } = objet, on lit NOMS_JEUX[id].
 const NOMS_JEUX = {
   "ac1":"Assassin's Creed","ac2":"Assassin's Creed II","brotherhood":"Brotherhood",
   "revelations":"Revelations","ac3":"Assassin's Creed III","liberation":"Liberation",
@@ -1573,22 +1599,39 @@ const NOMS_JEUX = {
   "origins":"Origins","odyssey":"Odyssey","valhalla":"Valhalla","mirage":"Mirage","shadows":"Shadows"
 };
 
+// Petite fonction outil : transforme une liste de textes en paragraphes HTML.
+// map = un morceau "<p>...</p>" par texte ; join("") = on colle tout en un texte ;
+// return = on rend le resultat a celui qui a appele la fonction.
 function paragraphes(liste) {
   return liste.map(p => "<p>" + p + "</p>").join("");
 }
 
+// LA fonction d'affichage : elle remplit #detail-faction avec la fiche complete
+// de la faction recue (image, devise, presentation, histoire, organisation,
+// combattants, jeux). Elle est appelee au chargement (premiere faction)
+// puis a chaque clic sur un bouton de faction.
 function afficherFaction(faction) {
+//    On va chercher la zone d'affichage par son id, et on lui donne les couleurs
+//    de la faction (variables CSS --faction-couleur) : bordures et titres suivent.
   const zone = document.getElementById("detail-faction");
   zone.style.setProperty("--faction-couleur", faction.couleur);
   zone.style.setProperty("--faction-couleur-2", faction.couleurSecondaire);
+//    On fabrique les cartes des combattants : map transforme chaque soldat
+//    en morceau de HTML (gabarit `...${...}` = texte avec des valeurs inserees),
+//    join("") colle toutes les cartes en un seul texte.
   const soldats = faction.soldats.map(s => `
     <article class="carte-soldat">
       <h4>${s.nom}</h4>
       <p class="soldat-role">${s.role}</p>
       <p>${s.description}</p>
     </article>`).join("");
+//    On fabrique les pastilles de jeux : un lien vers jeu.html?id=... par jeu,
+//    avec le nom court de NOMS_JEUX (|| id = si le nom est inconnu, on montre l'id).
   const jeux = faction.jeux.map(id =>
     `<a class="pastille-jeu" href="jeu.html?id=${id}">${NOMS_JEUX[id] || id}</a>`).join("");
+//    On ecrit toute la fiche d'un coup dans la page (innerHTML) : en-tete avec
+//    l'illustration IMAGES_FACTIONS[faction.id] en fond, puis les sections.
+//    Ne pas inserer de commentaire au milieu de ce gabarit : c'est du texte affiche.
   zone.innerHTML = `
     <div class="faction-entete" style="background-image: linear-gradient(180deg, rgba(5,6,8,.15), rgba(5,6,8,.92)), url('${IMAGES_FACTIONS[faction.id]}')">
       <p class="faction-devise">« ${faction.devise} »</p>
@@ -1604,22 +1647,36 @@ function afficherFaction(faction) {
     <div class="retour-factions">
       <button type="button" class="btn-retour-factions" onclick="document.getElementById('boutons-factions').scrollIntoView({ behavior: 'smooth' })">↑ Revenir aux factions</button>
     </div>`;
+//    On met en surbrillance le bouton de la faction affichee : classList.toggle
+//    ajoute la classe "actif" si c'est le bon bouton, l'enleve sinon.
+//    dataset.id = l'id range dans le HTML du bouton avec data-id="...".
+//    === veut dire "exactement egal".
   document.querySelectorAll(".bouton-faction").forEach(b =>
     b.classList.toggle("actif", b.dataset.id === faction.id));
 }
 
+// Demarrage : on fabrique un bouton par faction dans #boutons-factions.
+// forEach = on repete la meme fabrication pour chacune des 31 factions.
 const boutons = document.getElementById("boutons-factions");
 FACTIONS.forEach(faction => {
+//    createElement("button") fabrique un vrai bouton ; on lui donne sa classe,
+//    son data-id (dataset.id), son texte visible (textContent = le nom),
+//    et sa couleur, puis on le branche au clic.
   const b = document.createElement("button");
   b.type = "button";
   b.className = "bouton-faction";
   b.dataset.id = faction.id;
   b.textContent = faction.nom;
   b.style.setProperty("--faction-couleur", faction.couleur);
+//    Au clic : on affiche cette faction, puis on fait defiler la page en douceur
+//    jusqu'a la fiche (scrollIntoView). addEventListener = ecouter le clic.
   b.addEventListener("click", () => {
     afficherFaction(faction);
     document.getElementById("detail-faction").scrollIntoView({ behavior: "smooth" });
   });
+//    appendChild = on ajoute le bouton fabrique dans la zone des boutons.
   boutons.appendChild(b);
 });
+// Au chargement de la page, on affiche d'office la premiere faction de la liste
+// (FACTIONS[0] = le premier element, la numerotation commence a 0).
 afficherFaction(FACTIONS[0]);

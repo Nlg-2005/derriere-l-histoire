@@ -15,7 +15,26 @@
   <footer> = le bas de page, avec la mention projet de fan.
 -->
 
+<!-- CETTE PAGE : LA FRISE CHRONOLOGIQUE
+     Page de la frise : 146 événements des 19 jeux dans l'ordre, des Isu à aujourd'hui.
+     Le titre, l'introduction, la recherche et les boutons d'époque sont ici en HTML.
+     Les événements eux-mêmes sont affichés au chargement par frise.js, branché en bas de page.
+     Attention, le menu de cette page n'a pas de lien Jeu : c'est voulu ou un oubli, à vérifier si besoin.
+-->
 <html lang="fr">
+    <!-- BLOC HEAD : LES RÉGLAGES INVISIBLES
+         head = les réglages invisibles de la page, rien de ce bloc ne s'affiche dans la page.
+         meta charset UTF-8 = les accents français s'affichent correctement.
+         meta viewport = la page s'adapte à la largeur du téléphone, sans zoom forcé.
+         title = le titre écrit dans l'onglet du navigateur.
+         meta theme-color = la couleur sombre donnée à la barre du navigateur sur téléphone.
+         link rel icon = la petite icône de l'onglet, ici ../images/favicon.svg.
+         link rel stylesheet = branche le fichier CSS qui habille toute la page : couleurs, tailles, positions.
+         Le ../ au début d'un chemin veut dire : remonter d'un dossier, car cette page est dans le dossier html.
+         Le ?v=68 à la fin d'un chemin est un numéro de version : quand il change, le navigateur recharge
+         le fichier au lieu de garder une vieille copie en mémoire. Même principe pour ?v=3, ?v=1, etc.
+         Le dernier link charge les polices d'écriture Cinzel et Montserrat depuis Google Fonts.
+    -->
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -27,6 +46,21 @@
 </head>
 <body>
 
+    <!-- BLOC MENU : LA BARRE DU HAUT
+         header class topbar = la barre du haut, visible sur toutes les pages du site.
+         class = un nom partagé : plusieurs éléments peuvent porter la même class, le CSS les habille pareil.
+         id, qu'on verra plus bas, = un nom unique, pour que le JavaScript retrouve un seul élément précis.
+         div class brand = le nom du site ANIMUS // CONFRÉRIE, en texte fixe. div = une boîte neutre qui regroupe.
+         span = un petit bout de texte dans une ligne, ici pour colorer // CONFRÉRIE autrement.
+         nav class nav-links = le menu. Chaque a href est un lien cliquable vers une autre page du site.
+         href = l'adresse de destination du lien. Exemple : personnages.html ouvre la page Personnages.
+         Un href avec un # comme index.html#jeux-14 ouvre la page d'accueil puis descend jusqu'à
+         la section qui porte id jeux-14. Le # tout seul vise donc un endroit précis, une ancre.
+         aria-current page sur le lien Frise = ce lien est la page où on se trouve déjà.
+         aria sert aux lecteurs d'écran des personnes malvoyantes : ça décrit la page à voix haute.
+         Tout ce menu est du texte fixe écrit ici dans le HTML, aucun JavaScript ne le remplit.
+         Sur téléphone, effets-globaux.js transforme ce menu en bouton trois barres, voir les scripts en bas.
+    -->
     <header class="topbar">
         <div class="brand">ANIMUS <span>// CONFRÉRIE</span></div>
         <nav class="nav-links">
@@ -42,15 +76,38 @@
         </nav>
     </header>
 
+    <!-- BLOC CONTENU PRINCIPAL : TITRE ET INTRODUCTION
+         main class conteneur = le contenu principal, centré et limité en largeur par le CSS.
+         section class section-bloc = le grand bloc du haut : titre, recherche et filtres.
+         p class tag-animus = la petite étiquette SYNCHRONISATION // 146 ÉVÉNEMENTS.
+         h2 = le titre de la section, La Frise de la Guerre Secrète.
+         p class intro-factions = le paragraphe d'introduction, texte fixe dans le HTML.
+    -->
     <main class="conteneur">
         <section class="section-bloc">
             <p class="tag-animus">SYNCHRONISATION // 146 ÉVÉNEMENTS</p>
             <h2 class="titre-factions">La Frise de la Guerre Secrète</h2>
             <p class="intro-factions">Des Isu, il y a plus de 75 000 ans, jusqu'à aujourd'hui : tous les événements importants des 19 jeux, dans l'ordre chronologique. Descends la ligne du temps, filtre par époque, et clique un jeu pour ouvrir sa fiche complète.</p>
+            <!-- BLOC RECHERCHE
+                 div class barre-frise = la boîte qui aligne le champ de recherche et le compteur.
+                 input type search = un champ de recherche où le visiteur tape un événement, un lieu, un héros.
+                 placeholder = le texte grisé d'exemple dans le champ vide, il disparaît dès qu'on tape.
+                 id recherche-frise = le nom unique que frise.js écoute pour filtrer pendant la frappe.
+                 span id compteur-frise est vide ici : frise.js y écrit le nombre d'événements affichés.
+                 span = un petit bout de texte dans une ligne, ici juste le compteur à côté du champ.
+            -->
             <div class="barre-frise">
                 <input id="recherche-frise" class="champ-recherche" type="search" placeholder="Rechercher un événement, un lieu, un héros...">
                 <span id="compteur-frise" class="compteur-frise"></span>
             </div>
+            <!-- BLOC FILTRES PAR ÉPOQUE
+                 div class filtres-frise = la rangée de boutons, un par époque.
+                 button class filtre-ere = un bouton de filtre. Ici pas de type button écrit, mais hors formulaire
+                 le bouton se comporte pareil : il ne recharge pas la page, frise.js écoute le clic.
+                 data-ere = une étiquette cachée lue par le JavaScript : data-ere antiquite dit à frise.js
+                 de ne garder que les événements de l'Antiquité. Le visiteur ne voit que le mot Antiquité.
+                 class actif sur Toutes les époques = ce filtre est sélectionné au départ, coloré par le CSS.
+            -->
             <div class="filtres-frise">
                 <button class="filtre-ere actif" data-ere="toutes">Toutes les époques</button>
                 <button class="filtre-ere" data-ere="origines">Origines Isu</button>
@@ -63,16 +120,38 @@
             </div>
         </section>
 
+        <!-- BLOC FRISE : LA LIGNE DU TEMPS ET LES ÉVÉNEMENTS
+             div id frise-zone = toute la zone de la frise, sous les filtres.
+             div class frise-ligne = la ligne verticale du temps. Dedans, div id frise-remplissage est la
+             partie colorée de la ligne qui se remplit au fur et à mesure qu'on descend dans la page,
+             animée par frise.js pendant le défilement.
+             div id frise-evenements est vide ici exprès : frise.js y affiche les 146 événements dans l'ordre,
+             puis les refiltre selon la recherche et le bouton d'époque choisi.
+        -->
         <div id="frise-zone" class="frise-zone">
             <div class="frise-ligne"><div id="frise-remplissage" class="frise-remplissage"></div></div>
             <div id="frise-evenements"></div>
         </div>
     </main>
 
+    <!-- BLOC PIED DE PAGE
+         footer class pied-page = le pied de page, le petit texte tout en bas de l'écran.
+         p = un paragraphe de texte. Ici c'est la mention projet de fan, en texte fixe dans le HTML.
+    -->
     <footer class="pied-page">
         <p>Projet de fan, non affilié à Ubisoft. Assassin's Creed est une marque d'Ubisoft.</p>
     </footer>
 
+    <!-- BLOC SCRIPTS : LE JAVASCRIPT BRANCHÉ EN BAS DE PAGE
+         script src = branche un fichier JavaScript : src est le chemin du fichier à charger.
+         Les scripts sont en bas de page exprès : le navigateur affiche d'abord le HTML visible,
+         puis charge le JavaScript qui rend la page vivante. L'ordre de chargement compte :
+         1. images-frise-data.js : seulement les 21 illustrations de la frise, les données d'images.
+         2. frise.js : les 146 événements, recherche, filtres par époque et affichage. Il passe après
+            les images car il en a besoin pour illustrer les événements.
+         3. effets-globaux.js en dernier : les effets de tout le site, menu téléphone, flèche retour en haut,
+            apparition douce au défilement. Il passe après le reste pour travailler sur une page déjà remplie.
+    -->
     <script src="../js/images-frise-data.js?v=1"></script>
     <script src="../js/frise.js?v=3"></script>
   <script src="../js/effets-globaux.js?v=7"></script>

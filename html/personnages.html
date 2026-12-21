@@ -15,7 +15,24 @@
   <footer> = le bas de page, avec la mention projet de fan.
 -->
 
+<!-- CETTE PAGE : LES PERSONNAGES
+     Page des 240 personnages des 19 jeux : héros, alliés, antagonistes, Isu et types génériques.
+     Le titre et l'introduction sont du texte fixe ici, mais la grille de cartes et les fiches
+     sont remplies au chargement par personnages.js, branché en bas de page.
+-->
 <html lang="fr">
+  <!-- BLOC HEAD : LES RÉGLAGES INVISIBLES
+       head = les réglages invisibles de la page, rien de ce bloc ne s'affiche dans la page.
+       meta charset UTF-8 = les accents français s'affichent correctement.
+       meta viewport = la page s'adapte à la largeur du téléphone, sans zoom forcé.
+       title = le titre écrit dans l'onglet du navigateur.
+       meta theme-color = la couleur sombre donnée à la barre du navigateur sur téléphone.
+       link rel icon = la petite icône de l'onglet, ici ../images/favicon.svg.
+       link rel stylesheet = branche le fichier CSS qui habille toute la page : couleurs, tailles, positions.
+       Le ../ au début d'un chemin veut dire : remonter d'un dossier, car cette page est dans le dossier html.
+       Le ?v=68 à la fin d'un chemin est un numéro de version : quand il change, le navigateur recharge
+       le fichier au lieu de garder une vieille copie en mémoire. Même principe pour ?v=3, ?v=1, etc.
+  -->
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -25,6 +42,18 @@
   <link rel="stylesheet" href="../css/style.css?v=68">
 </head>
 <body>
+  <!-- BLOC MENU : LA BARRE DU HAUT
+       header class topbar = la barre du haut, visible sur toutes les pages du site.
+       class = un nom partagé : plusieurs éléments peuvent porter la même class, le CSS les habille pareil.
+       id, qu'on verra plus bas, = un nom unique, pour que le JavaScript retrouve un seul élément précis.
+       Le premier lien, class brand, est le nom du site ANIMUS // CONFRÉRIE : cliquer dessus ramène à l'accueil.
+       nav class nav-links = le menu. Chaque a href est un lien cliquable vers une autre page du site.
+       href = l'adresse de destination du lien. Exemple : personnages.html ouvre la page Personnages.
+       Un href avec un # comme index.html#jeux-14 ouvre la page d'accueil puis descend jusqu'à
+       la section qui porte id jeux-14. Le # tout seul vise donc un endroit précis, une ancre.
+       Tout ce menu est du texte fixe écrit ici dans le HTML, aucun JavaScript ne le remplit.
+       Sur téléphone, effets-globaux.js transforme ce menu en bouton trois barres, voir les scripts en bas.
+  -->
   <header class="topbar">
     <a class="brand" href="index.html">ANIMUS // CONFRÉRIE</a>
 <nav class="nav-links">
@@ -41,15 +70,38 @@
         </nav>
   </header>
 
+  <!-- BLOC CONTENU PRINCIPAL : TITRE ET INTRODUCTION
+       main class conteneur = le contenu principal, centré et limité en largeur par le CSS.
+       p class tag-animus = la petite étiquette ARCHIVES GÉNÉTIQUES // 240 PERSONNAGES au-dessus du titre.
+       h1 = le grand titre de la page, Les Visages de la Guerre Secrète. Un seul h1 par page.
+       p class intro-factions = le paragraphe d'introduction sous le titre.
+       Ces trois lignes sont du texte fixe écrit dans le HTML : pour changer un mot, on le change ici.
+  -->
   <main class="conteneur">
     <p class="tag-animus">ARCHIVES GÉNÉTIQUES // 240 PERSONNAGES</p>
     <h1 class="titre-factions">Les Visages de la Guerre Secrète</h1>
     <p class="intro-factions">Héros, alliés, antagonistes, Isu et types génériques des 19 jeux : cherche un nom, filtre par camp, clique sur une carte pour ouvrir sa fiche complète.</p>
 
+    <!-- BLOC RECHERCHE
+         div class barre-recherche-frise = la boîte qui aligne le champ de recherche et le compteur.
+         input type search = un champ de recherche où le visiteur tape un nom, une affiliation, une époque.
+         placeholder = le texte grisé d'exemple dans le champ vide, il disparaît dès qu'on tape.
+         aria-label Rechercher un personnage = le nom du champ lu à voix haute par les lecteurs d'écran.
+         id recherche-persos = le nom unique que personnages.js écoute pendant la frappe.
+         p id compteur-persos est vide ici exprès : personnages.js y écrit le nombre de personnages affichés
+         et le met à jour à chaque recherche ou filtre.
+    -->
     <div class="barre-recherche-frise">
       <input type="search" id="recherche-persos" placeholder="Rechercher un personnage, une affiliation, une époque…" aria-label="Rechercher un personnage">
       <p id="compteur-persos" class="compteur-frise"></p>
     </div>
+    <!-- BLOC FILTRES PAR CAMP
+         div class filtres-frise = la rangée de boutons de filtre, un par camp.
+         button type button = un bouton cliquable qui ne recharge pas la page.
+         data-camp = une étiquette cachée lue par le JavaScript : data-camp templiers dit à personnages.js
+         de ne garder que les Templiers. Le visiteur ne voit que le mot Templiers.
+         class actif sur le bouton Tous = ce filtre est sélectionné au départ, le CSS le colore différemment.
+    -->
     <div class="filtres-frise">
       <button type="button" class="filtre-camp actif" data-camp="tous">Tous</button>
       <button type="button" class="filtre-camp" data-camp="assassins">Assassins</button>
@@ -59,14 +111,34 @@
       <button type="button" class="filtre-camp" data-camp="isu-present">Isu et présent</button>
     </div>
 
+    <!-- BLOCS REMPLIS PAR LE JAVASCRIPT : FICHE ET GRILLE
+         section id fiche-perso hidden = la zone de la fiche détaillée d'un personnage. hidden veut dire
+         caché : invisible au départ, personnages.js la remplit et l'affiche quand on clique une carte.
+         section id grille-persos = la grille de cartes, vide dans le HTML. personnages.js la remplit
+         au chargement avec les 240 cartes, puis la refiltre selon la recherche et les boutons.
+         Si le JavaScript ne charge pas, ces deux zones restent vides : tout vient de personnages.js.
+    -->
     <section id="fiche-perso" hidden></section>
     <section id="grille-persos" class="grille-persos"></section>
   </main>
 
+  <!-- BLOC PIED DE PAGE
+       footer class pied-page = le pied de page, le petit texte tout en bas de l'écran.
+       p = un paragraphe de texte. Ici c'est la mention projet de fan, en texte fixe dans le HTML.
+  -->
   <footer class="pied-page">
     <p>Projet de fan, non affilié à Ubisoft.</p>
   </footer>
 
+  <!-- BLOC SCRIPTS : LE JAVASCRIPT BRANCHÉ EN BAS DE PAGE
+       script src = branche un fichier JavaScript : src est le chemin du fichier à charger.
+       Les scripts sont en bas de page exprès : le navigateur affiche d'abord le HTML visible,
+       puis charge le JavaScript qui rend la page vivante. L'ordre de chargement compte :
+       1. personnages.js d'abord : les 240 personnages, recherche, filtres par camp et affichage
+          de la grille et des fiches. Données et logique sont dans ce seul fichier pour cette page.
+       2. effets-globaux.js en dernier : les effets de tout le site, menu téléphone, flèche retour en haut,
+          apparition douce au défilement. Il passe après le reste pour travailler sur une page déjà remplie.
+  -->
   <script src="../js/personnages.js?v=3"></script>
   <script src="../js/effets-globaux.js?v=7"></script>
 </body>

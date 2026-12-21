@@ -19,6 +19,11 @@
    Noir nuit, rouge de la Confrérie, or ancien.
    ============================================================ */
 
+/* EXPLICATION : :root = la racine de la page, l'endroit ou on range les couleurs du site. */
+/* Les noms qui commencent par deux tirets sont des variables : des couleurs definies une seule fois. */
+/* Plus bas, var(--accent) veut dire : reutilise ici la couleur rangee sous le nom accent (le rouge). */
+/* Si on change une couleur ici, elle change partout ou elle est reutilisee. Pratique et coherent. */
+/* rgba(...) = une couleur avec transparence : le dernier nombre dit a quel point elle est transparente. */
 :root {
     --fond-nuit: #050608;
     --fond-ombre: #0a0d12;
@@ -35,16 +40,28 @@
     --texte-muted: #a3adbd;
 }
 
+/* EXPLICATION : l'etoile * veut dire TOUS les elements de la page, sans exception. */
+/* margin = espace a l'exterieur d'un bloc, padding = espace a l'interieur, entre le bord et le contenu. */
+/* Ici on met les deux a 0 : le navigateur n'ajoute plus ses espaces par defaut, on decide de tout. */
+/* box-sizing: border-box = la largeur annoncee comprend bordure et padding, les tailles restent previsibles. */
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
+/* EXPLICATION : html = la page entiere. scroll-behavior: smooth = quand on clique un lien vers une section, */
+/* la page glisse en douceur jusqu'a elle au lieu de sauter d'un coup. */
 html {
     scroll-behavior: smooth;
 }
 
+/* EXPLICATION : body = tout le fond visible de la page. C'est le decor de base de tout le site. */
+/* background-color = couleur de fond (le noir nuit). color = couleur du texte par defaut (clair). */
+/* background-image empile plusieurs fonds : radial-gradient = un halo de couleur qui se fond en cercle, */
+/* linear-gradient = un fondu de couleurs en ligne droite. Ici : halo rouge, halo or, puis fine grille. */
+/* background-size = taille de chaque fond. background-attachment: fixed = le fond reste fixe quand on defile. */
+/* font-family = la police des lettres (Montserrat pour les textes). line-height = hauteur de chaque ligne de texte. */
 body {
     background-color: var(--fond-nuit);
     background-image:
@@ -59,12 +76,16 @@ body {
     line-height: 1.9;
 }
 
+/* EXPLICATION : ::selection = le texte que tu surlignes a la souris. Il devient rouge avec lettres blanches. */
+/* Les deux-points doubles :: annoncent un pseudo-element : un morceau special vise par le CSS. */
 /* Texte sélectionné à la souris : rouge Confrérie */
 ::selection {
     background-color: var(--accent);
     color: #ffffff;
 }
 
+/* EXPLICATION : la barre de defilement sur le cote (le rail et le pouce qu'on attrape a la souris). */
+/* width = largeur. border-radius = coins arrondis. border = bordure : epaisseur, style plein, couleur. */
 /* Barre de défilement sombre, pouce rouge/or */
 ::-webkit-scrollbar {
     width: 11px;
@@ -80,16 +101,28 @@ body {
     border: 2px solid #07090d;
 }
 
+/* EXPLICATION : selecteur multiple a virgules : cette regle habille h1, h2, h3 ET .brand d'un seul coup. */
+/* h1, h2, h3 = les titres (balises HTML). .brand = une classe : le point devant veut dire classe. */
+/* Cinzel = police gravee style antique pour les titres. letter-spacing = espace entre les lettres. */
 h1, h2, h3, .brand {
     font-family: 'Cinzel', serif;
     letter-spacing: 1.5px;
 }
 
+/* EXPLICATION : :focus-visible = quand un lien, bouton ou champ est selectionne au clavier (touche Tab). */
+/* outline = un contour dessine autour, ici or, pour qu'on voie ou on est sans souris. C'est pour l'accessibilite. */
 a:focus-visible, button:focus-visible, input:focus-visible {
     outline: 2px solid var(--accent-secondaire);
     outline-offset: 3px;
 }
 
+/* EXPLICATION SECTION : la barre du haut, presente sur toutes les pages (logo a gauche, liens du menu). */
+/* position: sticky + top: 0 = la barre reste collee en haut de l'ecran quand on fait defiler la page. */
+/* z-index = qui passe devant qui : 60 est eleve, donc la barre passe devant le contenu qui glisse dessous. */
+/* backdrop-filter: blur = effet verre fume : ce qui passe derriere la barre devient flou. */
+/* display: flex = les elements se rangent en ligne. justify-content: space-between = pousses aux deux bouts. */
+/* align-items: center = centres en hauteur. gap = espace entre eux. flex-wrap: wrap = retour a la ligne si ca ne tient pas. */
+/* box-shadow = ombre portee sous la barre, pour la detacher du reste. border-bottom = bordure seulement en bas. */
 /* ============================================================
    BARRE DU HAUT
    ============================================================ */
@@ -110,6 +143,10 @@ a:focus-visible, button:focus-visible, input:focus-visible {
     flex-wrap: wrap;
 }
 
+/* EXPLICATION : .brand = le nom du site en haut a gauche. .brand a = le lien a l'interieur de .brand. */
+/* C'est un selecteur descendant : d'abord le parent, un espace, puis l'element dedans. */
+/* text-decoration: none = on enleve le soulignement habituel des liens. font-weight = epaisseur des lettres (800 = tres gras). */
+/* font-size = taille du texte. text-shadow = ombre derriere les lettres, ici un halo rouge. */
 .brand, .brand a {
     color: var(--texte);
     text-decoration: none;
@@ -118,11 +155,17 @@ a:focus-visible, button:focus-visible, input:focus-visible {
     text-shadow: 0 0 22px rgba(200, 16, 46, 0.45);
 }
 
+/* EXPLICATION : le petit bout de texte dans le logo (le span) en rouge clair et plus petit. */
 .brand span {
     color: var(--accent-clair);
     font-size: 0.85rem;
 }
 
+/* EXPLICATION : les liens du menu du haut : petits, en majuscules, lettres espacees. */
+/* position: relative = l'element reste a sa place, mais il sert de repere pour placer son soulignement. */
+/* text-transform: uppercase = tout en majuscules, meme si le HTML est ecrit en minuscules. */
+/* margin-left = espace exterieur a gauche. padding-bottom = espace interieur en bas. */
+/* transition = changement en douceur : ici la couleur met 0,25 seconde a changer au lieu d'un coup sec. */
 .nav-links a {
     position: relative;
     color: var(--texte-muted);
@@ -136,6 +179,11 @@ a:focus-visible, button:focus-visible, input:focus-visible {
     transition: color 0.25s ease;
 }
 
+/* EXPLICATION : ::after cree un element decoratif apres le lien, sans rien ajouter dans le HTML. */
+/* content: vide = il faut cette ligne pour que l'element decoratif existe. Ici c'est le soulignement or. */
+/* position: absolute = place au pixel pres par rapport au lien : left et bottom disent ou le coller. */
+/* height = hauteur (2 pixels, une fine ligne). transform: scaleX(0) = ecrase a zero en largeur, donc invisible. */
+/* transform-origin: left = l'etirement part de la gauche. Au survol, scaleX passe a 1 : la ligne se deploie. */
 /* Soulignement or qui se déploie au survol */
 .nav-links a::after {
     content: "";
@@ -150,6 +198,7 @@ a:focus-visible, button:focus-visible, input:focus-visible {
     transition: transform 0.3s ease;
 }
 
+/* EXPLICATION : :hover = quand la souris passe dessus. Le lien devient or clair et son soulignement se deploie. */
 .nav-links a:hover {
     color: var(--or-clair);
 }
@@ -158,6 +207,11 @@ a:focus-visible, button:focus-visible, input:focus-visible {
     transform: scaleX(1);
 }
 
+/* EXPLICATION SECTION : le hero = le grand ecran d'accueil avec la devise, presque plein ecran. */
+/* min-height: 78vh = hauteur minimum de 78 pour cent de la hauteur de l'ecran (vh = hauteur d'ecran). */
+/* display: flex + align-items: center = le texte est centre en hauteur dans ce grand bloc. */
+/* overflow: hidden = tout ce qui depasse du bloc est cache, rien ne deborde sur les cotes. */
+/* Le fond empile deux halos (rouge en haut a droite, or en bas a gauche) sur un fondu noir. */
 /* ============================================================
    HERO ACCUEIL — la devise
    ============================================================ */
@@ -176,6 +230,9 @@ a:focus-visible, button:focus-visible, input:focus-visible {
     border-bottom: 1px solid var(--bordure);
 }
 
+/* EXPLICATION : ::before cree un decor avant le contenu du hero : ici de fines lignes horizontales facon ecran Animus. */
+/* inset: 0 = colle aux quatre cotes, donc couvre tout le hero. repeating-linear-gradient = un fondu qui se repete. */
+/* pointer-events: none = ce decor ne bloque pas les clics, la souris passe au travers. */
 /* Lignes de balayage Animus, très fines, sur tout le hero */
 .hero-animus::before {
     content: "";
@@ -191,6 +248,11 @@ a:focus-visible, button:focus-visible, input:focus-visible {
     pointer-events: none;
 }
 
+/* EXPLICATION : ::after du hero = le grand losange dore en filigrane a droite, dessine uniquement en CSS. */
+/* aspect-ratio: 1 = largeur et hauteur egales, donc un carre, tourne ensuite a 45 degres pour faire un losange. */
+/* transform: translateY(-50%) rotate(45deg) = monte de moitie de sa hauteur, puis tourne. translate = deplacer, rotate = tourner. */
+/* animation = mouvement automatique en boucle ; le scenario est decrit plus bas par @keyframes du meme nom. */
+/* box-shadow avec inset = ombre a l'interieur du carre, pour un effet de profondeur. */
 /* Grand losange du Credo dessiné en code, en filigrane à droite */
 .hero-animus::after {
     content: "";
@@ -209,11 +271,17 @@ a:focus-visible, button:focus-visible, input:focus-visible {
     pointer-events: none;
 }
 
+/* EXPLICATION : @keyframes = le scenario d'une animation, image par image. Ici le losange respire. */
+/* opacity = transparence : 0 invisible, 1 bien visible. 0 et 100 pour cent = debut et fin, 50 pour cent = milieu. */
+/* infinite dans la regle du dessus = l'animation recommence sans fin. ease-in-out = demarre et finit en douceur. */
 @keyframes respiration-animus {
     0%, 100% { opacity: 0.55; }
     50% { opacity: 1; }
 }
 
+/* EXPLICATION : le bloc de texte du hero. z-index: 2 le met devant les decors ::before et ::after. */
+/* max-width = largeur maximum : le texte ne s'etale pas sur tout l'ecran, il reste lisible. */
+/* L'animation montee-douce le fait apparaitre en montant legerement a l'arrivee sur la page. */
 .hero-inner {
     position: relative;
     z-index: 2;
@@ -221,6 +289,8 @@ a:focus-visible, button:focus-visible, input:focus-visible {
     animation: montee-douce 0.9s ease both;
 }
 
+/* EXPLICATION : scenario montee-douce : from = au depart (invisible, 26 pixels plus bas), to = a l'arrivee. */
+/* both dans animation = l'element garde l'etat de depart avant et l'etat final apres l'animation. */
 @keyframes montee-douce {
     from {
         opacity: 0;
@@ -232,6 +302,8 @@ a:focus-visible, button:focus-visible, input:focus-visible {
     }
 }
 
+/* EXPLICATION : la petite etiquette rouge au-dessus de la devise, avec un petit trait devant (::before). */
+/* display: flex + gap = le trait et le texte sont alignes en ligne avec un espace entre eux. */
 .tag-animus {
     display: flex;
     align-items: center;
@@ -250,6 +322,9 @@ a:focus-visible, button:focus-visible, input:focus-visible {
     background: linear-gradient(90deg, var(--accent), transparent);
 }
 
+/* EXPLICATION : le grand titre du hero. .hero-animus h1 = le titre h1 qui est dans le hero. */
+/* clamp(minimum, ideal, maximum) = taille qui grandit avec l'ecran sans devenir trop petite ni trop grande. */
+/* vw = pour cent de la largeur de l'ecran : sur telephone le titre retrecit tout seul. */
 .hero-animus h1 {
     font-size: clamp(2.3rem, 5.6vw, 3.9rem);
     line-height: 1.16;
@@ -257,6 +332,8 @@ a:focus-visible, button:focus-visible, input:focus-visible {
     text-shadow: 0 4px 34px rgba(0, 0, 0, 0.85);
 }
 
+/* EXPLICATION : la deuxieme ligne de la devise en or degrade. background-clip: text = le degrade ne colore que les lettres. */
+/* color: transparent = les lettres deviennent transparentes pour laisser voir le degrade derriere elles. */
 /* Deuxième ligne de la devise en or dégradé */
 .hero-animus h1 span {
     background: linear-gradient(92deg, #9a742f, var(--or-clair) 45%, var(--accent-secondaire) 80%);
@@ -265,6 +342,8 @@ a:focus-visible, button:focus-visible, input:focus-visible {
     color: transparent;
 }
 
+/* EXPLICATION : le paragraphe sous la devise, en gris clair, pas trop large pour rester lisible. */
+/* strong dedans = les mots importants en gras, remis en blanc pour ressortir. */
 .hero-texte {
     color: var(--texte-muted);
     font-size: 1.05rem;
@@ -276,6 +355,11 @@ a:focus-visible, button:focus-visible, input:focus-visible {
     color: var(--texte);
 }
 
+/* EXPLICATION : la rangee des deux boutons du hero, qui passe a la ligne sur petit ecran (flex-wrap). */
+/* display: inline-block = le bouton prend juste la place de son texte, mais accepte padding et marges. */
+/* clip-path: polygon(...) = on decoupe les coins du bouton en biseau, comme une lame. */
+/* Le bouton rouge a un degrade rouge et une ombre rouge lumineuse ; au survol il monte de 3 pixels. */
+/* filter: brightness = luminosite : au survol le bouton devient plus lumineux. */
 .hero-actions {
     display: flex;
     flex-wrap: wrap;
@@ -303,6 +387,7 @@ a:focus-visible, button:focus-visible, input:focus-visible {
     transform: translateY(-3px);
 }
 
+/* EXPLICATION : le deuxieme bouton, transparent avec juste un contour. Au survol, contour et texte deviennent or. */
 .btn-contour {
     display: inline-block;
     background-color: rgba(16, 20, 28, 0.55);
@@ -324,6 +409,9 @@ a:focus-visible, button:focus-visible, input:focus-visible {
     transform: translateY(-3px);
 }
 
+/* EXPLICATION SECTION : le conteneur central qui tient le contenu de chaque page, centre et pas trop large. */
+/* margin: 0 auto = aucun espace en haut et bas, et auto a gauche et droite : c'est ce qui centre le bloc. */
+/* scroll-margin-top = quand on saute vers une section par un lien, on laisse 96 pixels pour la barre du haut. */
 /* ============================================================
    CONTENEUR ET SECTIONS
    ============================================================ */
@@ -339,6 +427,8 @@ a:focus-visible, button:focus-visible, input:focus-visible {
     scroll-margin-top: 96px;
 }
 
+/* EXPLICATION : les titres de section : or clair, avec une barre rouge a gauche et une ligne degradee dessous. */
+/* Ces deux decors sont les ::before et ::after juste en dessous : aucun HTML en plus, que du CSS. */
 .conteneur h2 {
     position: relative;
     font-size: 1.8rem;
@@ -369,12 +459,19 @@ a:focus-visible, button:focus-visible, input:focus-visible {
     background: linear-gradient(90deg, var(--accent-secondaire), var(--bordure) 55%, transparent);
 }
 
+/* EXPLICATION : display: grid = ranger en grille (lignes et colonnes), la ou flex range en ligne. */
+/* grid-template-columns = les colonnes de la grille. repeat(auto-fit, minmax(300px, 1fr)) veut dire : */
+/* autant de colonnes que possible, chacune d'au moins 300 pixels, et elles se partagent la place restante (1fr). */
+/* Sur telephone il n'en tient qu'une : les cartes se mettent les unes sous les autres toutes seules. */
 .grille-deux {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
     gap: 1.8rem;
 }
 
+/* EXPLICATION : une carte lore (Assassins ou Templiers) : fond degrade sombre, bordure, trait rouge a gauche. */
+/* border-left = bordure seulement a gauche, plus epaisse et coloree : c'est la signature visuelle des cartes. */
+/* Au survol (:hover) la carte monte de 5 pixels et son ombre grandit : effet carte qui se souleve. */
 .carte-lore {
     position: relative;
     background: linear-gradient(160deg, var(--surface-hover), var(--surface) 55%, #0b0f16);
@@ -403,6 +500,8 @@ a:focus-visible, button:focus-visible, input:focus-visible {
     font-size: 0.96rem;
 }
 
+/* EXPLICATION SECTION : la recherche des jeux, le compteur de resultats et les boutons de filtres. */
+/* .barre-outils est en flex : recherche a gauche, compteur a droite, retour a la ligne si besoin. */
 /* ============================================================
    RECHERCHE, COMPTEUR ET FILTRES
    ============================================================ */
@@ -425,6 +524,10 @@ a:focus-visible, button:focus-visible, input:focus-visible {
     margin-bottom: 1.15rem;
 }
 
+/* EXPLICATION : le champ de recherche. flex: 1 1 320px = il grandit pour prendre la place libre, base 320 pixels. */
+/* border-radius: 999px = coins tellement arrondis que le champ devient une pilule ovale (corrige plus bas). */
+/* outline: none = on enleve le contour par defaut du navigateur, remplace par un halo or au :focus. */
+/* ::placeholder = le texte gris d'exemple dans le champ vide. :focus = quand on clique dedans pour ecrire. */
 .champ-recherche {
     flex: 1 1 320px;
     background-color: rgba(10, 13, 18, 0.85);
@@ -448,6 +551,7 @@ a:focus-visible, button:focus-visible, input:focus-visible {
     box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.55), 0 0 0 4px var(--or-glow);
 }
 
+/* EXPLICATION : le compteur (nombre de jeux affiches) en pastille or. white-space: nowrap = le texte ne se coupe pas. */
 .compteur-jeux {
     font-size: 0.82rem;
     font-weight: 700;
@@ -460,6 +564,9 @@ a:focus-visible, button:focus-visible, input:focus-visible {
     white-space: nowrap;
 }
 
+/* EXPLICATION : les boutons de filtres en pastilles. cursor: pointer = la souris devient une main, signe que c'est cliquable. */
+/* .filtre-btn.actif = le bouton qui a EN PLUS la classe actif, ajoute par le JavaScript : c'est le filtre choisi. */
+/* Deux classes collees sans espace = l'element doit avoir les deux a la fois. L'actif devient rouge lumineux. */
 .filtres-rapides {
     display: flex;
     flex-wrap: wrap;
@@ -492,6 +599,8 @@ a:focus-visible, button:focus-visible, input:focus-visible {
     box-shadow: 0 10px 26px var(--accent-glow);
 }
 
+/* EXPLICATION : le message quand aucun jeu ne correspond a la recherche. grid-column: 1 / -1 = il prend toute la largeur. */
+/* border dashed = bordure en pointilles. text-align: center = texte centre. */
 .message-vide {
     grid-column: 1 / -1;
     background-color: var(--surface);
@@ -502,6 +611,8 @@ a:focus-visible, button:focus-visible, input:focus-visible {
     color: var(--texte-muted);
 }
 
+/* EXPLICATION SECTION : la grille des cartes de jeux, chacune avec son illustration en fond. */
+/* auto-fill + minmax(278px, 1fr) = autant de colonnes de cartes d'au moins 278 pixels que l'ecran peut en tenir. */
 /* ============================================================
    GRILLE DES JEUX — cartes avec illustration
    ============================================================ */
@@ -512,6 +623,10 @@ a:focus-visible, button:focus-visible, input:focus-visible {
     gap: 1.45rem;
 }
 
+/* EXPLICATION : une carte de jeu cliquable. flex-direction: column = les elements se rangent en colonne, de haut en bas. */
+/* justify-content: flex-end = le texte est pousse en bas de la carte, par-dessus l'image. */
+/* background-size: cover = l'image couvre toute la carte sans se deformer. background-position = ou elle est cadree. */
+/* overflow: hidden = l'image et les reflets ne depassent pas des coins arrondis de la carte. */
 .bouton-jeu {
     position: relative;
     min-height: 268px;
@@ -532,6 +647,8 @@ a:focus-visible, button:focus-visible, input:focus-visible {
     animation: montee-douce 0.7s ease both;
 }
 
+/* EXPLICATION : :nth-child(2) = le deuxieme enfant, donc la deuxieme carte. animation-delay = retard avant de demarrer. */
+/* Chaque carte apparait un peu apres la precedente : c'est l'effet cascade a l'arrivee sur la page. */
 /* Apparition en cascade des cartes */
 .grille-14 .bouton-jeu:nth-child(2) { animation-delay: 0.05s; }
 .grille-14 .bouton-jeu:nth-child(3) { animation-delay: 0.10s; }
@@ -541,6 +658,10 @@ a:focus-visible, button:focus-visible, input:focus-visible {
 .grille-14 .bouton-jeu:nth-child(7) { animation-delay: 0.30s; }
 .grille-14 .bouton-jeu:nth-child(8) { animation-delay: 0.35s; }
 
+/* EXPLICATION : ::before de la carte = un voile noir degrade par-dessus l'image, plus sombre en bas. */
+/* Il sert a lire le titre en blanc. z-index: 1 le met devant l'image, mais derriere le texte (z-index: 2). */
+/* ::after juste dessous = le fin lisere colore en haut de la carte. var(--btn-accent, ...) a une couleur de secours. */
+/* La valeur apres la virgule dans var(...) est utilisee si la variable n'existe pas pour cette carte. */
 /* Voile sombre pour lire le texte par-dessus l'image */
 .bouton-jeu::before {
     content: "";
@@ -571,6 +692,8 @@ a:focus-visible, button:focus-visible, input:focus-visible {
     transition: opacity 0.32s ease;
 }
 
+/* EXPLICATION : au survol, la carte monte, sa bordure prend la couleur du jeu et un halo colore apparait. */
+/* Le voile ::before s'eclaircit un peu pour mieux voir l'image, et le texte Ouvrir glisse vers la droite. */
 .bouton-jeu:hover {
     transform: translateY(-7px);
     border-color: var(--btn-accent, var(--accent-secondaire));
@@ -593,6 +716,8 @@ a:focus-visible, button:focus-visible, input:focus-visible {
     opacity: 1;
 }
 
+/* EXPLICATION : le contenu texte de la carte (numero, titre, epoque, Ouvrir), devant le voile grace a z-index: 2. */
+/* .bouton-num = la pastille du numero, avec backdrop-filter: blur = flou derriere elle, effet verre. */
 .bouton-contenu {
     position: relative;
     z-index: 2;
@@ -630,6 +755,8 @@ a:focus-visible, button:focus-visible, input:focus-visible {
     text-shadow: 0 1px 6px rgba(0, 0, 0, 0.85);
 }
 
+/* EXPLICATION : le mot Ouvrir en bas de carte, en majuscules colorees. Au survol de la carte il avance de 6 pixels. */
+/* .bouton-jeu:hover .bouton-ouvrir = quand la CARTE est survolee, c'est le mot dedans qui bouge. */
 .bouton-ouvrir {
     display: inline-block;
     font-size: 0.76rem;
@@ -644,6 +771,8 @@ a:focus-visible, button:focus-visible, input:focus-visible {
     transform: translateX(6px);
 }
 
+/* EXPLICATION SECTION : la page detaillee d'un jeu (le dossier qui s'ouvre quand on clique une carte). */
+/* L'en-tete est une grande image avec voile sombre (::before) et le titre par-dessus, comme une affiche de cinema. */
 /* ============================================================
    PAGE DÉTAILLÉE (jeu.html)
    ============================================================ */
@@ -679,6 +808,8 @@ a:focus-visible, button:focus-visible, input:focus-visible {
     z-index: 1;
 }
 
+/* EXPLICATION : le texte de l'en-tete, devant le voile. Les badges en dessous sont des pastilles d'infos. */
+/* .badges-infos span = chaque pastille. strong dedans = le mot important en or. */
 .entete-dossier-contenu {
     position: relative;
     z-index: 2;
@@ -711,6 +842,9 @@ a:focus-visible, button:focus-visible, input:focus-visible {
     color: var(--or-clair);
 }
 
+/* EXPLICATION : les boites d'archive (donnees du jeu) en grille, puis la citation avec un grand guillemet decoratif. */
+/* small = le petit libelle en majuscules or. display: block = il prend toute la ligne, le texte passe dessous. */
+/* font-style: italic = texte en italique pour la citation. Le guillemet vient du ::before avec content. */
 /* Fiche données d'archive et citation */
 .grille-archive {
     display: grid;
@@ -770,6 +904,8 @@ a:focus-visible, button:focus-visible, input:focus-visible {
     opacity: 0.85;
 }
 
+/* EXPLICATION : la barre des chapitres, collee sous la barre du haut quand on defile (sticky, top: 74px). */
+/* Les boutons d'ancre sautent vers chaque chapitre. Au survol ils deviennent rouges et montent un peu. */
 /* Boutons d'accès rapide aux chapitres */
 .barre-ancres {
     position: sticky;
@@ -808,6 +944,8 @@ a:focus-visible, button:focus-visible, input:focus-visible {
     transform: translateY(-2px);
 }
 
+/* EXPLICATION : un bloc chapitre de la fiche : fond degrade, trait rouge en haut, coins arrondis, ombre. */
+/* scroll-margin-top: 150px = quand on saute vers ce chapitre, on s'arrete 150 pixels avant pour les barres collees. */
 .bloc-chapitre {
     background: linear-gradient(170deg, var(--surface-hover), var(--surface) 45%, #0b0f16);
     border: 1px solid var(--bordure);
@@ -833,6 +971,9 @@ a:focus-visible, button:focus-visible, input:focus-visible {
     color: #e8ecf3;
 }
 
+/* EXPLICATION : :first-of-type = le premier paragraphe du chapitre. ::first-letter = sa premiere lettre seulement. */
+/* float: left = la grande lettrine doree flotte a gauche et le texte coule autour d'elle, comme dans un vieux livre. */
+/* :last-child = le dernier paragraphe : on lui enleve sa marge du bas pour un bloc bien ferme. */
 /* Lettrine dorée au début de chaque chapitre */
 .bloc-chapitre p:first-of-type::first-letter {
     font-family: 'Cinzel', serif;
@@ -849,6 +990,7 @@ a:focus-visible, button:focus-visible, input:focus-visible {
     margin-bottom: 0;
 }
 
+/* EXPLICATION : la grille des personnages dans la fiche d'un jeu, cartes sombres avec trait rouge a gauche. */
 .grille-persos {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
@@ -881,6 +1023,7 @@ a:focus-visible, button:focus-visible, input:focus-visible {
     color: var(--texte-muted);
 }
 
+/* EXPLICATION : la navigation en bas de fiche : jeu precedent a gauche, jeu suivant a droite (space-between). */
 .nav-opus {
     display: flex;
     justify-content: space-between;
@@ -908,6 +1051,8 @@ a:focus-visible, button:focus-visible, input:focus-visible {
     box-shadow: 0 14px 32px rgba(0, 0, 0, 0.55), 0 0 24px -8px var(--accent-glow);
 }
 
+/* EXPLICATION SECTION : le pied de page, texte centre, avec une fine ligne degradee rouge et or au-dessus. */
+/* La ligne est le ::before : un decor de 1 pixel de haut, place en absolute tout en haut du pied de page. */
 /* ============================================================
    PIED DE PAGE
    ============================================================ */
@@ -931,6 +1076,10 @@ a:focus-visible, button:focus-visible, input:focus-visible {
     background: linear-gradient(90deg, transparent, var(--accent-secondaire), var(--accent), transparent);
 }
 
+/* EXPLICATION SECTION TELEPHONE : @media = des regles qui ne s'appliquent que sous condition. */
+/* max-width: 768px = seulement si l'ecran fait 768 pixels de large ou moins, donc telephones et petites tablettes. */
+/* Ici : liens du menu plus petits, hero moins haut, losange plus discret, cartes de jeux en une seule colonne. */
+/* Les regles du dessus restent valables : celles-ci remplacent seulement ce qu'elles redefinissent. */
 /* ============================================================
    TÉLÉPHONE
    ============================================================ */
@@ -982,6 +1131,9 @@ a:focus-visible, button:focus-visible, input:focus-visible {
     }
 }
 
+/* EXPLICATION : prefers-reduced-motion = le reglage de l'appareil qui demande moins d'animations. */
+/* Si la personne l'a active, toutes les animations et transitions deviennent quasi instantanees. !important = prioritaire. */
+/* Le defilement doux redevient un saut direct. C'est un respect du confort et de la sante des visiteurs. */
 /* Respect du réglage « réduire les animations » du téléphone/PC */
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {
@@ -995,6 +1147,10 @@ a:focus-visible, button:focus-visible, input:focus-visible {
     }
 }
 
+/* EXPLICATION SECTION : ameliorations ajoutees apres coup. Le CSS se lit de haut en bas : */
+/* quand le meme selecteur revient plus bas, la regle du bas complete ou remplace celle du haut. */
+/* C'est pour ca que certains blocs existent en plusieurs exemplaires dans ce fichier : ce sont des passes. */
+/* Premier effet : un reflet de lame incline (skewX = pencher) qui traverse la carte au survol. */
 /* ============================================================
    AMÉLIORATIONS SUPPLÉMENTAIRES — éclat, présentation, intrigue
    ============================================================ */
@@ -1017,6 +1173,8 @@ a:focus-visible, button:focus-visible, input:focus-visible {
     left: 125%;
 }
 
+/* EXPLICATION : le badge du type de jeu, colle en haut a droite de la carte en position absolute. */
+/* top et right disent la distance depuis le haut et depuis la droite de la carte. */
 /* Badge du type de jeu sur la carte (principal / spin-off) */
 .bouton-type {
     position: absolute;
@@ -1035,6 +1193,7 @@ a:focus-visible, button:focus-visible, input:focus-visible {
     backdrop-filter: blur(4px);
 }
 
+/* EXPLICATION : le titre du hero gagne un halo rouge qui respire en boucle de 6 secondes. */
 /* Titre du hero : halo rouge qui respire doucement */
 .hero-animus h1 {
     animation: halo-devise 6s ease-in-out infinite;
@@ -1045,6 +1204,8 @@ a:focus-visible, button:focus-visible, input:focus-visible {
     50% { text-shadow: 0 4px 34px rgba(0, 0, 0, 0.85), 0 0 42px rgba(200, 16, 46, 0.35); }
 }
 
+/* EXPLICATION : les blocs presentation, intrigue et enjeux de la fiche, chacun avec sa teinte de fond. */
+/* Seule la couleur du trait du haut et un leger halo de coin changent d'un bloc a l'autre. */
 /* Sections présentation / intrigue / enjeux de la fiche */
 .bloc-presentation {
     border-top-color: var(--accent-secondaire);
@@ -1068,6 +1229,8 @@ a:focus-visible, button:focus-visible, input:focus-visible {
         linear-gradient(170deg, var(--surface-hover), var(--surface) 45%, #0b0f16);
 }
 
+/* EXPLICATION : les pastilles des jeux lies, cliquables, qui se rangent en ligne et passent a la ligne si besoin. */
+/* Le badge de temps de lecture juste apres force sa bordure rouge avec !important = cette regle gagne toujours. */
 /* Jeux liés : pastilles cliquables */
 .jeux-lies {
     display: flex;
@@ -1100,6 +1263,9 @@ a:focus-visible, button:focus-visible, input:focus-visible {
     border-color: rgba(200, 16, 46, 0.65) !important;
 }
 
+/* EXPLICATION SECTION : la couche effets renforces. body::before = deux halos colores derriere tout le site. */
+/* position: fixed = colle a l'ecran, ne bouge pas quand on defile. z-index negatif = derriere le contenu. */
+/* Ils derivent lentement en boucle alternate : aller, puis retour, sans saut. */
 /* ============================================================
    COUCHE "OUF" — effets visuels renforcés (19 décembre)
    ============================================================ */
@@ -1123,6 +1289,8 @@ body::before {
     to   { transform: translate3d(2%, 2%, 0) scale(1.08); }
 }
 
+/* EXPLICATION : body::after = la fine grille Animus par-dessus le fond, qui glisse tres lentement. */
+/* background-position anime = c'est la position du fond qui bouge, pas un element. */
 /* Grille Animus qui glisse doucement */
 body::after {
     content: "";
@@ -1141,6 +1309,9 @@ body::after {
     to   { background-position: 0 560px, 560px 0; }
 }
 
+/* EXPLICATION : l'embleme de la Confrerie dans le hero : il flotte et grandit legerement en boucle. */
+/* mix-blend-mode: screen = l'image se fond dans le fond sombre, le noir de l'image devient transparent. */
+/* filter: drop-shadow = ombre qui suit la forme de l'image, ici un halo rouge et or autour de l'embleme. */
 /* Emblème de la Confrérie dans le hero : flotte, respire, halo rouge/or */
 .embleme-hero {
     display: block;
@@ -1157,6 +1328,8 @@ body::after {
     50%      { transform: translateY(-10px) scale(1.03); }
 }
 
+/* EXPLICATION : le grand titre avec un degrade or, rouge et blanc qui voyage dans les lettres. */
+/* background-size: 220 pour cent = le degrade est plus large que le texte, et son deplacement cree le voyage. */
 /* Grand titre : dégradé or/rouge/blanc qui voyage dans les lettres */
 .hero-animus h1 {
     background: linear-gradient(100deg, #f4f6fb 15%, #e9c979 38%, #ff3b57 55%, #f4f6fb 78%);
@@ -1173,6 +1346,8 @@ body::after {
     50%      { background-position: 100% 50%; }
 }
 
+/* EXPLICATION : la barre du haut en verre fume renforce, plus une ligne de lumiere qui voyage en dessous. */
+/* Le -webkit- devant backdrop-filter est la version pour Safari : meme effet, ecrit pour ce navigateur. */
 /* Barre du haut : verre fumé + ligne de lumière qui voyage en dessous */
 .topbar {
     backdrop-filter: blur(14px) saturate(1.3);
@@ -1198,6 +1373,10 @@ body::after {
     100% { background-position: 150% 0; }
 }
 
+/* EXPLICATION : les cartes de jeux en 3D. perspective sur la grille = la profondeur de la scene 3D. */
+/* transform-style: preserve-3d = la carte garde son relief. will-change = on previent le navigateur que ca va bouger. */
+/* L'inclinaison elle-meme est calculee par le JavaScript selon la position de la souris. */
+/* Au survol, background-size passe de 108 a 118 pour cent : l'image de la carte zoome doucement. */
 /* Cartes jeux : inclinaison 3D au survol (pilotée par le JS), image qui zoome,
    bordure lumineuse de la couleur du jeu, ombre portée profonde */
 .grille-14 { perspective: 1200px; }
@@ -1224,6 +1403,8 @@ body::after {
 
 .bouton-jeu:hover { background-size: 118%; }
 
+/* EXPLICATION : nouveau reflet de lame sur toute la carte : translateX(-120 pour cent) = cache a gauche, */
+/* et au survol translateX(120 pour cent) = il traverse jusqu'a droite. La transition rend le passage fluide. */
 /* Reflet de lame qui traverse la carte au survol */
 .bouton-jeu::after {
     content: "";
@@ -1237,6 +1418,8 @@ body::after {
 
 .bouton-jeu:hover::after { transform: translateX(120%); }
 
+/* EXPLICATION : le bouton rouge pulse doucement (son halo grandit et retrecit en boucle de 3,2 secondes). */
+/* Au survol les deux boutons montent et grossissent un peu : scale(1.02) = 2 pour cent plus grand. */
 /* Boutons : lueur qui pulse doucement, soulèvement au survol */
 .btn-rouge {
     box-shadow: 0 0 0 rgba(200, 16, 46, 0);
@@ -1253,6 +1436,9 @@ body::after {
     50%      { box-shadow: 0 8px 42px rgba(200, 16, 46, 0.65); }
 }
 
+/* EXPLICATION : les filtres se soulevent au survol, et le filtre actif brille avec un halo rouge. */
+/* inset dans box-shadow = l'ombre est a l'interieur, ici un fin liseret blanc dans la pastille active. */
+/* Juste apres : le champ de recherche gagne un halo dore quand on ecrit dedans (:focus). */
 /* Filtres : pastille active qui brille, survol qui soulève */
 .filtre-btn { transition: transform 0.2s ease, box-shadow 0.25s ease, background 0.25s ease; }
 .filtre-btn:hover { transform: translateY(-2px); }
@@ -1263,6 +1449,9 @@ body::after {
     box-shadow: 0 0 0 2px rgba(199, 158, 78, 0.75), 0 0 34px rgba(199, 158, 78, 0.30);
 }
 
+/* EXPLICATION : les cartes lore deviennent du verre sombre presque transparent, flou derriere (backdrop-filter). */
+/* Les titres de section et l'en-tete de fiche recoivent aussi leurs effets : image qui respire lentement. */
+/* respire-image : scale de 1 a 1.07 en 16 secondes, aller-retour, comme un lent zoom de cinema. */
 /* Cartes lore : verre sombre, bordure qui s'allume au survol */
 .carte-lore {
     background: linear-gradient(160deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.012));
@@ -1288,6 +1477,9 @@ body::after {
     to   { transform: scale(1.07); }
 }
 
+/* EXPLICATION : apparition au defilement. .reveler = etat de depart : invisible et 34 pixels plus bas. */
+/* Quand le JavaScript ajoute la classe visible, opacity passe a 1 et transform a none : la section apparait. */
+/* transform: none = aucun deplacement, l'element reprend sa place normale. */
 /* Apparition douce des sections quand on descend (classe ajoutée par le JS) */
 .reveler {
     opacity: 0;
@@ -1297,6 +1489,9 @@ body::after {
 
 .reveler.visible { opacity: 1; transform: none; }
 
+/* EXPLICATION TELEPHONE (768 pixels et moins) : effets alleges pour rester fluide sur mobile. */
+/* Embleme plus petit, pas de soulevement des cartes au toucher, grille de fond arretee. */
+/* Juste apres, le bloc reduced-motion coupe aussi toutes ces nouvelles animations si demande. */
 /* Téléphone : effets allégés pour rester fluide */
 @media (max-width: 768px) {
     .embleme-hero { width: 190px; }
@@ -1310,6 +1505,9 @@ body::after {
     .reveler { opacity: 1; transform: none; transition: none; }
 }
 
+/* EXPLICATION : le bloc Recit des fiches, teinte parchemin sombre, texte un peu plus grand et aere. */
+/* .carte-lore p + p = un paragraphe juste apres un autre paragraphe : on ajoute un espace entre eux. */
+/* Le signe + veut dire frere immediat : seulement celui qui suit directement. */
 /* Section Récit des fiches : teinte parchemin sombre, lettrine rouge */
 .bloc-recit {
     background: linear-gradient(165deg, rgba(199, 158, 78, 0.07), rgba(200, 16, 46, 0.05));
@@ -1327,6 +1525,8 @@ body::after {
 .carte-lore p { line-height: 1.8; }
 .carte-lore p + p { margin-top: 0.9rem; }
 
+/* EXPLICATION : le bouton Lire la suite des cartes lore. background: transparent = fond invisible, seul le contour se voit. */
+/* font: inherit = la police est heritee du parent, pour que le bouton ressemble au reste du texte. */
 /* Bouton Lire la suite des cartes lore */
 .btn-lire-suite {
     margin-top: 1rem;
@@ -1346,6 +1546,9 @@ body::after {
     box-shadow: 0 8px 22px rgba(199, 158, 78, 0.22);
 }
 
+/* EXPLICATION SECTION : chaque fiche prend les couleurs de son jeu, rangees dans --accent-jeu par le JavaScript. */
+/* color-mix = melanger deux couleurs, ici un peu de la couleur du jeu avec du transparent pour teinter le fond. */
+/* Tous les traits, titres, citations et survols de la fiche suivent cette couleur automatiquement. */
 /* ============================================================
    COULEURS PAR JEU : chaque fiche prend les couleurs de son jeu
    ============================================================ */
@@ -1369,6 +1572,9 @@ body::after {
 .lien-jeu-lie:hover { border-color: var(--accent-jeu, #c8102e); color: #fff; }
 .nav-opus a:hover { box-shadow: 0 10px 30px color-mix(in srgb, var(--accent-jeu, #c8102e) 50%, transparent); }
 
+/* EXPLICATION : :first-child = la premiere carte lore, :last-child = la derniere. Rouge a gauche, or a droite. */
+/* Juste apres : les transitions longues de 1,4 seconde pour que les couleurs vivantes changent en fondu doux. */
+/* cubic-bezier(...) = la courbe de vitesse du mouvement, un demarrage et une fin sur mesure. */
 /* Cartes lore de l'accueil : rouge Confrérie à gauche, or Templiers à droite */
 .grille-deux .carte-lore:first-child { border-left: 3px solid #c8102e; }
 .grille-deux .carte-lore:first-child h3 { color: #ff5b74; }
@@ -1389,6 +1595,9 @@ body::after {
 /* Fiche : fondu doux des couleurs qui changent */
 .bloc-chapitre, .bloc-chapitre h2, .citation-opus, .ancre-btn { transition: border-color 1.4s ease, color 1.4s ease, background 1.4s ease; }
 
+/* EXPLICATION : @property declare une variable comme vraie couleur, pour pouvoir l'animer en fondu progressif. */
+/* Sans ca, un changement de couleur de variable serait sec. syntax dit le type, initial-value la couleur de depart. */
+/* #detail-jeu = un id : le diese vise l'element unique qui porte cet identifiant dans le HTML. */
 /* Passage progressif des couleurs : le bleu devient vert en douceur (2,5 s) */
 @property --btn-accent { syntax: "<color>"; inherits: true; initial-value: #c8102e; }
 @property --lore-accent { syntax: "<color>"; inherits: true; initial-value: #c8102e; }
@@ -1400,6 +1609,8 @@ body::after {
 .bouton-ouvrir, .bouton-num, .grille-deux .carte-lore h3,
 .bloc-chapitre, .bloc-chapitre h2, .citation-opus { transition: color 2.5s ease, border-color 2.5s ease, background 2.5s ease; }
 
+/* EXPLICATION : le titre de la section lore suit la couleur vivante. Les corrections juste apres font gagner */
+/* cette couleur vivante sur le rouge et l'or de depart, car elles sont ecrites plus bas dans le fichier. */
 /* Titre "Dans l'Ombre de l'Histoire" : même couleur vivante progressive */
 #lore h2 { color: var(--lore-accent, #e9c979); transition: --lore-accent 2.5s ease, color 2.5s ease; }
 
@@ -1411,6 +1622,8 @@ body::after {
 .grille-deux .carte-lore:first-child:hover,
 .grille-deux .carte-lore:last-child:hover { box-shadow: 0 22px 48px rgba(0,0,0,.6), 0 0 36px -10px var(--lore-accent, #c8102e); }
 
+/* EXPLICATION SECTION : passe globale de finitions sur tout le site : defilement doux, selection rouge, citations. */
+/* La citation du pied de page change de couleur en fondu de 2,5 secondes, comme les cartes lore. */
 /* ============================================================
    PASSE GLOBALE — finitions de l'ensemble du site
    ============================================================ */
@@ -1427,6 +1640,8 @@ html { scroll-behavior: smooth; }
 }
 .pied-page { text-align: center; padding: 2.6rem 1.2rem 3rem; }
 
+/* EXPLICATION : soulignement degrade anime sous les titres de section, cree par ::after en display: block. */
+/* display: block = l'element prend toute la largeur disponible, comme un paragraphe. */
 /* Titres de section : soulignement dégradé animé */
 .section-bloc h2::after {
     content: "";
@@ -1438,6 +1653,8 @@ html { scroll-behavior: smooth; }
     animation: voyage-degrade 9s ease-in-out infinite;
 }
 
+/* EXPLICATION : la barre d'outils des jeux devient un panneau de verre fume avec bordure or et ombre. */
+/* Le compteur passe en or gras. Les cartes ont des coins plus doux et leur titre brille au survol. */
 /* Barre d'outils jeux : verre fumé, bordure lumineuse */
 .barre-outils {
     background: rgba(13, 17, 26, 0.72);
@@ -1455,6 +1672,8 @@ html { scroll-behavior: smooth; }
 .bouton-jeu:hover .bouton-titre { text-shadow: 0 0 22px rgba(255,255,255,.45); }
 .bouton-titre { transition: text-shadow .4s ease; }
 
+/* EXPLICATION : finitions de la fiche : en-tete arrondi seulement en bas (border-radius a 4 valeurs), badges en verre. */
+/* border-radius: 0 0 22px 22px se lit dans l'ordre : haut-gauche, haut-droite, bas-droite, bas-gauche. */
 /* Fiche : en-tête plus cinéma, badges verre */
 .entete-dossier { border-radius: 0 0 22px 22px; box-shadow: 0 30px 70px rgba(0,0,0,.65); }
 .badges-infos span {
@@ -1466,6 +1685,8 @@ html { scroll-behavior: smooth; }
 .bloc-chapitre { border-radius: 14px; box-shadow: 0 16px 40px rgba(0,0,0,.45); }
 .barre-ancres { backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
 
+/* EXPLICATION : nouvelle version du soulignement des liens du menu : il grandit de 0 a 100 pour cent de largeur. */
+/* Elle remplace l'ancienne version en scaleX, car elle est ecrite plus bas. Meme effet visuel, autre technique. */
 /* Liens du menu : soulignement qui grandit */
 .nav-links a { position: relative; }
 .nav-links a::after {
@@ -1475,6 +1696,7 @@ html { scroll-behavior: smooth; }
 }
 .nav-links a:hover::after { width: 100%; }
 
+/* EXPLICATION TELEPHONE (768 pixels et moins) : barre d'outils et filtres plus grands, faciles a toucher au doigt. */
 /* Téléphone : respirations et boutons plus grands */
 @media (max-width: 768px) {
     .barre-outils { padding: .9rem; border-radius: 14px; }
@@ -1482,6 +1704,8 @@ html { scroll-behavior: smooth; }
     .pied-page { padding-bottom: 4rem; }
 }
 
+/* EXPLICATION : les etiquettes Assassins et Templiers devant les citations du pied de page, rouge et or. */
+/* em = taille relative a la taille du texte autour : 0.82em = un peu plus petit que le texte voisin. */
 /* Étiquettes des camps devant les citations du pied de page */
 .camp-citation {
     font-family: Cinzel, serif;
@@ -1493,6 +1717,9 @@ html { scroll-behavior: smooth; }
 .camp-assassins { color: #ff5b74; }
 .camp-templiers { color: #e9c979; }
 
+/* EXPLICATION : halos au survol de la souris sur la devise, l'etiquette, les boutons et l'embleme du hero. */
+/* cursor: default = la fleche normale sur le titre, pas la main, car le titre n'est pas cliquable. */
+/* letter-spacing qui grandit au survol = les lettres de l'etiquette s'ecartent doucement. */
 /* Halo quand la souris passe : grande phrase du hero + boutons */
 .hero-animus h1 {
     transition: filter 0.45s ease, transform 0.45s ease;
@@ -1528,6 +1755,9 @@ html { scroll-behavior: smooth; }
     filter: drop-shadow(0 0 34px rgba(200, 16, 46, 0.85)) drop-shadow(0 0 90px rgba(199, 158, 78, 0.55));
 }
 
+/* EXPLICATION SECTION : la page Factions. Les boutons des factions en pastilles, chacune a sa couleur. */
+/* --faction-couleur est rangee par le JavaScript pour chaque bouton : bordure, halo et fond actif la suivent. */
+/* .bouton-faction.actif = la faction choisie : fond plein de sa couleur, texte noir pour rester lisible. */
 /* ===== Page Factions ===== */
 .intro-factions { color: #cbd5e1; max-width: 760px; }
 .boutons-factions {
@@ -1557,6 +1787,9 @@ html { scroll-behavior: smooth; }
     color: #050608;
     box-shadow: 0 0 22px var(--faction-couleur);
 }
+/* EXPLICATION : #detail-faction = la zone ou la fiche de la faction choisie s'affiche sous les boutons. */
+/* L'en-tete de faction est une grande image, texte pousse en bas (flex en colonne, justify-content: flex-end). */
+/* La devise et le titre prennent la couleur de la faction avec un halo de la meme couleur. */
 #detail-faction { margin-top: 26px; }
 .faction-entete {
     min-height: 340px;
@@ -1586,6 +1819,8 @@ html { scroll-behavior: smooth; }
     margin: 0;
     text-shadow: 0 2px 14px rgba(0,0,0,.9);
 }
+/* EXPLICATION : les blocs de texte d'une faction, puis la grille des soldats en cartes. */
+/* h4 = un titre de niveau 4, plus petit que h3. Le role du soldat est en couleur secondaire. */
 .bloc-faction {
     margin-top: 22px;
     padding: 24px 28px;
@@ -1629,6 +1864,7 @@ html { scroll-behavior: smooth; }
     font-weight: 600;
     margin: 0 0 8px;
 }
+/* EXPLICATION : les pastilles des jeux ou la faction apparait, cliquables, fond plein au survol. */
 .pastilles-jeux { display: flex; flex-wrap: wrap; gap: 10px; }
 .pastille-jeu {
     color: #e5e7eb;
@@ -1644,12 +1880,17 @@ html { scroll-behavior: smooth; }
     color: #050608;
     box-shadow: 0 0 20px var(--faction-couleur);
 }
+/* EXPLICATION TELEPHONE (640 pixels et moins, les petits ecrans) : en-tete de faction moins haute, */
+/* boutons plus grands a toucher, espaces reduits dans les blocs. */
 @media (max-width: 640px) {
     .faction-entete { min-height: 240px; padding: 20px; }
     .bloc-faction { padding: 18px; }
     .bouton-faction { padding: 12px 16px; }
 }
 
+/* EXPLICATION : le titre de la page Factions avec le degrade voyageur, comme le titre de l'accueil. */
+/* Les boutons et blocs apparaissent en montant (montee-douce). Un nouveau scenario du meme nom est defini ici. */
+/* Quand deux @keyframes portent le meme nom, c'est le dernier lu qui sert pour tout le site. */
 /* Page Factions : même niveau que le reste du site (couleurs fixes des factions) */
 .titre-factions {
     font-family: Cinzel, serif;
@@ -1679,6 +1920,9 @@ html { scroll-behavior: smooth; }
     to { opacity: 1; transform: translateY(0); }
 }
 
+/* EXPLICATION SECTION : finitions des factions. La barre des boutons devient collee (sticky) sous le menu. */
+/* max-height: 34vh + overflow-y: auto = si les boutons depassent, cette zone defile toute seule en hauteur. */
+/* scrollbar-width: thin = barre de defilement fine dans cette zone. Reflet de lame sur chaque bouton au survol. */
 /* ===== Factions : finitions soignées ===== */
 .boutons-factions {
     position: sticky;
@@ -1706,6 +1950,8 @@ html { scroll-behavior: smooth; }
 }
 .bouton-faction:hover::after { transform: translateX(120%); }
 .bouton-faction.actif { transform: translateY(-2px) scale(1.04); }
+/* EXPLICATION : l'en-tete de faction recoit un voile de lignes fines et un halo de sa couleur en bas (::before). */
+/* Le titre et la devise sont remis devant ce voile avec position: relative et z-index: 1. */
 .faction-entete { position: relative; overflow: hidden; }
 .faction-entete::before {
     content: "";
@@ -1724,6 +1970,8 @@ html { scroll-behavior: smooth; }
     transform: scale(1.015);
     transform-origin: left bottom;
 }
+/* EXPLICATION : les blocs de faction recoivent un trait lumineux anime en haut et un soulignement sous leur titre. */
+/* text-align: justify = texte justifie, bords bien droits. hyphens: auto = coupure des mots longs avec un tiret. */
 .bloc-faction { position: relative; overflow: hidden; }
 .bloc-faction::before {
     content: "";
@@ -1744,6 +1992,9 @@ html { scroll-behavior: smooth; }
     background: linear-gradient(90deg, var(--faction-couleur), transparent);
 }
 .bloc-faction p { text-align: justify; hyphens: auto; }
+/* EXPLICATION : les cartes soldats recoivent un trait colore en haut et un petit losange decoratif en coin. */
+/* Le losange est le content du ::before : un caractere affiche par le CSS, pas ecrit dans le HTML. */
+/* Sur telephone (640 pixels et moins) la barre des factions se resserre et le texte justifie redevient a gauche. */
 .carte-soldat {
     position: relative;
     border-top: 3px solid var(--faction-couleur);
@@ -1766,6 +2017,8 @@ html { scroll-behavior: smooth; }
     .bloc-faction::before { animation: none; }
 }
 
+/* EXPLICATION : le bouton de retour en bas de la page Factions, degrade de la couleur de la faction. */
+/* border: none = aucune bordure. Au survol il monte et son halo grandit. */
 .retour-factions { text-align: center; margin: 30px 0 10px; }
 .btn-retour-factions {
     font-family: Cinzel, serif;
@@ -1785,6 +2038,8 @@ html { scroll-behavior: smooth; }
     box-shadow: 0 18px 44px rgba(0,0,0,.6), 0 0 52px var(--faction-couleur);
 }
 
+/* EXPLICATION SECTION : la carte du monde. Le cadre est sombre avec halos rouge et or, coins arrondis. */
+/* La carte elle-meme est un dessin SVG : ses formes se colorent avec fill (remplissage) et stroke (contour). */
 /* ===== Carte du monde vivante ===== */
 .cadre-carte {
     position: relative;
@@ -1798,6 +2053,9 @@ html { scroll-behavior: smooth; }
         linear-gradient(180deg, #070a12, #04060a);
     box-shadow: 0 30px 80px rgba(0,0,0,.7), 0 0 60px rgba(200,16,46,.18);
 }
+/* EXPLICATION : #carte-svg = le dessin de la carte. touch-action: none = le doigt deplace la carte sans faire defiler la page. */
+/* cursor: grab = main ouverte, on peut attraper la carte. :active = pendant le clic, main fermee (grabbing). */
+/* .continent = les terres : remplissage or tres pale, contour or, leger halo. stroke-width = epaisseur du contour. */
 #carte-svg {
     display: block;
     width: 100%;
@@ -1813,6 +2071,10 @@ html { scroll-behavior: smooth; }
     stroke-linejoin: round;
     filter: drop-shadow(0 0 3px rgba(233,201,121,.45));
 }
+/* EXPLICATION : .trajet = les routes en pointilles roses entre les lieux. stroke-dasharray = taille des tirets. */
+/* L'animation deplace les tirets (stroke-dashoffset) : on dirait que le trajet voyage le long de la route. */
+/* .lieu = un point cliquable. .halo-lieu = son halo. .actif = le lieu choisi, halo plus fort, point plus gros. */
+/* .lieu.evenement = un lieu d'evenement, son halo pulse en boucle pour attirer l'oeil. */
 .trajet {
     fill: none;
     stroke: rgba(255, 91, 116, 0.65);
@@ -1840,6 +2102,9 @@ html { scroll-behavior: smooth; }
     0%, 100% { opacity: .25; }
     50% { opacity: .85; }
 }
+/* EXPLICATION : .nom-lieu = le nom ecrit sur la carte. paint-order: stroke = le contour sombre passe derriere les lettres. */
+/* Ca fait un liseret noir autour du texte blanc : le nom reste lisible par-dessus les continents. */
+/* Les boutons de zoom etaient d'abord poses sur la carte en absolute, en haut a droite. */
 .nom-lieu {
     fill: #f8fafc;
     font-family: Cinzel, serif;
@@ -1877,6 +2142,8 @@ html { scroll-behavior: smooth; }
     box-shadow: 0 0 20px rgba(233,201,121,.7), 0 0 44px rgba(200,16,46,.45);
     transform: translateY(-2px);
 }
+/* EXPLICATION : la legende sous la carte, puis le detail du lieu choisi : epoque, titre, evenement. */
+/* Sur telephone (640 pixels et moins) les boutons de zoom restent assez grands pour le doigt. */
 .legende-carte {
     margin: 0;
     padding: 10px 18px;
@@ -1904,6 +2171,9 @@ html { scroll-behavior: smooth; }
     .trajet, .lieu.evenement .halo-lieu { animation: none; }
 }
 
+/* EXPLICATION : correction : les boutons de la carte sortent du cadre, au-dessus, pour ne cacher aucun point. */
+/* position: static = placement normal dans la page, on annule l'absolute d'avant. C'est le placement par defaut. */
+/* Sur telephone ils se centrent et se partagent la largeur (flex: 1 chacun). */
 /* Carte : boutons hors de la carte, rien ne cache les points */
 .barre-carte {
     display: flex;
@@ -1924,6 +2194,7 @@ html { scroll-behavior: smooth; }
     .barre-carte .controles-carte button { flex: 1; }
 }
 
+/* EXPLICATION : reglages fins des etiquettes de la carte : noms plus lisibles, halos plus discrets. */
 /* Carte : étiquettes fines et lisibles, halos discrets */
 .nom-lieu {
     letter-spacing: 0.04em;
@@ -1933,6 +2204,10 @@ html { scroll-behavior: smooth; }
 .lieu.actif .halo-lieu { opacity: .45; }
 .point-lieu { stroke-width: 0.6; }
 
+/* EXPLICATION SECTION : carte refaite. D'abord carte a gauche et ville presentee a droite en grille. */
+/* grid-template-columns avec 370px = une colonne fixe de 370 pixels pour le detail, le reste pour la carte. */
+/* .zone-clic = une zone invisible plus grande autour du point, pour cliquer facilement, surtout au doigt. */
+/* pointer-events: all sur elle, et none sur le halo : c'est la zone qui recoit le clic, pas le decor. */
 /* ===== Carte refaite : carte à gauche, ville présentée à droite ===== */
 .grille-carte {
     display: grid;
@@ -1985,6 +2260,9 @@ html { scroll-behavior: smooth; }
     pointer-events: none;
     transition: opacity .25s;
 }
+/* EXPLICATION : le panneau de detail du lieu, et chaque ville presentee avec un trait de sa couleur a gauche. */
+/* .ville-presentee + .ville-presentee = une ville juste apres une autre : grand espace entre les deux. */
+/* Sous 980 pixels (tablette et telephone) la grille passe en une colonne : carte dessus, detail dessous. */
 .detail-lieu {
     position: sticky;
     top: 92px;
@@ -2019,6 +2297,10 @@ html { scroll-behavior: smooth; }
     .detail-lieu { position: static; max-height: none; overflow: visible; }
 }
 
+/* EXPLICATION SECTION : passe soignee de la carte : cadre avec ligne de lumiere animee en haut (::before). */
+/* Les boutons de controle deviennent des pastilles de verre, la legende des pastilles bordees. */
+/* #legende-evenement = la pastille evenement en rose. Le detail recoit un halo de coin colore. */
+/* Chaque ville presentee apparait en montant, avec un petit retard selon sa place (:nth-child). */
 /* ===== Carte : passe CSS soignée ===== */
 .cadre-carte {
     position: relative;
@@ -2061,6 +2343,8 @@ html { scroll-behavior: smooth; }
 .point-lieu { filter: drop-shadow(0 0 4px currentColor); }
 .lieu:hover .point-lieu { stroke: #e9c979; }
 .nom-lieu { letter-spacing: .05em; }
+/* EXPLICATION : les boutons de controle de la carte en pastilles de verre, au-dessus du cadre. */
+/* Au survol, halo or. Les continents et trajets juste au-dessus recoivent leurs reglages fins de contour. */
 .barre-carte .controles-carte {
     gap: 8px;
     padding: 6px;
@@ -2085,6 +2369,7 @@ html { scroll-behavior: smooth; }
     border-color: #e9c979;
     box-shadow: 0 8px 22px rgba(0,0,0,.5), 0 0 18px rgba(233,201,121,.35);
 }
+/* EXPLICATION : la legende de la carte en pastilles bordees, et le panneau de detail avec son halo de coin. */
 .legende-carte {
     margin: 12px 4px 0;
     padding: 10px 14px;
@@ -2107,6 +2392,8 @@ html { scroll-behavior: smooth; }
     margin: -6px 0 16px;
     background: linear-gradient(90deg, transparent, #c8102e, #e9c979, transparent);
 }
+/* EXPLICATION : chaque ville presentee apparait en montant, avec un retard selon sa place dans la liste. */
+/* Le titre du lieu est grand, l'evenement en rose clair, et les pastilles de jeux sont cliquables. */
 .ville-presentee { animation: ville-arrive .45s ease both; }
 .ville-presentee:nth-child(2) { animation-delay: .08s; }
 .ville-presentee:nth-child(3) { animation-delay: .16s; }
@@ -2143,6 +2430,8 @@ html { scroll-behavior: smooth; }
     .cadre-carte::before, .ville-presentee { animation: none; }
 }
 
+/* EXPLICATION SECTION : la carte en grand. :fullscreen = quand le cadre est en plein ecran (bouton agrandir). */
+/* En plein ecran la carte peut prendre 86 pour cent de la hauteur de l'ecran (86vh). */
 /* ===== Carte en grand ===== */
 .conteneur-carte {
     max-width: 1760px;
@@ -2165,6 +2454,9 @@ html { scroll-behavior: smooth; }
     .grille-carte { grid-template-columns: 1fr; }
 }
 
+/* EXPLICATION SECTION : choix final, la carte prend toute la largeur et la presentation passe en dessous. */
+/* La grille passe a une seule colonne (1fr). Le bouton retour a la carte est centre et bien visible. */
+/* Les sous-titres Dans le jeu et A retenir sont des h4 or en majuscules espacees. */
 /* ===== Carte pleine largeur, présentation en dessous ===== */
 .grille-carte { grid-template-columns: 1fr; }
 .detail-lieu {
@@ -2210,6 +2502,8 @@ html { scroll-behavior: smooth; }
     border-bottom: 1px solid rgba(233,201,121,.30);
 }
 
+/* EXPLICATION SECTION : perfectionnement final de tout le site, puis de l'onglet Carte en particulier. */
+/* Barre de defilement refaite, contour de focus or pour le clavier, selection rouge confirmee. */
 /* ===== Perfectionnement final : tout le site + onglet Carte ===== */
 html { scroll-behavior: smooth; }
 body {
@@ -2230,6 +2524,9 @@ body {
     border-radius: 999px;
     border: 2px solid #07090f;
 }
+/* EXPLICATION : l'onglet actif du menu est souligne or. [aria-current] = selecteur d'attribut : */
+/* il vise le lien qui porte cette etiquette dans le HTML, celle qui dit page actuelle. */
+/* Les paragraphes recoivent un rythme regulier. text-wrap: balance = les titres se repartissent sur des lignes equilibrees. */
 /* Barre du haut : onglet actif souligné or, liens qui respirent */
 .nav-links { flex-wrap: wrap; gap: 6px 22px; }
 .nav-links a { padding: 8px 2px; transition: color .2s, text-shadow .2s; }
@@ -2249,6 +2546,8 @@ h1, h2, h3, h4 { text-wrap: balance; }
     border-top: 1px solid rgba(233,201,121,.22);
     color: #b9b2a0;
 }
+/* EXPLICATION : meme langage visuel partout : coins arrondis pareils, transitions pareilles sur boutons et cartes. */
+/* button font-family: inherit = les boutons prennent la police du site au lieu de celle par defaut du navigateur. */
 /* Boutons et cartes : même langage visuel */
 button { font-family: inherit; }
 .bouton-jeu, .carte-lore, .bloc-faction, .detail-lieu, .cadre-carte {
@@ -2261,6 +2560,9 @@ button { font-family: inherit; }
     min-height: 52px;
     font-size: 1rem;
 }
+/* EXPLICATION : reglages de l'onglet Carte. aspect-ratio: 2 / 1 = la carte garde toujours le format 2 fois plus large que haute. */
+/* ch = largeur d'un caractere : 92ch limite les lignes de texte a environ 92 caracteres, confortable a lire. */
+/* Sous 760 pixels, la carte et son detail se resserrent pour le telephone. */
 /* --- Onglet Carte, dans sa totalité --- */
 .conteneur-carte .section-bloc { padding-top: 8px; }
 .conteneur-carte .tag-animus { letter-spacing: .22em; }
@@ -2293,6 +2595,9 @@ button { font-family: inherit; }
     }
 }
 
+/* EXPLICATION SECTION : l'atelier Cree ton Assassin, dessin a gauche et choix de personnalisation a droite. */
+/* Le dessin est un SVG comme la carte. Les boutons d'action et les choix sont des pastilles cliquables. */
+/* .choix-atelier.actif = le choix selectionne, entoure de rouge lumineux pour le reconnaitre. */
 /* ===== Atelier : crée ton Assassin ===== */
 .grille-atelier {
     display: grid;
@@ -2348,6 +2653,8 @@ button { font-family: inherit; }
 }
 .choix-atelier:hover { transform: translateY(-2px); box-shadow: 0 0 16px rgba(233,201,121,.35); }
 .choix-atelier.actif { border-color: #fff; box-shadow: 0 0 0 2px #c8102e, 0 0 20px rgba(200,16,46,.55); }
+/* EXPLICATION : le formulaire d'identite de l'assassin : etiquettes et champs empiles en grille avec espaces. */
+/* label = l'etiquette d'un champ. Sous 980 pixels, dessin et panneau passent l'un sous l'autre. */
 .identite-atelier { display: grid; gap: 12px; }
 .identite-atelier label { display: grid; gap: 6px; font-weight: 600; color: #e8e2d2; }
 .identite-atelier input {
@@ -2365,6 +2672,9 @@ button { font-family: inherit; }
     .cadre-assassin { position: static; }
 }
 
+/* EXPLICATION : l'assassin vivant : il respire, un anneau Animus tourne lentement derriere lui (rotate 360 degres). */
+/* transform-origin = le point autour duquel ca tourne ou grandit, ici le centre du personnage. */
+/* Les particules montent en boucle, la lame se deploie d'un coup sec avec un leger rebond (cubic-bezier). */
 /* Atelier vivant : respiration, particules, lame, reflets */
 .assassin-vivant { transform-origin: 200px 300px; animation: respiration 4.6s ease-in-out infinite; }
 @keyframes respiration {
@@ -2383,6 +2693,8 @@ button { font-family: inherit; }
     from { transform: translateY(-34px) scaleY(.25); opacity: .2; }
     to { transform: none; opacity: 1; }
 }
+/* EXPLICATION : le cadre du dessin reste colle (sticky) pendant qu'on choisit a droite, avec un reflet qui passe. */
+/* :active sur les boutons = pendant le clic ou le toucher, le bouton s'ecrase un peu : scale(0.96). */
 .cadre-assassin { position: sticky; overflow: hidden; }
 .cadre-assassin::after {
     content: "";
@@ -2397,6 +2709,9 @@ button { font-family: inherit; }
     .assassin-vivant, .anneau-animus, .particule, .lame-deployee { animation: none; }
 }
 
+/* EXPLICATION SECTION : la frise chronologique. Barre de recherche, compteur et filtres par ere en haut. */
+/* .filtre-ere.actif = l'ere choisie, en rouge. La zone de frise a une ligne centrale degradee rouge et or. */
+/* .frise-remplissage = la partie de la ligne qui se remplit au fur et a mesure qu'on descend. */
 /* ===== Frise chronologique vivante ===== */
 .barre-frise {
     display: flex;
@@ -2420,6 +2735,8 @@ button { font-family: inherit; }
     gap: 10px;
     margin-top: 16px;
 }
+/* EXPLICATION : les boutons de filtre par ere de la frise, en pastilles. Au survol ils montent, l'actif devient rouge. */
+/* .compteur-frise juste au-dessus affiche combien d'evenements sont montres, en or. */
 .filtre-ere {
     font-family: Cinzel, serif;
     font-weight: 700;
@@ -2444,6 +2761,8 @@ button { font-family: inherit; }
     color: #fff;
     box-shadow: 0 0 22px rgba(200, 16, 46, 0.55);
 }
+/* EXPLICATION : la zone de la frise et sa ligne centrale. .frise-ligne est le rail, place au centre en absolute. */
+/* left: 50 pour cent + translateX(-50 pour cent) = exactement au milieu, quelle que soit la largeur de l'ecran. */
 .frise-zone {
     position: relative;
     max-width: 1080px;
@@ -2468,6 +2787,8 @@ button { font-family: inherit; }
     box-shadow: 0 0 16px rgba(200, 16, 46, 0.8);
     transition: height 0.15s linear;
 }
+/* EXPLICATION : les etiquettes d'ere sur la ligne. .visible = quand le JavaScript la montre au defilement. */
+/* Au depart elles sont transparentes et decalees ; visibles, elles prennent leur place en douceur. */
 .frise-ere {
     position: relative;
     text-align: center;
@@ -2493,6 +2814,9 @@ button { font-family: inherit; }
     padding: 10px 26px;
     box-shadow: 0 0 26px color-mix(in srgb, var(--evt) 45%, transparent);
 }
+/* EXPLICATION : les cartes d'evenements de la frise, en alternance a gauche (.gauche) et a droite (.droite). */
+/* Elles arrivent en glissant depuis leur cote quand elles deviennent visibles. Au survol, halo or. */
+/* .frise-point = le point sur la ligne centrale, place en absolute du cote de la ligne selon la carte. */
 .frise-carte {
     position: relative;
     width: calc(50% - 46px);
@@ -2534,6 +2858,8 @@ button { font-family: inherit; }
 .frise-carte.droite .frise-point {
     left: -55px;
 }
+/* EXPLICATION : l'annee en grand or, le titre, le lieu en rouge clair, le texte, puis le jeu concerne. */
+/* a.frise-jeu = un lien qui porte la classe frise-jeu : balise et classe collees, les deux a la fois. */
 .frise-annee {
     font-family: Cinzel, serif;
     font-weight: 800;
@@ -2588,6 +2914,8 @@ a.frise-jeu:hover {
     font-family: Cinzel, serif;
     padding: 50px 0;
 }
+/* EXPLICATION TELEPHONE (760 pixels et moins) : la frise passe sur un seul cote, ligne a gauche. */
+/* Toutes les cartes prennent la largeur restante, plus d'alternance gauche-droite, sinon c'est illisible. */
 @media (max-width: 760px) {
     .frise-ligne {
         left: 14px;
@@ -2623,6 +2951,9 @@ a.frise-jeu:hover {
     }
 }
 
+/* EXPLICATION : les images generees de la frise, elles aussi en alternance gauche et droite dans le flux. */
+/* figure et figcaption : l'image et sa legende. object-fit quand il apparait = comment l'image remplit son cadre. */
+/* .fondu = l'image change en fondu quand le JavaScript remplace une illustration par une autre. */
 /* Images generees de la frise : alternees gauche / droite dans le flux */
 .frise-image {
     position: relative;
@@ -2683,6 +3014,7 @@ a.frise-jeu:hover {
 .frise-image.droite .frise-point {
     left: -55px;
 }
+/* EXPLICATION TELEPHONE (760 pixels et moins) : les images de la frise suivent la ligne a gauche comme les cartes. */
 @media (max-width: 760px) {
     .frise-image {
         width: calc(100% - 52px);
@@ -2710,6 +3042,9 @@ a.frise-jeu:hover {
     }
 }
 
+/* EXPLICATION SECTION : la page Personnages. Filtres par camp, grille de cartes, fiche detaillee dessous. */
+/* Chaque carte montre camp, nom, titre, affiliation et arme, avec un trait de la couleur du personnage. */
+/* #fiche-perso = la zone de la fiche ouverte. scroll-margin-top laisse la place pour la barre du haut. */
 /* ===== Page Personnages ===== */
 .filtre-camp {
   font-family: Cinzel, serif; font-weight: 700; letter-spacing: .04em;
@@ -2737,11 +3072,16 @@ a.frise-jeu:hover {
   border-color: var(--perso-couleur, #c79e4e);
   box-shadow: 0 16px 34px rgba(0,0,0,.55), 0 0 24px var(--perso-couleur, #c79e4e);
 }
+/* EXPLICATION : les lignes d'une carte personnage : camp en petites majuscules, nom en Cinzel, titre en italique or. */
+/* L'arme est separee par un fin trait en haut (border-top) et en gris discret. */
 .perso-camp { font-family: Cinzel, serif; font-size: .72rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
 .perso-nom { font-family: Cinzel, serif; font-size: 1.18rem; font-weight: 700; color: #fff; line-height: 1.25; }
 .perso-titre { color: #e9c979; font-style: italic; }
 .perso-affiliation { color: #b9b3a4; font-size: .9rem; }
 .perso-arme { color: #8f8a7c; font-size: .85rem; border-top: 1px solid rgba(199,158,78,.18); padding-top: .45rem; margin-top: .3rem; }
+/* EXPLICATION : la fiche complete d'un personnage : grande carte sombre, citation, paragraphes justifies. */
+/* Les boutons precedent et suivant sont aux deux bouts (space-between) et passent a la ligne sur telephone. */
+/* Sous 700 pixels, la grille des personnages se resserre pour les petits ecrans. */
 #fiche-perso { scroll-margin-top: 96px; margin: 1.6rem 0; }
 .fiche-perso-carte {
   background: linear-gradient(165deg, rgba(24,28,42,.95), rgba(8,10,16,.97));
@@ -2773,6 +3113,8 @@ a.frise-jeu:hover {
   .fiche-perso-nav button { flex: 1; padding: .85rem .5rem; }
 }
 
+/* EXPLICATION SECTION : passe soignee des personnages. Recherche avec halo or au :focus. */
+/* #recherche-persos = le champ vise par son id. Reflet de lame sur les filtres au survol. */
 /* ===== Personnages : passe soignée ===== */
 #recherche-persos {
   width: min(640px, 100%); font-size: 1.05rem; color: #fff;
@@ -2790,11 +3132,16 @@ a.frise-jeu:hover {
   transform: skewX(-20deg); transition: left .55s ease;
 }
 .filtre-camp:hover::after { left: 130%; }
+/* EXPLICATION : chaque camp a sa couleur de filtre actif, vise par son attribut data-camp dans le HTML. */
+/* [data-camp=templiers] par exemple ne vise que le bouton des Templiers. Assassins rouge, Templiers or, etc. */
 .filtre-camp[data-camp="assassins"].actif { background: linear-gradient(135deg, #c8102e, #7f1d1d); border-color: #ff5b74; }
 .filtre-camp[data-camp="templiers"].actif { background: linear-gradient(135deg, #c79e4e, #8a6a2a); border-color: #e9c979; color: #171106; }
 .filtre-camp[data-camp="allies"].actif { background: linear-gradient(135deg, #0284c7, #0c4a6e); border-color: #38bdf8; }
 .filtre-camp[data-camp="antagonistes"].actif { background: linear-gradient(135deg, #be185d, #500724); border-color: #f472b6; }
 .filtre-camp[data-camp="isu-present"].actif { background: linear-gradient(135deg, #e2e8f0, #94a3b8); border-color: #fff; color: #0f172a; }
+/* EXPLICATION : les cartes personnages recoivent un halo de leur couleur (::before) et un reflet (::after). */
+/* Au survol le nom brille de la couleur du personnage. La fiche recoit le meme traitement. */
+/* Les sous-titres de la fiche ont un petit soulignement degrade cree par ::after. */
 .carte-perso { position: relative; overflow: hidden; animation: villeArrivee .55s ease both; }
 .carte-perso::before {
   content: ""; position: absolute; inset: 0; pointer-events: none;
@@ -2828,6 +3175,9 @@ a.frise-jeu:hover {
   .carte-perso, .fiche-perso-carte::before { animation: none; }
 }
 
+/* EXPLICATION SECTION : perfection des personnages. Bouton hasard rouge, contours de focus bien visibles. */
+/* .perso-arme::before ajoute une petite epee devant l'arme, affichee par le CSS seul. */
+/* La fiche est limitee a 880 pixels et centree. Sous 700 pixels, ajustements telephone. */
 /* ===== Personnages : perfection ===== */
 .filtres-frise {
   position: sticky; top: 64px; z-index: 20;
@@ -2851,6 +3201,8 @@ a.frise-jeu:hover {
   .filtre-camp { padding: .55rem .8rem; font-size: .85rem; }
 }
 
+/* EXPLICATION SECTION : effets globaux comme l'accueil, appliques a tout le site. */
+/* @property declare les couleurs vivantes des personnages pour des fondus progressifs de 2,5 secondes. */
 /* ===== Effets globaux, comme l'accueil, sur tout le site ===== */
 @property --perso-couleur { syntax: "<color>"; inherits: true; initial-value: #c79e4e; }
 @property --couleur-vivante { syntax: "<color>"; inherits: true; initial-value: #c79e4e; }
@@ -2865,6 +3217,8 @@ a.frise-jeu:hover {
 .titre-factions { transition: transform .35s ease, filter .35s ease; }
 .tag-animus:hover { text-shadow: 0 0 16px rgba(255, 91, 116, .9); letter-spacing: .22em; }
 .tag-animus { transition: text-shadow .35s ease, letter-spacing .35s ease; }
+/* EXPLICATION : .a-reveler = meme principe que .reveler : invisible et plus bas, puis .visible l'affiche. */
+/* C'est le JavaScript qui ajoute visible quand l'element entre dans l'ecran pendant le defilement. */
 .a-reveler { opacity: 0; transform: translateY(26px); transition: opacity .7s ease, transform .7s ease; }
 .a-reveler.visible { opacity: 1; transform: none; }
 .carte-perso.a-reveler.visible:hover { transform: translateY(-5px); }
@@ -2872,6 +3226,10 @@ a.frise-jeu:hover {
   .a-reveler { opacity: 1; transform: none; transition: none; }
 }
 
+/* EXPLICATION SECTION : finitions. Bouton menu telephone cache sur ordinateur, fleche retour en haut. */
+/* .fleche-retour est en position fixed en bas a droite, invisible, puis .visible la montre apres defilement. */
+/* pointer-events: none quand elle est cachee : elle ne bloque pas les clics dans le coin. */
+/* .archive-introuvable = le message centre quand un jeu ou un personnage demande n'existe pas. */
 /* ===== Finitions : menu téléphone, flèche, archive introuvable ===== */
 .bouton-menu { display: none; }
 .fleche-retour {
@@ -2888,6 +3246,8 @@ a.frise-jeu:hover {
 .archive-introuvable { text-align: center; padding: 4rem 1rem; }
 .archive-introuvable h2 { font-family: Cinzel, serif; font-size: clamp(1.8rem, 5vw, 3rem); color: #fff; }
 .archive-introuvable p { color: #b9b3a4; margin: 1rem auto 2rem; max-width: 520px; line-height: 1.7; }
+/* EXPLICATION TELEPHONE (860 pixels et moins) : le bouton menu apparait et les liens du haut se replient. */
+/* C'est le seuil du menu telephone : en dessous de 860 pixels de large, on passe en mode mobile. */
 @media (max-width: 860px) {
   .bouton-menu {
     display: flex; flex-direction: column; justify-content: center; gap: 6px;
@@ -2908,6 +3268,10 @@ a.frise-jeu:hover {
   .nav-links.menu-ouvert a { padding: .8rem 1rem; font-size: 1.05rem; }
 }
 
+/* EXPLICATION SECTION : la barre de recherche soignee, partout sur le site. */
+/* input[type=search] = les champs de type recherche, vises par leur attribut type dans le HTML. */
+/* Rectangle aux coins doux, bordure or, halo au survol et plus fort quand on ecrit dedans (:focus). */
+/* Le petit bouton croix pour effacer la recherche est aussi recolore. Compteurs en or gras. */
 /* ===== Barre de recherche soignée, partout ===== */
 .barre-recherche-frise, .barre-outils {
   display: flex; flex-direction: column; align-items: center; gap: .7rem;
@@ -2966,6 +3330,7 @@ input[type="search"]::-webkit-search-cancel-button {
   }
 }
 
+/* EXPLICATION : classes retrouvees a la reverification : suite des cartes lore et bouton retour generique. */
 /* Classes retrouvées à la revérification */
 .lore-suite { margin-top: .8rem; }
 .btn-retour {
@@ -2977,6 +3342,9 @@ input[type="search"]::-webkit-search-cancel-button {
 }
 .btn-retour:hover { color: #fff; transform: translateY(-2px); box-shadow: 0 10px 26px rgba(0,0,0,.5), 0 0 18px rgba(199,158,78,.4); }
 
+/* EXPLICATION SECTION : corrections apres captures d'ecran. Barre d'outils recentree, recherche a bonne taille. */
+/* #boutons-factions defile horizontalement si besoin, avec sa propre fine barre de defilement. */
+/* overflow-x: auto = defilement seulement de gauche a droite quand ca depasse en largeur. */
 /* ===== Corrections captures : recherche, factions ===== */
 .barre-outils { align-items: center; }
 .barre-outils input[type="search"], .champ-recherche {
@@ -2992,6 +3360,7 @@ input[type="search"]::-webkit-search-cancel-button {
   background: linear-gradient(180deg, #c8102e, #7f1d1d); border-radius: 8px;
 }
 
+/* EXPLICATION : taille normale forcee pour la recherche, couleurs gardees. Sous 700 pixels elle prend toute la largeur. */
 /* Barre de recherche : taille normale forcée, couleurs gardées */
 .barre-outils input[type="search"], .barre-recherche-frise input[type="search"],
 input.champ-recherche {
@@ -3008,6 +3377,7 @@ input.champ-recherche {
   input.champ-recherche { height: 54px !important; min-height: 54px !important; max-height: 54px !important; }
 }
 
+/* EXPLICATION : la barre de tri des jeux : etiquette Trier par et boutons de tri, actif en rouge. */
 /* Barre de tri des jeux */
 .tri-jeux {
   display: flex; flex-wrap: wrap; gap: .6rem; align-items: center;
@@ -3024,6 +3394,9 @@ input.champ-recherche {
 .tri-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(0,0,0,.5), 0 0 18px rgba(199,158,78,.35); }
 .tri-btn.actif { background: linear-gradient(135deg, #c8102e, #7f1d1d); color: #fff; border-color: #ff5b74; }
 
+/* EXPLICATION SECTION : passe accroche, des boutons et couleurs qui attirent l'oeil sans repousser. */
+/* :root recoit une encre de texte plus chaude. Les boutons principaux deviennent plus lumineux et gros. */
+/* Les filtres inactifs restent discrets, l'actif ressort en rouge plein : on voit tout de suite le choix fait. */
 /* ===== Passe accroche : boutons et couleurs qui attirent sans repousser ===== */
 :root {
   --rouge-confrerie: #d61c3c;
@@ -3066,6 +3439,8 @@ body { color: var(--encre); }
   color: #fff; border-color: rgba(255,120,140,.7);
   box-shadow: 0 10px 26px rgba(200,16,46,.42);
 }
+/* EXPLICATION : les liens du menu recoivent un soulignement qui grandit depuis le centre, onglet actif souligne. */
+/* Les cartes de jeux gagnent un halo au survol. Les titres s'equilibrent, les paragraphes respirent. */
 .nav-links a {
   position: relative; color: #d8d2c2; text-decoration: none;
   font-family: Cinzel, serif; font-weight: 700; letter-spacing: .04em;
@@ -3092,6 +3467,8 @@ p { line-height: 1.75; }
   .btn-rouge, .btn-contour, .filtre-btn, .tri-btn, .nav-links a::after { transition: none; }
 }
 
+/* EXPLICATION : panneau de choix unique qui regroupe filtres par epoque et tri, centre, en verre sombre. */
+/* .ligne-choix range les boutons en ligne centree, avec retour a la ligne sur petit ecran. */
 /* Panneau de choix unique : époque + tri */
 .panneau-choix {
   max-width: 980px; margin: 1.2rem auto 0; padding: 1rem 1.2rem;
@@ -3105,6 +3482,10 @@ p { line-height: 1.75; }
   display: flex; flex-wrap: wrap; gap: .6rem; justify-content: center; margin: 0;
 }
 
+/* EXPLICATION : decision finale pour la recherche : rectangle aux coins doux, pas ovale. */
+/* Juste apres, decision importante : le menu du haut ne suit plus la lecture, ni ordinateur ni telephone. */
+/* position: static !important annule le sticky du debut. Puis relative pour placer le panneau telephone dessous. */
+/* relative sans deplacement = l'element reste en place mais sert de repere pour le panneau en absolute. */
 /* Barre de recherche normale : rectangle aux coins doux, pas ovale */
 .barre-outils input[type="search"], .barre-recherche-frise input[type="search"],
 input.champ-recherche, input[type="search"] {
@@ -3114,6 +3495,8 @@ input.champ-recherche, input[type="search"] {
 /* Le menu du haut ne suit pas la lecture, ordinateur et telephone */
 .topbar, header.topbar { position: static !important; }
 
+/* EXPLICATION TELEPHONE (860 pixels et moins) : les liens du menu s'affichent sous la barre du haut. */
+/* Le panneau se deplie quand on touche le bouton menu : c'est le JavaScript qui l'ouvre et le ferme. */
 /* Menu telephone : les liens s'affichent sous la barre du haut */
 .topbar { position: relative !important; }
 @media (max-width: 860px) {
@@ -3130,6 +3513,10 @@ input.champ-recherche, input[type="search"] {
   }
 }
 
+/* EXPLICATION TELEPHONE : aucun debordement horizontal. overflow-x: hidden = ce qui depasse a droite est cache. */
+/* max-width: 100 pour cent sur les images : une image ne peut jamais etre plus large que son cadre. */
+/* Le panneau du menu telephone est une liste de liens pleine largeur, faciles a toucher. */
+/* Au-dessus de 861 pixels (ordinateur), ce panneau est toujours cache, meme si on l'avait laisse ouvert. */
 /* Telephone : aucun debordement horizontal, menu toujours visible */
 html, body { overflow-x: hidden; max-width: 100%; }
 img { max-width: 100%; }
@@ -3155,6 +3542,8 @@ img { max-width: 100%; }
 }
 @media (min-width: 861px) { .panneau-menu-tel { display: none !important; } }
 
+/* EXPLICATION SECTION : la page Conseils, par ou commencer dans la saga. Blocs de parcours et pour qui. */
+/* .pour-qui et .meta-conseil en or italique ou gras. .a-savoir = encadre avec trait rouge a gauche. */
 /* Page Conseils : par ou commencer */
 .bloc-conseil { background: rgba(255,255,255,.03); border: 1px solid rgba(199,158,78,.35); border-radius: 14px; padding: 1.2rem 1.4rem; margin: 1rem 0; }
 .bloc-conseil h3 { font-family: Cinzel, serif; color: #f3ead2; margin: 0 0 .6rem; }
@@ -3167,6 +3556,9 @@ img { max-width: 100%; }
 .ordre-parcours a:hover { color: #e9c979; }
 .a-savoir { border-left: 3px solid #c8102e; padding-left: .8rem; }
 
+/* EXPLICATION : les blocs conseils s'animent : apparition en cascade, reflet au survol, titre qui brille. */
+/* :nth-of-type(2n) = un bloc sur deux recoit un leger retard d'animation, pour l'effet cascade. */
+/* Les etapes du parcours sont des pastilles cliquables qui deviennent rouges au survol. */
 /* Page Conseils : CSS pousse et animations */
 .bloc-conseil {
   position: relative; overflow: hidden;
@@ -3195,6 +3587,10 @@ img { max-width: 100%; }
 @keyframes conseil-apparition { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .bloc-conseil { animation: none; transition: none; } .bloc-conseil::before { display: none; } }
 
+/* EXPLICATION : animations laterales de la page Conseils : symboles qui flottent sur les cotes de l'ecran. */
+/* .cote-gauche et .cote-droite les collent a gauche ou a droite. Chaque symbole a son retard d'animation. */
+/* .bloc-cache et .bloc-visible = apparition des blocs au defilement, comme .a-reveler plus haut. */
+/* Sur telephone (860 pixels et moins) ces decors lateraux sont reduits ou caches pour ne pas gener. */
 /* Animations laterales Conseils, adaptees telephone */
 .cote-anime {
   position: fixed; top: 50%; transform: translateY(-50%); z-index: 5;
@@ -3228,6 +3624,8 @@ img { max-width: 100%; }
   .bloc-cache { opacity: 1; transform: none; }
 }
 
+/* EXPLICATION : les logos Assassin's Creed flottants sur les cotes, chacun flotte avec son retard. */
+/* Sur telephone ils deviennent tout petits (24 pixels) pour rester discrets. */
 /* Logos Assassin's Creed flottants sur les cotes */
 .cote-anime img {
   width: 34px; height: 34px; opacity: .8;
@@ -3241,6 +3639,8 @@ img { max-width: 100%; }
 @media (max-width: 860px) { .cote-anime img { width: 24px; height: 24px; } }
 @media (prefers-reduced-motion: reduce) { .cote-anime img { animation: none; } }
 
+/* EXPLICATION : les logos colores par filtre : hue-rotate tourne les couleurs, saturate les rend plus vives. */
+/* Vert, bleu, jaune, orange, rouge a gauche, et l'ordre inverse a droite. drop-shadow = halo de la meme couleur. */
 /* Logos AC colores : vert, bleu, jaune, orange, rouge */
 .cote-anime img:nth-child(1) { filter: hue-rotate(95deg) saturate(2.2) drop-shadow(0 0 12px rgba(34,197,94,.85)); }
 .cote-anime img:nth-child(2) { filter: hue-rotate(195deg) saturate(2.2) drop-shadow(0 0 12px rgba(56,189,248,.85)); }
@@ -3253,6 +3653,10 @@ img { max-width: 100%; }
 .cote-droite img:nth-child(4) { filter: hue-rotate(195deg) saturate(2.2) drop-shadow(0 0 12px rgba(56,189,248,.85)); }
 .cote-droite img:nth-child(5) { filter: hue-rotate(95deg) saturate(2.2) drop-shadow(0 0 12px rgba(34,197,94,.85)); }
 
+/* EXPLICATION SECTION : le jeu d'infiltration. La toile du jeu (canvas) est centree avec bordure or. */
+/* #toile-jeu vise le canvas par son id. touch-action: none = le doigt joue sans faire defiler la page. */
+/* .pad-jeu = la croix directionnelle tactile, cachee sur ordinateur, affichee sous 860 pixels pour le telephone. */
+/* grid-template-columns: repeat(3, 64px) = 3 colonnes de 64 pixels, la forme d'une croix de manette. */
 /* Onglet Jeu d'infiltration */
 .barre-jeu { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; justify-content: space-between; margin: 1rem 0; }
 #niveau-jeu { font-family: Cinzel, serif; font-weight: 800; color: #e9c979; }
@@ -3263,6 +3667,9 @@ img { max-width: 100%; }
 .pad-jeu button:active { background: #c8102e; transform: scale(.96); }
 @media (max-width: 860px) { .pad-jeu { display: grid; } }
 
+/* EXPLICATION SECTION : l'espace jeux, cartes des jeux jouables et histoire interactive. */
+/* Les jauges de l'histoire : une barre de fond et un remplissage degrade dont la largeur change en douceur. */
+/* transition sur width = la jauge se remplit progressivement au lieu de sauter a sa nouvelle valeur. */
 /* Espace jeux et histoire interactive */
 .grille-jeux-hub { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.2rem; margin-top: 1.4rem; }
 .carte-jeu-hub { display: block; padding: 1.6rem; border-radius: 16px; text-decoration: none; color: #f3ead2; background: linear-gradient(160deg, rgba(200,16,46,.22), rgba(10,12,18,.85)); border: 1px solid rgba(233,201,121,.55); box-shadow: 0 20px 48px rgba(0,0,0,.55); transition: transform .3s ease, box-shadow .3s ease; }
@@ -3273,6 +3680,9 @@ img { max-width: 100%; }
 .jauge span { font-family: Cinzel, serif; font-weight: 700; color: #e9c979; }
 .jauge-barre { height: 12px; border-radius: 999px; background: rgba(255,255,255,.08); border: 1px solid rgba(233,201,121,.45); overflow: hidden; margin-top: .35rem; }
 .jauge-barre div { height: 100%; background: linear-gradient(90deg, #c8102e, #e9c979); transition: width .6s ease; }
+/* EXPLICATION : les choix de l'histoire interactive en boutons pleine largeur, empiles en colonne. */
+/* flex-direction: column = les choix se rangent de haut en bas. Au survol, le choix glisse vers la droite. */
+/* La fin et le score sont en or brillant. L'apparition reutilise l'animation des conseils. */
 .choix-histoire { display: flex; flex-direction: column; gap: .8rem; margin-top: 1.4rem; }
 .choix-btn { text-align: left; padding: 1rem 1.2rem; font-size: 1.02rem; color: #f3ead2; background: linear-gradient(120deg, rgba(200,16,46,.28), rgba(10,12,18,.9)); border: 1px solid rgba(233,201,121,.6); border-radius: 12px; cursor: pointer; transition: transform .25s ease, background .25s ease; }
 .choix-btn:hover { transform: translateX(8px); background: linear-gradient(120deg, #c8102e, #7f1d1d); }
@@ -3280,6 +3690,8 @@ img { max-width: 100%; }
 .score-histoire { font-weight: 700; color: #e9c979; }
 .histoire-apparition { animation: conseil-apparition .7s ease both; }
 
+/* EXPLICATION : finitions du jeu d'infiltration : bordure degradee animee et halo qui respire autour de la toile. */
+/* border-image = la bordure elle-meme est un degrade de couleurs, rouge vers or vers bleu. */
 /* Infiltration : CSS pousse */
 #toile-jeu { border-image: linear-gradient(135deg, #c8102e, #e9c979, #38bdf8) 1; animation: toile-respire 5s ease-in-out infinite; }
 @keyframes toile-respire { 0%,100% { box-shadow: 0 24px 60px rgba(0,0,0,.65), 0 0 26px rgba(200,16,46,.22); } 50% { box-shadow: 0 24px 60px rgba(0,0,0,.65), 0 0 52px rgba(233,201,121,.4); } }
@@ -3287,6 +3699,8 @@ img { max-width: 100%; }
 #etat-jeu { font-weight: 700; text-shadow: 0 0 14px rgba(233,201,121,.55); }
 @media (prefers-reduced-motion: reduce) { #toile-jeu { animation: none; } }
 
+/* EXPLICATION : les boutons de difficulte et de mission : l'actif devient rouge, comme les filtres. */
+/* inline-flex = en ligne comme du texte, mais avec le rangement flex a l'interieur. */
 /* Difficultes du jeu d'infiltration */
 .difficultes-jeu { display: inline-flex; gap: .45rem; flex-wrap: wrap; }
 .difficulte-btn.actif { background: linear-gradient(120deg, #c8102e, #7f1d1d); color: #fff; border-color: #e9c979; }
@@ -3295,6 +3709,8 @@ img { max-width: 100%; }
 .mission-btn.actif, .difficulte-histoire-btn.actif { background: linear-gradient(120deg, #c8102e, #7f1d1d); color: #fff; border-color: #e9c979; }
 #choix-mission { margin: 1rem 0 .2rem; }
 
+/* EXPLICATION : le bouton retour aux jeux, grande pastille qui glisse vers la gauche au survol. */
+/* Sur telephone il prend toute la largeur, texte centre, facile a toucher. */
 /* Retour aux jeux, CSS pousse */
 .retour-jeux { margin: 1.6rem 0 .4rem; }
 .retour-jeux a {
@@ -3308,6 +3724,8 @@ img { max-width: 100%; }
 .retour-jeux a:hover { transform: translateX(-6px) scale(1.03); background: linear-gradient(120deg, #c8102e, #7f1d1d); box-shadow: 0 18px 42px rgba(0,0,0,.65), 0 0 38px rgba(233,201,121,.45); }
 @media (max-width: 860px) { .retour-jeux a { display: block; text-align: center; padding: 1rem; } }
 
+/* EXPLICATION : l'histoire interactive en mode bientot : carte grisee et semi-transparente, non cliquable. */
+/* filter: grayscale = noir et blanc partiel. cursor: not-allowed = symbole interdit, on comprend que ce n'est pas pret. */
 /* Histoire interactive : bientot */
 .carte-jeu-bientot { opacity: .72; filter: grayscale(.35); cursor: not-allowed; }
 .carte-jeu-bientot:hover { transform: none; box-shadow: 0 20px 48px rgba(0,0,0,.55); }
@@ -3315,6 +3733,11 @@ img { max-width: 100%; }
 .histoire-bientot { text-align: center; padding: 2.4rem 1.6rem; }
 .histoire-bientot h2 { font-family: Cinzel, serif; font-size: clamp(2rem,6vw,3.2rem); color: #e9c979; text-shadow: 0 0 26px rgba(233,201,121,.65); margin: 0 0 1rem; }
 
+/* EXPLICATION SECTION : le jeu Strategie de la Confrerie. Grille de cartes, menus deroulants, journal. */
+/* select = un menu deroulant. Le journal a une hauteur maximum et defile tout seul (overflow-y: auto). */
+/* button:disabled = un bouton desactive, pale et avec curseur interdit, tant que l'action n'est pas possible. */
+/* La derniere carte contient le dessin SVG de la strategie, pleine largeur de sa carte. */
+/* FIN DU FICHIER : tu as traverse tout le style du site, du fond noir jusqu'aux jeux. */
 /* Strategie de la Confrerie */
 .grille-strategie { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
 .actions-strategie { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: .8rem; }
