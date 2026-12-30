@@ -154,13 +154,49 @@ const SIGNES_CAMPS = {
 
 // Assassins et Templiers principaux de chaque jeu : animation speciale a l'ouverture de leur fiche.
 const PRINCIPAUX = ["altair-ibn-laahad","ezio-auditore","connor-ratonhnhaketon","edward-kenway","shay-cormac","arno-dorian","jacob-frye","evie-frye","bayek","kassandra","eivor-varinsdottir","basim-ibn-ishaq","naoe","yasuke","aveline-de-grandpre","adewale","shao-jun","arbaaz-mir","nikolai-orelov","robert-de-sable","rodrigo-borgia","cesare-borgia","haytham-kenway","francois-thomas-germain","crawford-starrick","chrysis","elpenor","fulke","al-mualim","charles-lee","laureano-de-torres","francois-de-la-serre"];
+
+// Signe propre a chaque principal, dans le style de son jeu, dessine en code.
+const SIGNES_PRINCIPAUX = {
+  "altair-ibn-laahad": '<path d="M50 6 L90 90 L72 90 L50 36 L28 90 L10 90 Z"/><path d="M50 62 L58 90 L42 90 Z"/>',
+  "ezio-auditore": '<path d="M50 6 L88 78 L70 78 L50 34 L30 78 L12 78 Z"/><circle cx="50" cy="86" r="7"/>',
+  "connor-ratonhnhaketon": '<path d="M50 8 L86 84 L68 84 L50 38 L32 84 L14 84 Z"/><path d="M20 30 Q50 48 80 30 L80 42 Q50 60 20 42 Z"/>',
+  "edward-kenway": '<path d="M50 8 L84 76 L68 76 L50 36 L32 76 L16 76 Z"/><path d="M14 84 Q30 74 50 84 Q70 94 86 84 L86 94 Q70 84 50 94 Q30 84 14 94 Z"/>',
+  "shay-cormac": '<path d="M42 8 L58 8 L58 34 L84 34 L84 50 L58 50 L58 92 L42 92 L42 50 L16 50 L16 34 L42 34 Z"/><path d="M18 82 L82 18 L88 24 L24 88 Z" fill="#050608"/>',
+  "arno-dorian": '<path d="M50 6 L86 80 L68 80 L50 36 L32 80 L14 80 Z"/><path d="M34 88 L66 88 L60 96 L40 96 Z"/>',
+  "jacob-frye": '<circle cx="50" cy="50" r="36"/><path d="M50 24 L72 74 L60 74 L50 46 L40 74 L28 74 Z"/>',
+  "evie-frye": '<circle cx="50" cy="50" r="36"/><path d="M50 24 L72 74 L60 74 L50 46 L40 74 L28 74 Z"/><circle cx="50" cy="50" r="5" fill="#050608"/>',
+  "bayek": '<path d="M8 50 Q50 8 92 50 Q50 92 8 50 Z"/><circle cx="50" cy="50" r="15" fill="#050608"/><path d="M50 65 L50 92 L62 92 L56 65 Z"/>',
+  "kassandra": '<path d="M50 4 L58 34 L50 28 L42 34 Z"/><path d="M46 30 L54 30 L54 88 L46 88 Z"/><path d="M18 88 Q10 50 30 22 L38 30 Q24 54 28 88 Z"/><path d="M82 88 Q90 50 70 22 L62 30 Q76 54 72 88 Z"/>',
+  "eivor-varinsdottir": '<path d="M28 8 L40 8 L40 92 L28 92 Z"/><path d="M60 8 L72 8 L72 92 L60 92 Z"/><path d="M28 44 L72 44 L72 56 L28 56 Z"/><path d="M8 18 Q28 8 40 26 L40 44 Q20 40 8 30 Z"/><path d="M92 18 Q72 8 60 26 L60 44 Q80 40 92 30 Z"/>',
+  "basim-ibn-ishaq": '<path d="M62 8 Q24 30 24 52 Q24 78 62 92 Q38 76 38 52 Q38 28 62 8 Z"/><circle cx="72" cy="30" r="7"/>',
+  "naoe": '<circle cx="50" cy="50" r="38"/><path d="M50 22 L74 78 L60 78 L50 50 L40 78 L26 78 Z"/>',
+  "yasuke": '<circle cx="50" cy="34" r="20"/><path d="M22 92 Q50 52 78 92 L64 92 Q50 68 36 92 Z"/>',
+  "aveline-de-grandpre": '<path d="M50 8 L84 78 L66 78 L50 38 L34 78 L16 78 Z"/><path d="M50 78 L58 94 L42 94 Z"/>',
+  "adewale": '<path d="M50 8 L84 76 L68 76 L50 36 L32 76 L16 76 Z"/><path d="M14 86 Q50 70 86 86 L86 96 Q50 80 14 96 Z"/>',
+  "shao-jun": '<path d="M50 6 L84 82 L66 82 L50 40 L34 82 L16 82 Z"/><path d="M24 24 L76 24 L76 34 L24 34 Z"/>',
+  "arbaaz-mir": '<path d="M50 8 Q86 30 78 58 Q70 84 50 94 Q30 84 22 58 Q14 30 50 8 Z"/><circle cx="50" cy="52" r="11" fill="#050608"/>',
+  "nikolai-orelov": '<path d="M50 8 L86 84 L68 84 L50 38 L32 84 L14 84 Z"/><path d="M20 58 L80 58 L80 68 L20 68 Z"/>',
+  "robert-de-sable": '<path d="M42 6 L58 6 L58 32 L86 32 L86 48 L58 48 L58 94 L42 94 L42 48 L14 48 L14 32 L42 32 Z"/>',
+  "rodrigo-borgia": '<path d="M42 10 L58 10 L58 34 L82 34 L82 48 L58 48 L58 90 L42 90 L42 48 L18 48 L18 34 L42 34 Z"/><circle cx="50" cy="68" r="8" fill="#050608"/>',
+  "cesare-borgia": '<path d="M42 10 L58 10 L58 34 L82 34 L82 48 L58 48 L58 90 L42 90 L42 48 L18 48 L18 34 L42 34 Z"/><path d="M24 84 L76 20 L84 26 L32 90 Z" fill="#050608"/>',
+  "haytham-kenway": '<path d="M42 8 L58 8 L58 32 L84 32 L84 48 L58 48 L58 92 L42 92 L42 48 L16 48 L16 32 L42 32 Z"/><path d="M18 88 Q50 74 82 88 L82 96 Q50 82 18 96 Z"/>',
+  "francois-thomas-germain": '<path d="M42 8 L58 8 L58 32 L84 32 L84 48 L58 48 L58 92 L42 92 L42 48 L16 48 L16 32 L42 32 Z"/><circle cx="50" cy="24" r="6" fill="#050608"/>',
+  "crawford-starrick": '<circle cx="50" cy="50" r="37"/><path d="M42 24 L58 24 L58 42 L76 42 L76 56 L58 56 L58 76 L42 76 L42 56 L24 56 L24 42 L42 42 Z"/>',
+  "chrysis": '<path d="M50 6 L60 38 L94 38 L66 58 L76 92 L50 70 L24 92 L34 58 L6 38 L40 38 Z"/>',
+  "elpenor": '<circle cx="50" cy="50" r="36"/><path d="M50 14 L62 50 L50 86 L38 50 Z" fill="#050608"/>',
+  "fulke": '<path d="M42 8 L58 8 L58 32 L84 32 L84 48 L58 48 L58 92 L42 92 L42 48 L16 48 L16 32 L42 32 Z"/><path d="M20 78 L80 78 L80 88 L20 88 Z"/>',
+  "al-mualim": '<path d="M50 8 L88 88 L70 88 L50 36 L30 88 L12 88 Z"/><circle cx="50" cy="66" r="10" fill="#050608"/>',
+  "charles-lee": '<path d="M42 8 L58 8 L58 32 L84 32 L84 48 L58 48 L58 92 L42 92 L42 48 L16 48 L16 32 L42 32 Z"/>',
+  "laureano-de-torres": '<path d="M42 8 L58 8 L58 32 L84 32 L84 48 L58 48 L58 92 L42 92 L42 48 L16 48 L16 32 L42 32 Z"/><path d="M14 84 Q50 70 86 84 L86 94 Q50 80 14 94 Z"/>',
+  "francois-de-la-serre": '<path d="M42 8 L58 8 L58 32 L84 32 L84 48 L58 48 L58 92 L42 92 L42 48 L16 48 L16 32 L42 32 Z"/>'
+};
 function animationPrincipal(p) {
   if (!PRINCIPAUX.includes(p.id)) return;
   const info = SIGNES_CAMPS[p.camp] || SIGNES_CAMPS.tous;
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   let voile = document.getElementById("animation-camp");
   if (!voile) { voile = document.createElement("div"); voile.id = "animation-camp"; document.body.appendChild(voile); }
-  voile.innerHTML = '<svg viewBox="0 0 100 100" style="color:' + p.couleur + '" fill="currentColor">' + info.signe + '</svg><p style="color:' + p.couleur + '">' + p.nom + '<br><small>' + info.devise + '</small></p>';
+  voile.innerHTML = '<svg viewBox="0 0 100 100" style="color:' + p.couleur + '" fill="currentColor">' + (SIGNES_PRINCIPAUX[p.id] || info.signe) + '</svg><p style="color:' + p.couleur + '">' + p.nom + '<br><small>' + info.devise + '</small></p>';
   voile.className = "animation-camp-visible";
   setTimeout(function () { voile.className = ""; }, 1700);
 }
