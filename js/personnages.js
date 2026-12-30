@@ -114,6 +114,7 @@ function ouvrirFiche(index) {
   // présentation découpée en paragraphes par split, histoire, arme, jeux, boutons Précédent/Fermer/Suivant).
   document.getElementById("fiche-perso").innerHTML =
     '<div class="fiche-perso-carte" style="--perso-couleur:' + p.couleur + '">' +
+      '<div class="fiche-perso-nav"><button type="button" class="perso-retour-liste">↑ Retour aux personnages</button></div>' +
       '<p class="perso-camp" style="color:' + camp.couleur + '">' + camp.nom + ' · ' + p.affiliation + '</p>' +
       '<h3>' + p.nom + '</h3>' +
       '<p class="fiche-perso-titre">' + p.titre + '</p>' +
@@ -125,6 +126,7 @@ function ouvrirFiche(index) {
       '<h4>Arme et style</h4><p>' + p.arme + '</p>' +
       '<h4>Jeux</h4><div class="pastilles-jeux">' + jeux + '</div>' +
       '<div class="fiche-perso-nav">' +
+        '<button type="button" class="perso-retour-liste">↑ Retour aux personnages</button>' +
         '<button type="button" id="perso-precedent">← Précédent</button>' +
         '<button type="button" id="perso-fermer">Fermer</button>' +
         '<button type="button" id="perso-suivant">Suivant →</button>' +
@@ -137,6 +139,13 @@ function ouvrirFiche(index) {
   // Clics des trois boutons créés dans la fiche : #perso-precedent et #perso-suivant rouvrent la fiche
   // d'avant/d'après (le % fait boucler du dernier au premier et inversement) ; #perso-fermer cache
   // #fiche-perso (hidden = true) et ramène l'écran sur la grille #grille-persos.
+  // Boutons retour : ferment la fiche et ramenent a la liste, sans scroller.
+  document.querySelectorAll(".perso-retour-liste").forEach(function (bouton) {
+    bouton.addEventListener("click", function () {
+      document.getElementById("fiche-perso").hidden = true;
+      document.querySelector(".filtres-frise").scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  });
   document.getElementById("perso-precedent").addEventListener("click", function () {
     ouvrirFiche((indexFiche - 1 + listeVisible.length) % listeVisible.length);
   });
