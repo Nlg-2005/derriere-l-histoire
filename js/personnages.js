@@ -141,14 +141,41 @@ function ouvrirFiche(index) {
 // Boutons de filtre .filtre-camp : forEach branche un écouteur de clic sur chacun. Au clic, dataset.camp
 // relit le data-camp du bouton, classList.toggle("actif", ...) met la classe CSS actif sur lui seul
 // (=== = exactement le même bouton), puis on cache la fiche ouverte et on réaffiche la grille.
+// Signes et devises de chaque camp, dessines en code, demande de Nicolas.
+const SIGNES_CAMPS = {
+  tous: { devise: "Tous les personnages de la guerre secrete", couleur: "#e9c979", signe: '<circle cx="50" cy="50" r="34"/><path d="M50 16 L78 78 L64 78 L50 42 L36 78 L22 78 Z"/>' },
+  assassins: { devise: "Rien n'est vrai, tout est permis", couleur: "#e11d48", signe: '<path d="M50 8 L88 88 L72 88 L50 34 L28 88 L12 88 Z"/><path d="M50 58 L60 88 L40 88 Z"/>' },
+  templiers: { devise: "Puisse le Pere de la Sagesse nous guider", couleur: "#f59e0b", signe: '<path d="M42 8 L58 8 L58 34 L84 34 L84 50 L58 50 L58 92 L42 92 L42 50 L16 50 L16 34 L42 34 Z"/>' },
+  allies: { devise: "Ceux qui tiennent dans l'ombre a nos cotes", couleur: "#38bdf8", signe: '<path d="M50 8 L84 20 L84 48 C84 72 68 86 50 94 C32 86 16 72 16 48 L16 20 Z"/><circle cx="50" cy="46" r="13"/>' },
+  antagonistes: { devise: "Ceux qui veulent plier le monde", couleur: "#a78bfa", signe: '<circle cx="50" cy="42" r="28"/><circle cx="39" cy="40" r="6" fill="#050608"/><circle cx="61" cy="40" r="6" fill="#050608"/><path d="M38 78 L62 78 L58 92 L42 92 Z"/>' },
+  "isu-present": { devise: "Ceux qui etaient la avant nous", couleur: "#2dd4bf", signe: '<path d="M50 10 L90 84 L10 84 Z"/><circle cx="50" cy="58" r="12" fill="#050608"/>' }
+};
+// Au clic sur un camp : le signe apparait en grand, on rentre dedans, la devise s'affiche, puis la liste se filtre.
+function animationCamp(camp, appliquer) {
+  const info = SIGNES_CAMPS[camp];
+  if (!info || window.matchMedia("(prefers-reduced-motion: reduce)").matches) { appliquer(); return; }
+  let voile = document.getElementById("animation-camp");
+  if (!voile) {
+    voile = document.createElement("div");
+    voile.id = "animation-camp";
+    document.body.appendChild(voile);
+  }
+  voile.innerHTML = '<svg viewBox="0 0 100 100" style="color:' + info.couleur + '" fill="currentColor">' + info.signe + '</svg><p style="color:' + info.couleur + '">' + info.devise + '</p>';
+  voile.className = "animation-camp-visible";
+  setTimeout(appliquer, 650);
+  setTimeout(function () { voile.className = ""; }, 1700);
+}
 document.querySelectorAll(".filtre-camp").forEach(function (bouton) {
   bouton.addEventListener("click", function () {
-    campActif = bouton.dataset.camp;
+    const campChoisi = bouton.dataset.camp;
     document.querySelectorAll(".filtre-camp").forEach(function (b) {
       b.classList.toggle("actif", b === bouton);
     });
-    document.getElementById("fiche-perso").hidden = true;
-    afficherPersonnages();
+    animationCamp(campChoisi, function () {
+      campActif = campChoisi;
+      document.getElementById("fiche-perso").hidden = true;
+      afficherPersonnages();
+    });
   });
 });
 // Démarrage au chargement de la page : premier affichage de la grille avec les 240 personnages.

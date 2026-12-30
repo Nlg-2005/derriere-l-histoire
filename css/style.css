@@ -3738,3 +3738,11 @@ button:disabled { opacity: .45; cursor: not-allowed; }
 .badge-reel { background: rgba(34,197,94,.18); color: #4ade80; border: 1px solid rgba(74,222,128,.7); }
 .badge-fictif { background: rgba(56,189,248,.16); color: #38bdf8; border: 1px solid rgba(56,189,248,.7); }
 .badge-legendaire { background: rgba(233,201,121,.16); color: #e9c979; border: 1px solid rgba(233,201,121,.75); }
+
+/* Animation signe de camp : on rentre dans le signe, devise en dessous */
+#animation-camp { position: fixed; inset: 0; z-index: 999; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.2rem; background: rgba(5,6,8,.88); opacity: 0; pointer-events: none; transition: opacity .35s ease; }
+#animation-camp.animation-camp-visible { opacity: 1; pointer-events: auto; }
+#animation-camp svg { width: min(46vw, 300px); height: auto; filter: drop-shadow(0 0 26px currentColor); animation: rentrer-dans-le-signe 1.6s ease forwards; }
+#animation-camp p { font-family: Cinzel, serif; font-weight: 800; font-size: clamp(1.1rem, 4vw, 2rem); text-align: center; padding: 0 1rem; animation: devise-camp 1.6s ease forwards; }
+@keyframes rentrer-dans-le-signe { 0% { transform: scale(.35); opacity: 0; } 35% { transform: scale(1); opacity: 1; } 100% { transform: scale(2.6); opacity: 0; } }
+@keyframes devise-camp { 0% { opacity: 0; transform: translateY(14px); } 35% { opacity: 1; transform: none; } 80% { opacity: 1; } 100% { opacity: 0; } }
