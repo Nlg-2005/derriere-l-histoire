@@ -51,6 +51,8 @@ function cartePersonnage(p, index) {
   '</button>';
 }
 
+// Principaux mis en avant en premier dans la grille, Assassins comme Templiers.
+const PRINCIPAUX = ["altair-ibn-laahad","ezio-auditore","connor-ratonhnhaketon","edward-kenway","shay-cormac","arno-dorian","jacob-frye","evie-frye","bayek","kassandra","eivor-varinsdottir","basim-ibn-ishaq","naoe","yasuke","aveline-de-grandpre","adewale","shao-jun","arbaaz-mir","nikolai-orelov","robert-de-sable","rodrigo-borgia","cesare-borgia","haytham-kenway","francois-thomas-germain","crawford-starrick","chrysis","elpenor","fulke","al-mualim","charles-lee","laureano-de-torres","francois-de-la-serre"];
 // Réaffiche toute la grille selon le camp actif et le texte tapé dans la recherche.
 // C'est la fonction centrale : elle est rappelée à chaque clic de filtre et à chaque frappe.
 function afficherPersonnages() {
@@ -65,6 +67,14 @@ function afficherPersonnages() {
     if (!recherche) return true;
     const texte = sansAccentsPerso([p.nom, p.titre, p.affiliation, p.epoque, p.presentation].join(" "));
     return texte.indexOf(recherche) !== -1;
+  });
+  // Les principaux en avant : ils passent en premier, dans l'ordre de la liste PRINCIPAUX.
+  listeVisible.sort(function (a, b) {
+    const ia = PRINCIPAUX.indexOf(a.id), ib = PRINCIPAUX.indexOf(b.id);
+    if (ia === -1 && ib === -1) return 0;
+    if (ia === -1) return 1;
+    if (ib === -1) return -1;
+    return ia - ib;
   });
   // textContent = texte simple (pas du HTML) : on écrit le compteur dans #compteur-persos,
   // par exemple « 37 / 240 personnages affichés ». .length = nombre d'éléments d'une liste.
@@ -153,7 +163,6 @@ const SIGNES_CAMPS = {
 };
 
 // Assassins et Templiers principaux de chaque jeu : animation speciale a l'ouverture de leur fiche.
-const PRINCIPAUX = ["altair-ibn-laahad","ezio-auditore","connor-ratonhnhaketon","edward-kenway","shay-cormac","arno-dorian","jacob-frye","evie-frye","bayek","kassandra","eivor-varinsdottir","basim-ibn-ishaq","naoe","yasuke","aveline-de-grandpre","adewale","shao-jun","arbaaz-mir","nikolai-orelov","robert-de-sable","rodrigo-borgia","cesare-borgia","haytham-kenway","francois-thomas-germain","crawford-starrick","chrysis","elpenor","fulke","al-mualim","charles-lee","laureano-de-torres","francois-de-la-serre"];
 
 // Signe propre a chaque principal, dans le style de son jeu, dessine en code.
 const SIGNES_PRINCIPAUX = {
