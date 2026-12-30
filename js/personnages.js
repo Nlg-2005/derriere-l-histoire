@@ -164,8 +164,8 @@ function ouvrirFiche(index) {
 // Signes et devises de chaque camp, dessines en code, demande de Nicolas.
 const SIGNES_CAMPS = {
   tous: { devise: "Tous les personnages de la guerre secrete", couleur: "#e9c979", signe: '<circle cx="50" cy="50" r="34"/><path d="M50 16 L78 78 L64 78 L50 42 L36 78 L22 78 Z"/>' },
-  assassins: { devise: "Rien n'est vrai, tout est permis", couleur: "#e11d48", signe: '<path d="M50 8 L88 88 L72 88 L50 34 L28 88 L12 88 Z"/><path d="M50 58 L60 88 L40 88 Z"/>' },
-  templiers: { devise: "Puisse le Pere de la Sagesse nous guider", couleur: "#f59e0b", signe: '<path d="M42 8 L58 8 L58 34 L84 34 L84 50 L58 50 L58 92 L42 92 L42 50 L16 50 L16 34 L42 34 Z"/>' },
+  assassins: { devise: "Rien n'est vrai, tout est permis", couleur: "#e11d48", signe: '<path d="M50 4 C62 22 84 52 92 92 L74 92 C68 70 60 52 50 38 C40 52 32 70 26 92 L8 92 C16 52 38 22 50 4 Z"/><path d="M50 52 L60 92 L40 92 Z"/>' },
+  templiers: { devise: "Puisse le Pere de la Sagesse nous guider", couleur: "#f59e0b", signe: '<path d="M38 6 L62 6 L56 38 L94 32 L94 56 L56 50 L62 94 L38 94 L44 50 L6 56 L6 32 L44 38 Z"/>' },
   allies: { devise: "Ceux qui tiennent dans l'ombre a nos cotes", couleur: "#38bdf8", signe: '<path d="M50 8 L84 20 L84 48 C84 72 68 86 50 94 C32 86 16 72 16 48 L16 20 Z"/><circle cx="50" cy="46" r="13"/>' },
   antagonistes: { devise: "Ceux qui veulent plier le monde", couleur: "#a78bfa", signe: '<circle cx="50" cy="42" r="28"/><circle cx="39" cy="40" r="6" fill="#050608"/><circle cx="61" cy="40" r="6" fill="#050608"/><path d="M38 78 L62 78 L58 92 L42 92 Z"/>' },
   "isu-present": { devise: "Ceux qui etaient la avant nous", couleur: "#2dd4bf", signe: '<path d="M50 10 L90 84 L10 84 Z"/><circle cx="50" cy="58" r="12" fill="#050608"/>' }
