@@ -94,6 +94,7 @@ function ouvrirFiche(index) {
   const p = listeVisible[index];
   if (!p) return;
   const camp = CAMPS[p.camp];
+  animationPrincipal(p);
   // map transforme chaque code de jeu de p.jeux en lien pastille .pastille-jeu vers jeu.html?id=...,
   // avec le vrai nom pris dans NOMS_JEUX_PERSOS (|| id = sinon on garde le code brut).
   const jeux = p.jeux.map(function (id) {
@@ -150,6 +151,19 @@ const SIGNES_CAMPS = {
   antagonistes: { devise: "Ceux qui veulent plier le monde", couleur: "#a78bfa", signe: '<circle cx="50" cy="42" r="28"/><circle cx="39" cy="40" r="6" fill="#050608"/><circle cx="61" cy="40" r="6" fill="#050608"/><path d="M38 78 L62 78 L58 92 L42 92 Z"/>' },
   "isu-present": { devise: "Ceux qui etaient la avant nous", couleur: "#2dd4bf", signe: '<path d="M50 10 L90 84 L10 84 Z"/><circle cx="50" cy="58" r="12" fill="#050608"/>' }
 };
+
+// Assassins et Templiers principaux de chaque jeu : animation speciale a l'ouverture de leur fiche.
+const PRINCIPAUX = ["altair-ibn-laahad","ezio-auditore","connor-ratonhnhaketon","edward-kenway","shay-cormac","arno-dorian","jacob-frye","evie-frye","bayek","kassandra","eivor-varinsdottir","basim-ibn-ishaq","naoe","yasuke","aveline-de-grandpre","adewale","shao-jun","arbaaz-mir","nikolai-orelov","robert-de-sable","rodrigo-borgia","cesare-borgia","haytham-kenway","francois-thomas-germain","crawford-starrick","chrysis","elpenor","fulke","al-mualim","charles-lee","laureano-de-torres","francois-de-la-serre"];
+function animationPrincipal(p) {
+  if (!PRINCIPAUX.includes(p.id)) return;
+  const info = SIGNES_CAMPS[p.camp] || SIGNES_CAMPS.tous;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  let voile = document.getElementById("animation-camp");
+  if (!voile) { voile = document.createElement("div"); voile.id = "animation-camp"; document.body.appendChild(voile); }
+  voile.innerHTML = '<svg viewBox="0 0 100 100" style="color:' + p.couleur + '" fill="currentColor">' + info.signe + '</svg><p style="color:' + p.couleur + '">' + p.nom + '<br><small>' + info.devise + '</small></p>';
+  voile.className = "animation-camp-visible";
+  setTimeout(function () { voile.className = ""; }, 1700);
+}
 // Au clic sur un camp : le signe apparait en grand, on rentre dedans, la devise s'affiche, puis la liste se filtre.
 function animationCamp(camp, appliquer) {
   const info = SIGNES_CAMPS[camp];
